@@ -4,7 +4,9 @@
 
 > 시스템 상세 사양·수식은 [MASTER_PLAN.md](MASTER_PLAN.md), 모듈 간 고정 경계 계약(ICD)은 [../contracts/README.md](../contracts/README.md), 기여 절차는 [../CONTRIBUTING.md](../CONTRIBUTING.md), **전 Phase 통합 가이드 허브(2계층 레고 설명서)는 [GUIDES_INDEX.md](GUIDES_INDEX.md)** 를 참고하세요.
 
-![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png)
+| Phase 3~5 기본 본체 (`12-DOF` 직교 고관절 + `ModPort`) | Phase 6 모바일 매니퓰레이션 (`Noah-Arm` 상판 도킹) |
+| :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](assets/noah_modular_arm_concept.png) |
 
 ---
 

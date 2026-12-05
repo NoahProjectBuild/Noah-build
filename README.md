@@ -4,12 +4,12 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 
 선행 하드웨어가 완성될 때까지 다음 단계 작업자가 기다리지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))** 과 **트랙별 격리 디렉터리·가상 스텁(`vcan`, 파라메트릭 MJCF, 더미 엔벨로프)** 을 제공해 여러 사람이 각 Phase를 동시에 개발할 수 있습니다.
 
-## 목표 형상 (Concept Renders)
+## 목표 형상 (Concept Renders — `v2.3` 확정 사양 기준)
 
-| 12-DOF QDD 4족 본체 + 상판 `Noah-ModPort` 확장 | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) |
-| :---: | :---: |
-| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) |
-| `350×140 mm` `PA6-CF` 바디(상판 `40×40 M4` 도킹 그리드 내장), 동축 고관절 + `HTD-3M` 무릎 벨트 | `Ø54 mm` 4층 FOC PCB → 후방 샤프트 `5010 360KV` → `7.0:1` 전위 헤링본 감속기 → `6708-2RS ×2` 출력 허브 |
+| 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
+| :---: | :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](docs/assets/noah_modular_arm_concept.png) |
+| 전후방 `Hip_AA` 롤 + C-브래킷 + 90° 직교 동축 `Hip_FE`/`Knee_FE` 2연장(`3×4=12축`), `20T:30T` 알루미늄 풀리·텐셔너, 상판 `ModPort` | `Ø54 mm` 4층 FOC PCB → 측면 피그테일 커버 → `5010 360KV` → `7.0:1` 헤링본 & 링(`PCD Ø76`) → `6708-2RS ×2` 복열 베어링 → `PCD Ø32` 출력 허브 | 상판 `mount_top_front` `80×80 mm` 플랜지에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 볼트온 + 후방 배터리 트림 |
 
 ---
 

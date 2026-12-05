@@ -2,9 +2,9 @@
 
 > 기계·전장·ROS 2 경계 수치의 단일 기준 파일은 [../contracts/system_params.yaml](../contracts/system_params.yaml) 및 [../contracts/README.md](../contracts/README.md)입니다.
 
-| 12-DOF 4족 본체 예상 완성도 | 액추에이터 1호기 (Phase 1A/1B) 예상 분해도 |
-| :---: | :---: |
-| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](assets/noah_actuator_exploded.png) |
+| 12-DOF QDD 4족 본체 (`3×4=12축` 직교 배치) | 액추에이터 1호기 (`7.0:1` 헤링본 · 복열 베어링) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
+| :---: | :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](assets/noah_modular_arm_concept.png) |
 
 ---
 
