@@ -2,6 +2,7 @@
 
 * **담당 트랙**: `Track 3C/4A` (단독 소유)
 * **참조 계약**: [../../../../contracts/icd_ros2_interfaces.md](../../../../contracts/icd_ros2_interfaces.md) (`§3.1~3.2`)
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 요구사항 및 단독 검증 (Standalone DoD)
 

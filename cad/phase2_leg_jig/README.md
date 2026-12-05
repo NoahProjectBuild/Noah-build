@@ -3,6 +3,7 @@
 * **담당 트랙**: `Track 2-CAD` (단독 소유)
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`, `§2 ICD-LEG-2`), [../../contracts/system_params.yaml](../../contracts/system_params.yaml)
 * **선행 단계 대체 스텁**: `1B` 내부 기어 완성 전에도 [../envelopes/README.md](../envelopes/README.md)의 외곽 더미(`Ø85×68 mm`, `PCD Ø76 / Ø32 mm`)만으로 즉시 설계·출력 가능
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 설계 사양
 

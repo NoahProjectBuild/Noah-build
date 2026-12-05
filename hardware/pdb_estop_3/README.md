@@ -2,6 +2,7 @@
 
 * **담당 트랙**: `Track 3-HW` (단독 소유)
 * **참조 경계 계약**: [../../contracts/icd_electrical_can.md](../../contracts/icd_electrical_can.md), [../../SECURITY.md](../../SECURITY.md)
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 설계 요구사항
 

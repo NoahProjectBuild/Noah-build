@@ -3,6 +3,7 @@
 * **담당 트랙**: `Track 1B` (단독 소유)
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`), [../../docs/HARDWARE_1A_ACTUATOR_PCB.md](../../docs/HARDWARE_1A_ACTUATOR_PCB.md)
 * **입력 참조 파일**: `Board1 v1.0` 3D 모델 (`hardware/jlcpcb/Noah_QDD_FOC_v1.0.obj`), 후방 샤프트형 `5010 360KV` 실측 치수
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 설계 사양
 
