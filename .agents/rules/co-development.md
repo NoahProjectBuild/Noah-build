@@ -37,3 +37,7 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 
 6. **오픈소스 기여자 친화성 & 스타터 키트 불변식**
    - `main`의 학습용 스켈레톤(`firmware/actuator_esp32s3/include/core/*.h`, `software/leg_controller/*.py`)을 사용자 합의 없이 완성 답안으로 덮어쓰지 않습니다.
    - 외부 기여자가 PR을 준비할 때도 동일한 하드웨어 안전·핀맵·검증 기준을 적용합니다.
+
+7. **업스트림 가이드 PR 기여 의무 (Mandatory Upstream Guide PR-Back)**
+   - 이 레포(`srain0626/Noah`)를 포크·템플릿으로 활용하는 모든 작업(팀 제작 레포 `NoahProjectBuild/Noah-build` 포함)에서 가이드 문서, 트러블슈팅, 공용 드라이버·테스트·ICD·검증된 하드웨어/CAD 개선이 발생하면 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 가이드 프로젝트 전체에 기여**합니다.
+   - 에이전트는 작업 완료 시 변경 파일을 업스트림 PR 대상(가이드/공용)과 제작 레포 전용(`1C` 풀이 답안·개체별 캘리브레이션·개인 로그)으로 자동 분리해, 업스트림 PR 누락을 방지하고 `upstream/main` 기준 PR 브랜치 생성 및 `gh pr create --repo srain0626/Noah --base main` 제출까지 자동으로 안내·실행합니다.

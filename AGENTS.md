@@ -32,6 +32,18 @@ git merge main
 * **스타터 키트 보호**: `main`의 `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`에 있는 `TODO` / `___` 학습용 빈칸을 합의 없이 완성 코드로 덮어쓰지 마세요.
 * **팀 실물 제작 레포 (`Org Fork` / `Noah-build`) 운영**: 팀 단위 실물 제작은 메인 가이드 레포(`Noah`)와 분리된 Org Fork/Template 레포에서 진행하며, 메인 레포(`upstream/main`)에는 공용 가이드·스켈레톤·검증된 하드웨어/기구 산출물만 반영합니다.
 
+### 업스트림 가이드 PR 기여 의무 (AI 에이전트 자동 준수 규칙)
+
+* **필수 원칙**: `srain0626/Noah`를 포크(Fork), 템플릿(Template) 또는 기반 레포로 활용해 실물 로봇이나 파생 프로젝트를 제작하는 경우, 새로 작성·보완·수정한 **모든 가이드 문서, 트러블슈팅, 공용 설계/핀맵/ICD 보완, 스켈레톤·테스트 개선 사항은 반드시 메인 가이드 레포(`srain0626/Noah`, `main`)에 Pull Request(PR)를 올려 프로젝트 전체에 기여**해야 합니다.
+* **AI 에이전트 자동 실행 절차 (Auto-Enforcement)**:
+  1. 포크/팀 제작 레포(예: `NoahProjectBuild/Noah-build`)에서 작업을 마칠 때마다 변경 파일을 자동 분류합니다:
+     * **업스트림 PR 필수 대상**: `docs/`, `GUIDE_*.md`, `README.md`, `contracts/`(ICD), `hardware/`(검증된 회로/PCB·BOM 개선), `cad/`(검증된 공용 `STEP`·공차 쿠폰), `drivers/`, `grade.ps1`/`tests_host/`, 실측 트러블슈팅.
+     * **제작 레포 전용 유지 대상 (PR 제외)**: `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`의 학습용 `TODO`/`___` 풀이 답안, 개체별 캘리브레이션·CAN ID, 개인 학습 로그(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`).
+  2. **업스트림 PR 필수 대상**이 1건이라도 수정·추가된 경우, 에이전트는 포크/로컬 커밋으로 끝내지 말고 다음 절차를 자동으로 수행(또는 즉시 실행 가능한 PR 생성 명령을 제시)해야 합니다:
+     * `upstream` 리모트(`https://github.com/srain0626/Noah.git`) 확인(미등록 시 추가).
+     * `upstream/main`에서 PR 전용 브랜치(`docs/<topic>`, `fix/<topic>` 등)를 분기해 **가이드/공용 변경분만 선택 반영**(개인 답안·로컬 실험 제외).
+     * 상대 링크·테스트·DRC 검증 통과 후 `gh pr create --repo srain0626/Noah --base main`으로 업스트림 PR을 제출(권한·인증이 없다면 PR 브랜치 푸시 및 생성 URL/초안 제시).
+
 ## 3. 영역별 작업 프로토콜 & 검증 명령
 
 | 영역 | 경로 | 사용자 / 기여자 주도 작업 | AI 에이전트 협업 및 필수 검증 |
