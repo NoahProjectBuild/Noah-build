@@ -2,6 +2,15 @@
 
 MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 가능(QDD) 4족보행 로봇 프로토타입입니다. **3-DOF 다리 1개 + 수직 테스트 지그**로 액추에이터(4층 FOC PCB + ESP32-S3 SimpleFOC/MIT-CAN 펌웨어)를 먼저 검증한 뒤, 4족 보행 및 시뮬레이션으로 확장하도록 설계된 **단계별 자력 구현 스타터 저장소**입니다.
 
+## 예상 완성도 (Concept Renders)
+
+아래 이미지는 확정된 Phase 1A~5 설계 사양(`Ø54 mm` 4층 FOC PCB `Board1 v1.0`, `5010 360KV`, `6.0:1~7.5:1` 1단 유성감속기, `HTD-3M` 무릎 타이밍 벨트, `PA6-CF` / `TPU 95A`)을 기반으로 제작한 **목표 완성 예상도**입니다.
+
+| 12-DOF QDD 4족 본체 (Phase 3~5 목표) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) |
+| :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) |
+| `PA6-CF` 프레임·링크, 고관절 동축 QDD, `HTD-3M` 무릎 벨트, `TPU 95A` 발끝 | `Ø54 mm` FOC PCB → 자석/후면 커버 → `5010 360KV` → 1단 유성감속기 → `6808-2RS` 출력 플랜지 |
+
 ## 처음부터 시작하기 (Quick Start)
 
 이 저장소는 완성된 답안 대신, **설계 가이드와 스켈레톤 코드, 자동 채점기**를 제공합니다. 아래 순서대로 진행하면 누구나 처음부터 QDD 액추에이터를 제작·구동할 수 있습니다.
@@ -65,6 +74,7 @@ MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 �
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 오픈소스 기여 가이드, 영역별 체크리스트, PR 절차 |
 | [SECURITY.md](SECURITY.md) | 고전압(`24V`)·모터 안전 수칙 및 결함 제보 절차 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Phase 0~5 마일스톤 현황 및 오픈 기여 트랙 |
+| [docs/assets/](docs/assets/noah_quadruped_concept.png) | 12-DOF 4족 본체 및 QDD 액추에이터 예상 완성도 렌더 |
 | [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | PR 체크리스트 및 이슈 템플릿(`.github/ISSUE_TEMPLATE/`) |
 | [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) | 전체 로드맵, 토크 예산, 단계별 역할 분담 |
 | [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) | Stage 1A FOC 보드 확정 사양, 실물 핀맵, 전기 감사 이력 |

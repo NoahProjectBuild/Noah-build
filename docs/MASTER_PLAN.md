@@ -1,5 +1,11 @@
 # Noah 마스터 플랜
 
+> 아래 예상 완성도는 현재 확정 사양(`Board1 v1.0` + `5010 360KV` + 1단 유성감속기 + `HTD-3M` 무릎 벨트)을 기준으로 시각화한 목표 형상입니다.
+
+| 12-DOF 4족 본체 예상 완성도 | 액추에이터 1호기 (Phase 1A/1B) 예상 분해도 |
+| :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](assets/noah_actuator_exploded.png) |
+
 ## 1. 시스템 사양 & 토크 예산 (5010 360KV + QDD)
 
 - 모터: $K_v = 360$ RPM/V → $K_t = 60/(2\pi K_v) \approx 0.0265$ Nm/A (이론값). 실측 시 약 0.023~0.026 Nm/A로 가정.

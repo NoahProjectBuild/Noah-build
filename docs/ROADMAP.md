@@ -4,6 +4,9 @@
 
 > 시스템 사양·토크 예산·출력 공차 상세는 [MASTER_PLAN.md](MASTER_PLAN.md)를, 기여 절차는 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요.
 
+![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png)
+*Phase 1A(FOC PCB) → 1B(QDD 기구) → 2(3-DOF 다리) → 3~5(12-DOF 자율 4족) 최종 목표 형상(예상 완성도).*
+
 ---
 
 ## 1. 전체 마일스톤 현황
