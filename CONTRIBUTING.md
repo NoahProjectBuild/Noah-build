@@ -13,7 +13,7 @@
 | 구분 | 포함 대상 (`main` PR 가능) | 제외 대상 (개인 로컬 브랜치 유지) |
 | :--- | :--- | :--- |
 | **펌웨어 / SW** | 하드웨어 드라이버(`drivers/`), `stage0~5` 브링업, 테스트 하네스(`tests_host/`, `tests/`), 버그 수정, 새 Phase 스켈레톤 | `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`의 **`TODO` / `___` 학습용 빈칸을 채운 개인 풀이 답안** |
-| **하드웨어 / CAD** | 회로도/PCB 개선(DRC 0건 + Gerber/BOM/CPL), Fusion 360/FreeCAD `STEP` 모델, 출력 공차 쿠폰, 실측 데이터 | 개인 임시 백업·로컬 브리지 전용 스크립트 |
+| **하드웨어 / CAD** | 회로도/PCB 개선(DRC 0건 + Gerber/BOM/CPL), 재사용 가능한 Direct Bridge 코어(`hardware/easyeda/direct-bridge/`), Fusion 360/FreeCAD `STEP` 모델, 출력 공차 쿠폰, 실측 데이터 | 개인 임시 백업(`backup_*.json`, `last_*.json`)·특정 보드 전용 일회성 라우팅 스크립트 |
 | **문서 / CI** | 가이드(`GUIDE_*`), [ROADMAP.md](docs/ROADMAP.md), 영문/다국어 번역, GitHub Actions CI, `grade.sh` | 개인 일일 회고 로그(`docs/learning_log/2026-*.md`, `state.json`) |
 
 * **개인 학습 진행**: 저장소를 포크하거나 로컬 브랜치(`git checkout -b my-progress`)에서 `1C-1 ~ 1C-6` 빈칸을 채워 진행하세요.
@@ -47,6 +47,7 @@
 
 ### C. 하드웨어 / PCB (`hardware/`)
 * 기준 사양: [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)
+* EasyEDA Pro AI 연동 및 커스텀 확장 도구: [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md), [hardware/easyeda/direct-bridge/](hardware/easyeda/direct-bridge/README_DIRECT_BRIDGE.md)
 * PCB 수정 PR 시 **라이브 DRC 에러 0건**, 4층 무추가금 비아 규격(`≥ 0.30 / 0.45 mm` 또는 풋프린트 내장 비아 사유 명시), `U3` 안테나 킵아웃, `U4 (0,0)` 홀센서 킵아웃 준수를 명시하고, 변경된 Gerber/BOM/CPL을 함께 갱신해 주세요.
 
 ### D. 기구 CAD & 3D 프린팅 (`cad/fusion360/`)

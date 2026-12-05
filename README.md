@@ -13,6 +13,7 @@ MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 �
 ### 2. Ø54 mm 4층 FOC 드라이버 PCB (Phase 1A)
 * **직접 설계하기**: [GUIDE_1A1_POWER.md](hardware/easyeda/GUIDE_1A1_POWER.md) → `1A2` → `1A3` → `1A4` → [GUIDE_1A5_PCB_LAYOUT.md](hardware/easyeda/GUIDE_1A5_PCB_LAYOUT.md) 순서로 EasyEDA Pro에서 회로도·배치·4층 배선을 직접 수행합니다.
 * **바로 발주하기**: 확정된 Gerber/BOM/CPL 패키지로 제작하려면 [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)와 [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)를 참고하세요.
+* **AI 연동(MCP / 커스텀 확장)**: Antigravity·Claude Code에 `easyeda-mcp-pro`를 연결하거나, MCP 없이 커스텀 `.eext` 확장(`Direct Bridge`)으로 EasyEDA Pro를 제어하려면 [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)를 참고하세요.
 
 ### 3. ESP32-S3 SimpleFOC + MIT-CAN 펌웨어 & PC 벤치 (Phase 1C)
 하드웨어 래퍼(`drivers/`)와 테스트 하네스(`tests_host/test_core_suite.cpp`, `grade.ps1`)는 기본 제공되며, 핵심 로직(`include/core/*.h` 및 `software/leg_controller/*.py`)은 `TODO` 빈칸 상태로 초기화되어 있습니다.
@@ -71,6 +72,8 @@ MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 �
 | [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md) | 1단계(액추에이터 1호기 + 다리 1개) 기구·전장 BOM |
 | [docs/learning_log/README.md](docs/learning_log/README.md) | 일일 성장 기록 템플릿 및 `Skill Debt` 운영 가이드 |
 | [hardware/easyeda/PINMAP_DRAFT.md](hardware/easyeda/PINMAP_DRAFT.md) | `Option B` 부품 목록, `ESP32-S3` 확정 핀맵, `GUIDE_1A1~1A5` |
+| [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md) | EasyEDA Pro MCP(`easyeda-mcp-pro`) 연동 · 커스텀 `.eext` Direct Bridge 가이드 |
+| [hardware/easyeda/direct-bridge/](hardware/easyeda/direct-bridge/README_DIRECT_BRIDGE.md) | MCP 독립형 EasyEDA Pro 확장(`noah-direct-control.eext`), 로컬 데몬 & CLI |
 | [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | JLCPCB Gerber·BOM·CPL·3D OBJ 제조 패키지 및 초기 전원 인가 가이드 |
 | [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) | ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C1~1C6` |
 | [software/leg_controller/](software/leg_controller/bench_cli.py) | PC 측 MIT-CAN 컨트롤러 & 가상 QDD 액추에이터 벤치 CLI |

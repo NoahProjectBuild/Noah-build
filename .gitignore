@@ -16,3 +16,7 @@ rheopcb/.venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# EasyEDA Direct Bridge runtime outputs & local backups
+hardware/easyeda/direct-bridge/last_*.json
+hardware/easyeda/direct-bridge/backup_*.json

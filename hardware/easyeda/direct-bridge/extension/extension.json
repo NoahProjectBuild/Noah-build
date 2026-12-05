@@ -1,0 +1,111 @@
+{
+  "name": "noah-direct-control",
+  "uuid": "9c4f2e81b7d043a68512c0ffee271890",
+  "displayName": "Noah Direct Control & DRC",
+  "description": "MCP-independent direct automation, 4L FOC DRC setup, and local WebSocket bridge (port 27189) for Project Noah.",
+  "version": "1.0.5",
+  "publisher": "NoahRobotics",
+  "engines": {
+    "eda": "^3.0.0"
+  },
+  "license": "MIT",
+  "categories": "Other",
+  "keywords": [
+    "noah",
+    "drc",
+    "foc",
+    "bridge"
+  ],
+  "activationEvents": {
+    "onStartupFinished": true
+  },
+  "entry": "./dist/index",
+  "allowExternalInteraction": true,
+  "dependentExtensions": {},
+  "headerMenus": {
+    "home": [
+      {
+        "id": "NoahDirectMenuHome",
+        "title": "Noah Direct",
+        "menuItems": [
+          {
+            "id": "NoahApplyRulesHome",
+            "title": "1. Apply 4L FOC Design Rules (DRC)",
+            "registerFn": "applyNoahDesignRules"
+          },
+          {
+            "id": "NoahInspectRulesHome",
+            "title": "2. Export Current DRC Snapshot",
+            "registerFn": "exportNoahDrcSnapshot"
+          },
+          {
+            "id": "NoahReconnectHome",
+            "title": "3. Connect Local Daemon (27189)",
+            "registerFn": "connectNoahDaemon"
+          },
+          {
+            "id": "NoahSetupPlanesHome",
+            "title": "4. Setup B-1 Inner Planes (GND/VM)",
+            "registerFn": "setupNoahB1Planes"
+          }
+        ]
+      }
+    ],
+    "sch": [
+      {
+        "id": "NoahDirectMenuSch",
+        "title": "Noah Direct",
+        "menuItems": [
+          {
+            "id": "NoahApplyRulesSch",
+            "title": "1. Apply 4L FOC Design Rules (DRC)",
+            "registerFn": "applyNoahDesignRules"
+          },
+          {
+            "id": "NoahInspectRulesSch",
+            "title": "2. Export Current DRC Snapshot",
+            "registerFn": "exportNoahDrcSnapshot"
+          },
+          {
+            "id": "NoahReconnectSch",
+            "title": "3. Connect Local Daemon (27189)",
+            "registerFn": "connectNoahDaemon"
+          },
+          {
+            "id": "NoahSetupPlanesSch",
+            "title": "4. Setup B-1 Inner Planes (GND/VM)",
+            "registerFn": "setupNoahB1Planes"
+          }
+        ]
+      }
+    ],
+    "pcb": [
+      {
+        "id": "NoahDirectMenu",
+        "title": "Noah Direct",
+        "menuItems": [
+          {
+            "id": "NoahApplyRules",
+            "title": "1. Apply 4L FOC Design Rules (DRC)",
+            "registerFn": "applyNoahDesignRules"
+          },
+          {
+            "id": "NoahInspectRules",
+            "title": "2. Export Current DRC Snapshot",
+            "registerFn": "exportNoahDrcSnapshot"
+          },
+          {
+            "id": "NoahReconnect",
+            "title": "3. Connect Local Daemon (27189)",
+            "registerFn": "connectNoahDaemon"
+          },
+          {
+            "id": "NoahSetupPlanes",
+            "title": "4. Setup B-1 Inner Planes (GND/VM)",
+            "registerFn": "setupNoahB1Planes"
+          }
+        ]
+      }
+    ]
+  }
+}

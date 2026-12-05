@@ -163,3 +163,5 @@ flowchart LR
   * [BOM_Noah_QDD_FOC_v1.0.csv](../hardware/jlcpcb/BOM_Noah_QDD_FOC_v1.0.csv)
   * [CPL_Noah_QDD_FOC_v1.0.csv](../hardware/jlcpcb/CPL_Noah_QDD_FOC_v1.0.csv) / [CPL_TopOnly_SMT_v1.0.csv](../hardware/jlcpcb/CPL_TopOnly_SMT_v1.0.csv)
   * [Noah_QDD_FOC_v1.0.obj](../hardware/jlcpcb/Noah_QDD_FOC_v1.0.obj)
+* **EasyEDA Pro AI 자동화 · Direct Bridge** ([EASYEDA_AI_AUTOMATION.md](EASYEDA_AI_AUTOMATION.md)):
+  * [hardware/easyeda/direct-bridge/README_DIRECT_BRIDGE.md](../hardware/easyeda/direct-bridge/README_DIRECT_BRIDGE.md) — 커스텀 `.eext` 확장(`noah-direct-control.eext`), 로컬 데몬 & CLI

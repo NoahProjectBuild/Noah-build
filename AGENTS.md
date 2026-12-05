@@ -60,6 +60,7 @@ git merge main
 * 물리/전기/펌웨어 안전 정책: [SECURITY.md](SECURITY.md)
 * 전체 마스터 플랜 · 토크 예산: [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)
 * Stage 1A FOC 보드 확정 사양 · 실물 핀맵: [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)
+* EasyEDA Pro MCP 연동 · 커스텀 Direct Bridge 확장 가이드: [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)
 * Stage 1C 펌웨어 아키텍처 · 5단계 브링업: [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md)
 * 1단계 기구 · 전장 BOM: [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md)
 * JLCPCB 발주 · 초기 전원 인가 가이드: [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)
