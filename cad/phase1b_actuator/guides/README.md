@@ -2,8 +2,8 @@
 
 목표: `5010 360KV` 후방 샤프트 모터와 `Board1 v1.0` PCB를 수용하는 **`Ø85.0 × 68.0 mm`, `≤ 305 g`, `7.0:1` 전위 헤링본 1단 유성감속기(`ICD-ACT-1B`)** 를 Fusion 360/FreeCAD로 모델링하고 Bambu Lab H2D(`PA6-CF`)로 출력·검수합니다.
 
-> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
-> *(Tier 1 상세 레퍼런스 `docs/MECHANICAL_1B_ACTUATOR.md` 작성 예정)*
+> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · Tier 1 상세 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+> **Fusion 360 자동 치형 스크립트**: [../scripts/generate_noah_herringbone_gears.py](../scripts/generate_noah_herringbone_gears.py) (`Shift+S` 실행 / `--verify` CLI 검산)
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 단계 | 가이드 | 대상 산출물 (`cad/phase1b_actuator/`) | 이번 단계에서 익히는 핵심 기술 / 수식 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **1B-1** | `GUIDE_1B1_MOTOR_AND_COUPON.md` *(작성 예정)* | `motor_5010_ref.step` · `h2d_tolerance_coupon.step` | 후방 샤프트 `5010 360KV` 실측, H2D `PA6-CF` 공차(베어링 `+0.15 mm`, `M3` 인서트 `Ø4.0×7.0`, 평행핀 `+0.06~0.08 mm`) | 베어링 헐거움/크랙 없음, 평행핀 손압입·열압 인서트 고정 확인 |
-| **1B-2** | `GUIDE_1B2_HERRINGBONE_GEAR.md` *(작성 예정)* | `sun_12t.step` · `planet_30t.step` · `ring_72t_split.step` | $m_t=0.90\text{ mm}$ ($m_n=0.8345\text{ mm}$), $\alpha_n=20^\circ$, $\beta=22^\circ$, $b=5+5\text{ mm}$, **`12/30/72`** (`7.0:1`), 법선 전위 $x_{n,s}=+0.28, x_{n,p}=0, x_{n,r}=+0.28$, **상/하 2분할 링기어** | `PCD Ø76.0 mm` `6× M3` 홀과 링 이뿌리(`Ø67.52 mm`) 사이 **`2.54 mm`** 살두께 확보 |
-| **1B-3** | `GUIDE_1B3_CARRIER_AND_HUB.md` *(작성 예정)* | `carrier.step` · `output_hub.step` | `MR105ZZ (5×10×4) ×2` + 중앙 `2.0 mm` 단턱 립, `6708-2RS (40×50×6) ×2` 예압 스페이서/캡, 출력 `PCD Ø32.0 mm`(**`30°+60°k` 위상**) + `Ø20.0×2.0 mm` 파일럿 보스 | 캐리어 핀(`PCD Ø38.24 mm`, `0°/120°/240°`)과 볼트 간섭 `0건`, 출력축 유격 `0` |
-| **1B-4** | `GUIDE_1B4_PCB_COVER_AND_QA.md` *(작성 예정)* | `rear_pcb_cover.step` · `actuator_asm_v23.step` | `Board1 v1.0` 실장(`Ø54 mm`), `CN1/CN2` **90° 피그테일 측면 포켓** & `-X` `USB-C` 슬롯(`12×7 mm`), `Ø6×2.5 mm` 직경착자 자석 `MT6701` 정렬 | 외곽 `≤ Ø85.0×68.0 mm`, 단품 `≤ 305 g`, 역구동 마찰 `≤ 0.25 Nm`, 백래시 `≤ 0.5°`, 에어갭 `0.8±0.3 mm` |
+| **1B-1** | [GUIDE_1B1_MOTOR_AND_COUPON.md](GUIDE_1B1_MOTOR_AND_COUPON.md) | `motor_5010_ref.step` · `h2d_tolerance_coupon.step` | 후방 샤프트 `5010 360KV` 실측, H2D `PA6-CF` 공차(베어링 `+0.15 mm`, `M3` 인서트 `Ø4.0×7.0`, 평행핀 `+0.06~0.08 mm`) | 베어링 헐거움/크랙 없음, 평행핀 손압입·열압 인서트 고정 확인 |
+| **1B-2** | [GUIDE_1B2_HERRINGBONE_GEAR.md](GUIDE_1B2_HERRINGBONE_GEAR.md) | `sun_12t.step` · `planet_30t.step` · `ring_72t_split.step` | $m_t=0.90\text{ mm}$ ($m_n=0.8345\text{ mm}$), $\alpha_n=20^\circ$, $\beta=22^\circ$, $b=5+5\text{ mm}$, **`12/30/72`** (`7.0:1`), 법선 전위 $x_{n,s}=+0.28, x_{n,p}=0, x_{n,r}=+0.28$, **상/하 2분할 링기어** | `PCD Ø76.0 mm` `6× M3` 홀과 링 이뿌리(`Ø67.52 mm`) 사이 **`2.54 mm`** 살두께 확보 |
+| **1B-3** | [GUIDE_1B3_CARRIER_AND_HUB.md](GUIDE_1B3_CARRIER_AND_HUB.md) | `carrier.step` · `output_hub.step` | `MR105ZZ (5×10×4) ×2` + 중앙 `2.0 mm` 단턱 립, `6708-2RS (40×50×6) ×2` 예압 스페이서/캡, 출력 `PCD Ø32.0 mm`(**`30°+60°k` 위상**) + `Ø20.0×2.0 mm` 파일럿 보스 | 캐리어 핀(`PCD Ø38.24 mm`, `0°/120°/240°`)과 볼트 간섭 `0건`, 출력축 유격 `0` |
+| **1B-4** | [GUIDE_1B4_PCB_COVER_AND_QA.md](GUIDE_1B4_PCB_COVER_AND_QA.md) | `rear_pcb_cover.step` · `actuator_asm_v23.step` | `Board1 v1.0` 실장(`Ø54 mm`, `4× M3`), `CN1/CN2` **90° 피그테일 측면 포켓** & `-X` `USB-C` 슬롯(`12×7 mm`), `Ø6×2.5 mm` 직경착자 자석 `MT6701` 정렬 | 외곽 `≤ Ø85.0×68.0 mm`, 단품 `≤ 305 g`, 역구동 마찰 `≤ 0.25 Nm`, 백래시 `≤ 0.5°`, 에어갭 `0.8±0.3 mm` |
 
 ---
 
