@@ -9,7 +9,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 | 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
 | :---: | :---: | :---: |
 | ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](docs/assets/noah_modular_arm_concept.png) |
-| 전후방 `Hip_AA` 롤 + C-브래킷 + 90° 직교 동축 `Hip_FE`/`Knee_FE` 2연장(`3×4=12축`), `20T:30T` 알루미늄 풀리·텐셔너, 상판 `ModPort` | `Ø54 mm` 4층 FOC PCB → 측면 피그테일 커버 → `5010 360KV` → `7.0:1` 헤링본 & 링(`PCD Ø76`) → `6708-2RS ×2` 복열 베어링 → `PCD Ø32` 출력 허브 | 상판 `mount_top_front` `80×80 mm` 플랜지에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 볼트온 + 후방 배터리 트림 |
+| MIT Mini Cheetah식 전·후방 `Ab/Ad` 롤 → `[내측 Hip \| 중앙 T-허브 \| 외측 Knee]` 전방 돌출 샌드위치(`3×4=12축`) + 중공 벨트 내장 상부 링크, 상판 `ModPort` | `Ø54 mm` 4층 FOC PCB → 측면 피그테일 커버 → `5010 360KV` → `7.0:1` 헤링본 & 링(`PCD Ø76`) → `6708-2RS ×2` 복열 베어링 → `PCD Ø32` 출력 허브 | 동일 12-DOF 본체의 상판 `Noah-ModPort` 그리드에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 장착(`AUX_XT30`·`USB-C` 직결) |
 
 ---
 
