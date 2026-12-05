@@ -3,6 +3,7 @@
 * **담당 트랙**: `Track 3-CAD` (단독 소유)
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§2 ICD-LEG-2`, `§3 ICD-MODPORT`), [../../contracts/icd_electrical_can.md](../../contracts/icd_electrical_can.md)
 * **선행 단계 대체 스텁**: 액추에이터 더미 실린더(`Ø85×68 mm`, `PCD Ø76 mm`) ×4 + `RPi 5`·6S 배터리·`OAK-D Lite` 치수 블록만으로 독립 설계 가능
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 설계 사양
 

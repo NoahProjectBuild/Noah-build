@@ -69,12 +69,14 @@ git merge main
 
 ## 5. 핵심 기준 문서 (Single Source of Truth)
 
+* 전 Phase (0~6) 2계층 가이드 허브 & 집필 표준 템플릿: [docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md), [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md)
 * 병렬 개발 경계 계약 (기구 · 전장/CAN · ROS 2 ICD): [contracts/README.md](contracts/README.md), [contracts/system_params.yaml](contracts/system_params.yaml)
 * 프로젝트 로드맵 & 오픈 기여 트랙: [docs/ROADMAP.md](docs/ROADMAP.md)
 * 기여 가이드 & PR 체크리스트: [CONTRIBUTING.md](CONTRIBUTING.md)
 * 물리/전기/펌웨어 안전 정책: [SECURITY.md](SECURITY.md)
 * 전체 마스터 플랜 · 토크 예산: [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)
 * Stage 1A FOC 보드 확정 사양 · 실물 핀맵: [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)
+* Stage 1B QDD 액추에이터 기구 레퍼런스 · Fusion 360 가이드: [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md), [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md)
 * EasyEDA Pro MCP 연동 · 커스텀 Direct Bridge 확장 가이드: [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)
 * Stage 1C 펌웨어 아키텍처 · 5단계 브링업: [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md)
 * 1단계 기구 · 전장 BOM: [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md)

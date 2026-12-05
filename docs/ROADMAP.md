@@ -2,25 +2,27 @@
 
 이 문서는 **Noah** 프로젝트의 전체 단계(Phase 0 ~ Phase 6)별 **정량 합격 기준(Definition of Done)** 과, 여러 기여자가 선행 단계 완료를 기다리지 않고 동시에 개발할 수 있는 **병렬 프로젝트 구조 및 오픈 기여 트랙**을 정리합니다.
 
-> 시스템 상세 사양·수식은 [MASTER_PLAN.md](MASTER_PLAN.md), 모듈 간 고정 경계 계약(ICD)은 [../contracts/README.md](../contracts/README.md), 기여 절차는 [../CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요.
+> 시스템 상세 사양·수식은 [MASTER_PLAN.md](MASTER_PLAN.md), 모듈 간 고정 경계 계약(ICD)은 [../contracts/README.md](../contracts/README.md), 기여 절차는 [../CONTRIBUTING.md](../CONTRIBUTING.md), **전 Phase 통합 가이드 허브(2계층 레고 설명서)는 [GUIDES_INDEX.md](GUIDES_INDEX.md)** 를 참고하세요.
 
-![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png)
+| Phase 3~5 기본 본체 (`12-DOF` 직교 고관절 + `ModPort`) | Phase 6 모바일 매니퓰레이션 (`Noah-Arm` 상판 도킹) |
+| :---: | :---: |
+| ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](assets/noah_quadruped_concept.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](assets/noah_modular_arm_concept.png) |
 
 ---
 
 ## 1. Phase 0 ~ 6 마일스톤 및 정량 합격 게이트 (Exit Criteria / DoD)
 
-| Phase | 세부 단계 | 핵심 산출물 | 정량 합격 게이트 (Definition of Done) | 상태 |
+| Phase | 세부 단계 | 핵심 산출물 & 가이드 목차 | 정량 합격 게이트 (Definition of Done) | 상태 |
 | :---: | :--- | :--- | :--- | :---: |
-| **Phase 0** | 사양 · `contracts/` 확정 | [MASTER_PLAN.md](MASTER_PLAN.md), [contracts/](../contracts/README.md), [BOM_PHASE1_LEG.md](BOM_PHASE1_LEG.md) | 공차중량(`≤ 5.65 kg`)·전위기어·회생클램프 전장·`ModPort`·병렬 ICD 4종 간섭 `0건` 검증 | **완료 (`v2.3`)** |
-| **Phase 1A** | `Ø54 mm` 4층 FOC PCB | [HARDWARE_1A_ACTUATOR_PCB.md](HARDWARE_1A_ACTUATOR_PCB.md), [JLCPCB 패키지](../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | 라이브 DRC `0건`, LCSC 누락 `0건`, Gerber/BOM/CPL/3D OBJ 검증 완료 | **완료** |
-| **Phase 1B** | 액추에이터 1호기 기구 | [cad/phase1b_actuator/](../cad/phase1b_actuator/README.md) (`7.0:1` 전위 헤링본 `STEP`) | 단품 총중량 **`≤ 305 g`**, 외곽 **`≤ Ø85.0 × 68.0 mm`**, 무전원 역구동 마찰 **`≤ 0.25 Nm`**, 백래시 **`≤ 0.5°`**, `MT6701` 에어갭 `0.8±0.3 mm` | **진행 대기 (병렬 가능)** |
-| **Phase 1C** | 펌웨어 & 단품 벤치 | [FIRMWARE_1C_ACTUATOR.md](FIRMWARE_1C_ACTUATOR.md), `1C-0` 공용 패치, `grade.ps1` | 호스트 테스트 전 항목 PASS, `1 kHz` MIT-CAN 손실 **`< 0.05%`**, 오픈벤치 연속 `10 A` 5분 구동 시 MOSFET **`< 75 °C`**, 워치독 `200 ms` 차단 | **스타터 키트 완료 / `1C-0`·실물 대기** |
-| **Phase 2** | 3-DOF 다리 & 수직 지그 | [cad/phase2_leg_jig/](../cad/phase2_leg_jig/README.md), `noah_hardware`, `noah_leg_controllers` | 하드스톱 호밍 반복 정밀도 **`≤ ±0.5°`**, `1 kHz` 지터 **`< 0.25 ms`**, `2.5 kg` 스쿼트 50회 벨트 이빨 튐/기어 손상 `0건`, **`10 cm` 자유낙하 착지** 및 `MGN12H 500 mm` 지그 점프 이륙 | **예정 (병렬 가능)** |
-| **Phase 3** | 12-DOF 본체 · `ModPort` | [cad/phase3_chassis/](../cad/phase3_chassis/README.md), [hardware/pdb_estop_3/](../hardware/pdb_estop_3/README.md), RPi 5 통합 | 기본 완성차 총중량 **`≤ 5.65 kg`**, `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상, **E-Stop 차단 시 회생 스파이크 `VBUS < 30.5 V`** 및 RPi 5 유지 | **예정 (병렬 가능)** |
-| **Phase 4** | 보행 제어 & Sim-to-Real | [sim/mujoco/](../sim/mujoco/README.md), `noah_mujoco_sim`, `noah_locomotion` (`4A~4C`) | 무부하 평지 속도 **`≥ 0.6 m/s`**, 상판 **`1.0 kg` 탑재 보행(`≥ 0.35 m/s`)**, 측면 푸시 복원, `21700 4500 mAh` 기준 연속 보행 15분간 열 디레이팅 미진입 | **예정 (병렬 가능)** |
-| **Phase 5** | 비전 자율주행 | [noah_perception_nav](../software/ros2_ws/src/noah_perception_nav/README.md) (`OAK-D Lite` / `D435i`) | 전방 장애물 `≥ 0.4 m` 전 정지/우회, 온보드 단독(`≥ 15 FPS` 비전 + `1 kHz` 제어 동시 구동, 스로틀링 `0회`) 실내 `20 m` 무충돌 완주 | **예정 (병렬 가능)** |
-| **Phase 6** | 모듈형 로봇팔 · 매니퓰레이션 | [cad/modules/](../cad/modules/README.md), [noah_manipulation](../software/ros2_ws/src/noah_manipulation/README.md) | 팔 장착 보행 총중량 **`≤ 6.80 kg`**(수납 보행), 정적 4발 지지 상태에서 팔 최대 신전 + **`300 g` 대상물 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 | **예정 (병렬 가능)** |
+| **Phase 0** | 사양 · `contracts/` 확정 | [MASTER_PLAN.md](MASTER_PLAN.md), [contracts/](../contracts/README.md), [guides_phase0/](guides_phase0/README.md) | 공차중량(`≤ 5.65 kg`)·전위기어·회생클램프 전장·`ModPort`·병렬 ICD 4종 간섭 `0건` 검증 | **완료 (`v2.3`)** |
+| **Phase 1A** | `Ø54 mm` 4층 FOC PCB | [HARDWARE_1A_ACTUATOR_PCB.md](HARDWARE_1A_ACTUATOR_PCB.md), [hardware/easyeda/](../hardware/easyeda/README.md), [JLCPCB 패키지](../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | 라이브 DRC `0건`, LCSC 누락 `0건`, Gerber/BOM/CPL/3D OBJ 검증 완료 | **완료** |
+| **Phase 1B** | 액추에이터 1호기 기구 | [cad/phase1b_actuator/](../cad/phase1b_actuator/README.md) · [가이드 목차](../cad/phase1b_actuator/guides/README.md) (`7.0:1` 전위 헤링본 `STEP`) | 단품 총중량 **`≤ 305 g`**, 외곽 **`≤ Ø85.0 × 68.0 mm`**, 무전원 역구동 마찰 **`≤ 0.25 Nm`**, 백래시 **`≤ 0.5°`**, `MT6701` 에어갭 `0.8±0.3 mm` | **진행 대기 (병렬 가능)** |
+| **Phase 1C** | 펌웨어 & 단품 벤치 | [FIRMWARE_1C_ACTUATOR.md](FIRMWARE_1C_ACTUATOR.md), [가이드 목차](../firmware/actuator_esp32s3/guides/README.md), `grade.ps1` | 호스트 테스트 전 항목 PASS, `1 kHz` MIT-CAN 손실 **`< 0.05%`**, 오픈벤치 연속 `10 A` 5분 구동 시 MOSFET **`< 75 °C`**, 워치독 `200 ms` 차단 | **스타터 키트 완료 / `1C-0`·실물 대기** |
+| **Phase 2** | 3-DOF 다리 & 수직 지그 | [cad/phase2_leg_jig/](../cad/phase2_leg_jig/guides/README.md), [noah_hardware](../software/ros2_ws/src/noah_hardware/guides/README.md), [noah_leg_controllers](../software/ros2_ws/src/noah_leg_controllers/guides/README.md) | 하드스톱 호밍 반복 정밀도 **`≤ ±0.5°`**, `1 kHz` 지터 **`< 0.25 ms`**, `2.5 kg` 스쿼트 50회 벨트 이빨 튐/기어 손상 `0건`, **`10 cm` 자유낙하 착지** 및 `MGN12H 500 mm` 지그 점프 이륙 | **예정 (병렬 가능)** |
+| **Phase 3** | 12-DOF 본체 · `ModPort` | [cad/phase3_chassis/](../cad/phase3_chassis/guides/README.md), [pdb_estop_3](../hardware/pdb_estop_3/guides/README.md), [noah_state_estimator](../software/ros2_ws/src/noah_state_estimator/guides/README.md) | 기본 완성차 총중량 **`≤ 5.65 kg`**, `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상, **E-Stop 차단 시 회생 스파이크 `VBUS < 30.5 V`** 및 RPi 5 유지 | **예정 (병렬 가능)** |
+| **Phase 4** | 보행 제어 & Sim-to-Real | [sim/mujoco/](../sim/mujoco/guides/README.md), [noah_locomotion](../software/ros2_ws/src/noah_locomotion/guides/README.md) (`4A~4C`) | 무부하 평지 속도 **`≥ 0.6 m/s`**, 상판 **`1.0 kg` 탑재 보행(`≥ 0.35 m/s`)**, 측면 푸시 복원, `21700 4500 mAh` 기준 연속 보행 15분간 열 디레이팅 미진입 | **예정 (병렬 가능)** |
+| **Phase 5** | 비전 자율주행 | [noah_perception_nav](../software/ros2_ws/src/noah_perception_nav/guides/README.md) (`OAK-D Lite` / `D435i`) | 전방 장애물 `≥ 0.4 m` 전 정지/우회, 온보드 단독(`≥ 15 FPS` 비전 + `1 kHz` 제어 동시 구동, 스로틀링 `0회`) 실내 `20 m` 무충돌 완주 | **예정 (병렬 가능)** |
+| **Phase 6** | 모듈형 로봇팔 · 매니퓰레이션 | [cad/modules/](../cad/modules/guides/README.md), [noah_manipulation](../software/ros2_ws/src/noah_manipulation/guides/README.md) | 팔 장착 보행 총중량 **`≤ 6.80 kg`**(수납 보행), 정적 4발 지지 상태에서 팔 최대 신전 + **`300 g` 대상물 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 | **예정 (병렬 가능)** |
 
 ---
 

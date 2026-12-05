@@ -2,6 +2,7 @@
 
 * **담당 트랙**: `Track 4` (**단일 소유** — [../../software/ros2_ws/src/noah_description/README.md](../../software/ros2_ws/src/noah_description/README.md)와 자동 변환 스크립트로 일원화 관리)
 * **참조 경계 계약**: [../../contracts/system_params.yaml](../../contracts/system_params.yaml), [../../contracts/icd_ros2_interfaces.md](../../contracts/icd_ros2_interfaces.md)
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 병렬 개발 운영 원칙 (Zero-CAD-Wait)
 
