@@ -1,6 +1,6 @@
 # Noah — 프로젝트 전역 에이전트 가이드 (`AGENTS.md`)
 
-이 문서는 `Noah` 저장소의 모든 디렉터리(`hardware/`, `cad/`, `firmware/`, `software/`, `sim/`, `docs/`)에서 작업하는 에이전트(Antigravity, Claude Code, Codex, Cursor 등)가 **메인테이너 공동 개발**과 **오픈소스 기여 PR** 모두에서 공통으로 따르는 헌장과 기술 기준입니다.
+이 문서는 `Noah` 저장소의 모든 디렉터리(`contracts/`, `hardware/`, `cad/`, `firmware/`, `software/`, `sim/`, `docs/`)에서 작업하는 에이전트(Antigravity, Claude Code, Codex, Cursor 등)가 **메인테이너 공동 개발**과 **다인 병렬 오픈소스 기여 PR** 모두에서 공통으로 따르는 헌장과 기술 기준입니다.
 
 ## 1. 협업 모델 (Maintainer Co-Development & Open-Source Contributors)
 
@@ -35,11 +35,12 @@ git merge main
 
 | 영역 | 경로 | 사용자 / 기여자 주도 작업 | AI 에이전트 협업 및 필수 검증 |
 | :--- | :--- | :--- | :--- |
-| **하드웨어 / PCB** | `hardware/` | 부품 선정, 배치/배선, 실장 검증, JLCPCB 발주 | 데이터시트·DRC·전원/열 감사, 요청 시 수술적 보완 (`DRC 0건` 확인) |
-| **기구 / CAD** | `cad/fusion360/` | Fusion 360 직접 모델링, 5010 모터 실측, H2D 출력·조립 | 기어 수식·공차 가이드·간섭 리뷰 (무단 일괄 생성 금지, STEP 포함 권장) |
+| **경계 계약 (ICD)** | `contracts/` | 모듈 간 치수·볼트원·전장·ROS 2 인터페이스 합의 | 타 트랙 영향 분석 및 `[ICD]` 합의 전 임의 수치 변경 금지 |
+| **하드웨어 / PCB** | `hardware/` | 부품 선정, `Board1` / `pdb_estop_3` 설계·검증, 발주 | 데이터시트·DRC·회생 과전압(`>28.5V` 클램프)/열 감사 (`DRC 0건` 확인) |
+| **기구 / CAD** | `cad/` (`phase1b~modules/`) | Fusion 360/FreeCAD 모델링(`STEP`), H2D 출력·조립 | 전위기어 수식·`ICD` 플랜지 간섭 리뷰 (무단 일괄 생성 금지, STEP 필수) |
 | **펌웨어** | `firmware/actuator_esp32s3/` | 핵심 로직 구현(`1C-1~1C-5`), 배선·벤치 검증 | `.\firmware\actuator_esp32s3\grade.ps1 0` / `all` / `pio` 검증, 고출력 단계 무단 진입 금지 |
-| **제어 SW / 시뮬** | `software/`, `sim/mujoco/` | PC CAN 컨트롤러(`1C-6`), IK, MuJoCo·지그 실험 | `python -m pytest software/leg_controller/tests -v` 및 `bench_cli.py --interface virtual` 검증 |
-| **문서 / 로드맵** | `docs/`, `README.md` | 단계별 가이드·트러블슈팅·실험 로그 공유 | 상대 경로 링크 무결성 및 실측/코드 기준 정합성 검증 |
+| **제어 SW / 시뮬** | `software/` (`leg_controller`, `ros2_ws`), `sim/mujoco/` | `1C-6` CLI, `ROS 2 Jazzy` 5-param 제어, MuJoCo·지그·로봇팔 실험 | `pytest software/leg_controller/tests -v`, `vcan`/MuJoCo 트윈 및 단일 소유권 준수 |
+| **문서 / 로드맵** | `docs/`, `README.md` | 단계별 가이드·트러블슈팅·실험 로그 공유 | 상대 경로 링크 무결성 및 `contracts/system_params.yaml` 정합성 검증 |
 
 ## 4. 절대 불변 안전 및 인터페이스 규격 (Non-Negotiable Invariants)
 
@@ -51,10 +52,11 @@ git merge main
    * `CAN / USB / 기타`: `CAN_TX=17, CAN_RX=18`, `USB_D-=19, USB_D+=20`, `STAT_LED=14`, `BOOT=0`
 2. **`CN1, CN2` (`XT30APB(2+2)-M`)**: `Pad 1 = CAN_H`, `Pad 2 = CAN_L`, `Pad 3 = GND (-)`, `Pad 4 = VM (+)`
 3. **`DRV8323RS` CSA 설정**: Register `0x06` Bit 9 (`VREF_DIV = 1`)를 항상 유지해 `VREF/2 = 1.65 V` 양방향 센싱 보장 (`0x0243` / `0x0283`).
-4. **고전압·모터 안전**: `VBUS < 6 V` 아밍 차단, `200 ms` CAN 워치독, `75~90 °C` 열 디레이팅, `24V` 외부 `100~220 µF` 전해캡 및 전류 제한 PSU 조건을 우회하지 않습니다. ([SECURITY.md](SECURITY.md) 참고)
+4. **고전압·모터·배전 안전**: `VBUS < 6 V` 아밍 차단, `200 ms` CAN 워치독, `75~90 °C` 열 디레이팅, `24V` 외부 `100~220 µF` 분산 전해캡, 전류 제한 PSU 조건, 그리고 본체 E-Stop 차단 시 회생 과전압 클램프(`> 28.5 V` 브레이크 초퍼, `VBUS < 30.5 V`) 및 상판 `AUX_XT30` Cold-Swap 원칙을 우회하지 않습니다. ([SECURITY.md](SECURITY.md), [contracts/icd_electrical_can.md](contracts/icd_electrical_can.md) 참고)
 
 ## 5. 핵심 기준 문서 (Single Source of Truth)
 
+* 병렬 개발 경계 계약 (기구 · 전장/CAN · ROS 2 ICD): [contracts/README.md](contracts/README.md), [contracts/system_params.yaml](contracts/system_params.yaml)
 * 프로젝트 로드맵 & 오픈 기여 트랙: [docs/ROADMAP.md](docs/ROADMAP.md)
 * 기여 가이드 & PR 체크리스트: [CONTRIBUTING.md](CONTRIBUTING.md)
 * 물리/전기/펌웨어 안전 정책: [SECURITY.md](SECURITY.md)

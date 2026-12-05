@@ -14,6 +14,8 @@
    * 초기 테스트(`Stage 1 ~ 4`)는 반드시 **전류 제한 기능(OCP)이 있는 DC 파워서플라이**(`0.3 A → 0.5 A → 1~3 A`)로 진행하며, 검증 전에 고방전 6S LiPo 배터리를 직결하지 마세요.
 3. **기구 협착 및 회전 안전**:
    * `Enter Motor Mode (0xFC)` 명령을 보내기 전 감속기·링크 주변의 손·케이블 간섭을 제거하고, 비상 정지(전원 차단 스위치 또는 `0xFD Exit Motor Mode`) 경로를 확보하세요.
+4. **본체 E-Stop 회생제동 클램프 & 상판 `ModPort` Cold-Swap**:
+   * 12-DOF 본체 배전 보드(`hardware/pdb_estop_3/`)는 E-Stop 개방 시 모터 회생 에너지에 의한 과전압 파괴를 막기 위해 **`VBUS > 28.5 V` 능동 브레이크 저항 클램프(`VBUS < 30.5 V` 유지)** 를 반드시 포함해야 하며, 상판 `AUX_XT30` 확장 모듈 연결·분리는 반드시 모터 `VM`이 차단된 **Cold-Swap** 상태에서 수행하세요. ([contracts/icd_electrical_can.md](contracts/icd_electrical_can.md) 참고)
 
 ---
 

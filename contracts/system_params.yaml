@@ -1,0 +1,164 @@
+# Noah System Parameters — Single Source of Truth (v2.3)
+# Coordinate Convention: REP-103 (+X forward, +Y left, +Z up, right-hand rule)
+
+version: "2.3.0"
+
+mass_budget_kg:
+  curb_weight_max: 5.65
+  curb_weight_nominal_lipo: 5.49
+  curb_weight_nominal_21700: 5.56
+  actuator_unit_max: 0.305
+  actuator_12x_max: 3.660
+  chassis_and_4legs_max: 0.980
+  battery_6s_max: 0.460
+  avionics_and_harness_max: 0.550
+  payload_dynamic_walk_max: 1.15
+  gross_weight_dynamic_walk_max: 6.80
+  payload_static_manip_max: 1.60
+  gross_weight_static_manip_max: 7.25
+
+geometry_m:
+  body_length_hip_to_hip: 0.350       # FL/FR X = +0.175, RL/RR X = -0.175
+  body_width_hip_aa: 0.140            # Left Y = +0.070, Right Y = -0.070
+  hip_aa_to_thigh_offset_d1: 0.075    # Lateral offset from Hip_AA axis to thigh sagittal plane
+  stance_width_neutral: 0.290         # 0.140 + 2 * 0.075
+  stance_width_walk_trim: 0.250       # Effective lateral lever d_eff = 0.055 m (-27% Hip_AA torque)
+  thigh_length_l1: 0.160
+  calf_length_l2: 0.160               # Measured from Knee_FE axis to spherical foot center
+  foot_sphere_radius: 0.014           # TPU 95A pad radius
+  stand_height_nominal_kinematic: 0.2263  # Knee = -90 deg (ground clearance = 0.2403 m)
+  stand_height_high_kinematic: 0.2621     # Knee = -70 deg (ground clearance = 0.2761 m, +23.3% Fz)
+  battery_slide_rail_travel: 0.045    # +-45 mm fore/aft trim
+
+actuator_qdd:
+  motor_model: "5010_360KV_rear_shaft"
+  pole_pairs: 7
+  kv_rpm_per_v: 360.0
+  kt_nm_per_a: 0.025
+  phase_resistance_ohm: 0.12
+  nominal_vbus_v: 24.0
+  max_duty_voltage_ratio: 0.92
+  continuous_current_a: 10.0
+  peak_current_a: 25.0
+  adc1_linear_current_min_a: -31.0
+  adc1_linear_current_max_a: 29.0
+  planetary_gear:
+    ratio: 7.0
+    transverse_module_mt_mm: 0.90
+    normal_module_mn_mm: 0.8345
+    helix_angle_deg: 22.0
+    normal_pressure_angle_deg: 20.0
+    face_width_total_mm: 10.0         # 5.0 + 5.0 mm double-helical (herringbone)
+    teeth_sun: 12
+    teeth_planet: 30
+    teeth_ring: 72
+    num_planets: 3
+    profile_shift_normal:
+      x_sun: 0.28
+      x_planet: 0.00
+      x_ring_internal: 0.28
+    efficiency: 0.88
+  knee_belt:
+    profile: "HTD-3M"
+    width_mm: 9.0
+    belt_code: "405-3M"
+    belt_teeth: 135
+    pulley_driver_teeth: 20
+    pulley_driven_teeth: 30
+    pulley_material: "Aluminum_6061"
+    additional_ratio: 1.5
+    total_knee_ratio: 10.5
+    efficiency: 0.95
+  envelope_icd_mm:
+    outer_diameter: 85.0
+    axial_length_body: 68.0
+    stator_bolt_pcd: 76.0
+    stator_bolts: "6x_M3"
+    output_bolt_pcd: 32.0
+    output_bolts: "6x_M3_phase_offset_30deg"
+    output_pilot_boss_diameter: 20.0
+    output_pilot_boss_height: 2.0
+  inertia_estimate_kg_m2:
+    rotor_plus_sun_inertia: 0.000028
+    reflected_armature_hip_7_0: 0.00137   # J_rotor * 7.0^2
+    reflected_armature_knee_10_5: 0.00309 # J_rotor * 10.5^2
+
+joints_per_leg:
+  # Zero pose (0 rad): Hip_AA vertical downward, Hip_FE thigh along -Z, Knee_FE straight colinear with thigh
+  # Axis directions in REP-103: Hip_AA = +X, Hip_FE = +Y (positive rotates thigh backward/upward per RHR; sign convention fixed in URDF), Knee_FE = +Y
+  hip_aa:
+    gear_ratio: 7.0
+    continuous_torque_nm: 1.54
+    peak_torque_nm: 3.85
+    max_speed_rad_s: 118.9
+    rom_deg: [-45.0, 45.0]
+    homing_hardstop_left_deg: 45.0    # Left leg abduction outward (+X axis RHR)
+    homing_hardstop_right_deg: -45.0  # Right leg abduction outward (+X axis RHR)
+  hip_fe:
+    gear_ratio: 7.0
+    continuous_torque_nm: 1.54
+    peak_torque_nm: 3.85
+    max_speed_rad_s: 118.9
+    rom_deg: [-60.0, 120.0]
+    homing_hardstop_deg: -60.0        # Forward/upward crouch fold stop
+  knee_fe:
+    gear_ratio: 10.5
+    continuous_torque_nm: 2.19
+    peak_torque_nm: 5.49
+    max_speed_rad_s: 79.3
+    rom_deg: [-155.0, -25.0]
+    homing_hardstop_deg: -155.0       # Full flexion stop
+
+homing_procedure:
+  sequence: ["knee_fe", "hip_fe", "hip_aa"]
+  torque_clamp_nm: 0.80
+  creep_velocity_rad_s: 0.50
+  velocity_lpf_cutoff_hz: 20.0
+  stall_velocity_threshold_rad_s: 0.05
+  stall_dwell_ms: 300
+
+can_topology:
+  bitrate_bps: 1000000
+  buses:
+    can0:
+      subsystem: "FL_leg"
+      joints:
+        fl_hip_aa_joint:  { node_id: 1,  tx_id: 0x001, rx_id: 0x101, terminated_120ohm: false }
+        fl_hip_fe_joint:  { node_id: 2,  tx_id: 0x002, rx_id: 0x102, terminated_120ohm: false }
+        fl_knee_fe_joint: { node_id: 3,  tx_id: 0x003, rx_id: 0x103, terminated_120ohm: true }
+    can1:
+      subsystem: "FR_leg"
+      joints:
+        fr_hip_aa_joint:  { node_id: 4,  tx_id: 0x004, rx_id: 0x104, terminated_120ohm: false }
+        fr_hip_fe_joint:  { node_id: 5,  tx_id: 0x005, rx_id: 0x105, terminated_120ohm: false }
+        fr_knee_fe_joint: { node_id: 6,  tx_id: 0x006, rx_id: 0x106, terminated_120ohm: true }
+    can2:
+      subsystem: "RL_leg"
+      joints:
+        rl_hip_aa_joint:  { node_id: 7,  tx_id: 0x007, rx_id: 0x107, terminated_120ohm: false }
+        rl_hip_fe_joint:  { node_id: 8,  tx_id: 0x008, rx_id: 0x108, terminated_120ohm: false }
+        rl_knee_fe_joint: { node_id: 9,  tx_id: 0x009, rx_id: 0x109, terminated_120ohm: true }
+    can3:
+      subsystem: "RR_leg"
+      joints:
+        rr_hip_aa_joint:  { node_id: 10, tx_id: 0x00A, rx_id: 0x10A, terminated_120ohm: false }
+        rr_hip_fe_joint:  { node_id: 11, tx_id: 0x00B, rx_id: 0x10B, terminated_120ohm: false }
+        rr_knee_fe_joint: { node_id: 12, tx_id: 0x00C, rx_id: 0x10C, terminated_120ohm: true }
+    can4:
+      subsystem: "AUX_modport_payload"
+      node_id_range: [1, 15]
+      rate_hz_up_to_3_axes: 1000
+      rate_hz_4_to_6_axes: 500
+      unpopulated_dummy_termination_ohm: 120
+
+modport_v1:
+  frame_id: "mount_top_front"
+  parent_frame: "base_link"
+  xyz_m: [0.095, 0.0, 0.052]
+  rpy_rad: [0.0, 0.0, 0.0]
+  flange_footprint_mm: [80.0, 80.0]   # X in [+55, +135] mm, Y in [-40, +40] mm
+  bolt_grid_pitch_mm: 40.0
+  bolt_spec: "M4_heat_set_max_depth_6mm"
+  dowel_pins: "2x_D5_H7"
+  aux_power_connector: "XT30APB(2+2)-F_24V_15A_ColdSwap"
+  aux_usb_connector: "USB3_5V_500mA_max_data_and_camera_only"
