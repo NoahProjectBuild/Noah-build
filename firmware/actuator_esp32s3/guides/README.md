@@ -2,6 +2,8 @@
 
 목표: **1A PCB 설계 때처럼** 플랫폼 설정·핀맵·ESP32-S3 하드웨어 래퍼와 자동 채점기(`grade.ps1`)는 제공받고, 핵심 펌웨어 로직 6단계를 **C++ 기초 문법부터 하나씩 배우며** 직접 채워 넣습니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) · 전장/CAN 계약: [../../../contracts/icd_electrical_can.md](../../../contracts/icd_electrical_can.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+
 ---
 
 ## 1. 매 단계 진행 루틴 (4단계)
@@ -26,3 +28,12 @@
 | **1C-4** | [GUIDE_1C4_IMPEDANCE.md](GUIDE_1C4_IMPEDANCE.md) | [impedance_controller.h](../include/core/impedance_controller.h) | 구조체 메서드, QDD 감속비 물리, 임피던스·열 디레이팅 | `.\firmware\actuator_esp32s3\grade.ps1 4` |
 | **1C-5** | [GUIDE_1C5_SAFETY_FSM.md](GUIDE_1C5_SAFETY_FSM.md) | [safety_supervisor.h](../include/core/safety_supervisor.h) | 클래스 상태 메모리(`_`), `enum class`, 안전 FSM & 워치독 | `.\firmware\actuator_esp32s3\grade.ps1 5` |
 | **1C-6** | [GUIDE_1C6_HOST_BENCH.md](GUIDE_1C6_HOST_BENCH.md) | [mit_can.py](../../../software/leg_controller/mit_can.py) · [virtual_actuator.py](../../../software/leg_controller/virtual_actuator.py) | Python 이식 (`self.`, `bytes`), 1축 QDD 오일러 시뮬레이션 | `python -m pytest software/leg_controller/tests -v` |
+
+---
+
+## 3. 공용 인프라 패치 & 실물 보드 브링업 확장 가이드 *(Wave 1 예정)*
+
+| 단계 | 가이드 | 대상 파일 / 조건 | 핵심 내용 | 합격 기준 (DoD) |
+| :-: | :--- | :--- | :--- | :--- |
+| **1C-0** | `GUIDE_1C0_INFRA_PATCH.md` *(작성 예정)* | [actuator_config.h](../include/actuator_config.h) · [stage0_production_app.h](../src/stages/stage0_production_app.h) | `7.0:1 / 25 A / 6.0 Nm` 상수 정렬, 인터럽트/큐 기반 TWAI 수신(`1 kHz`), USB CLI `id 1..15`, `setEnabled(true)` 시 `DRV8323` 재초기화 | `grade.ps1 all` & `grade.ps1 pio` 통과 *(스타터 키트 `include/core/*.h` 빈칸 미수정)* |
+| **1C-7** | `GUIDE_1C7_HARDWARE_BRINGUP.md` *(작성 예정)* | `stage1_board_check` ~ `stage5_can_test` + `noah_esp32s3` | 실물 `Board1 v1.0` 수령 후 전류제한 PSU(`0.5 A → 3 A`) 5단계 안전 브링업 및 부하 열시험 | `DRV8323 R6=0x243` 리드백, `1 kHz` CAN 손실 `< 0.05%`, `10 A` 5분 MOSFET `< 75 °C` |

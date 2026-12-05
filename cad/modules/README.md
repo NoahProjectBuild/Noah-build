@@ -3,6 +3,7 @@
 * **담당 트랙**: `Track 6-CAD` (단독 소유)
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§3 ICD-MODPORT`), [../../contracts/icd_electrical_can.md](../../contracts/icd_electrical_can.md) (`§3.2`)
 * **선행 단계 대체 스텁**: 4족 본체 없이도 책상 클램프용 `80×80 mm` `ModPort` 테스트 플레이트(`40×40 mm M4` + `2× Ø5 핀`)만 출력하면 즉시 조립·실험 가능
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 하위 모듈 디렉터리 구성안
 

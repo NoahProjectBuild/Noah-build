@@ -2,6 +2,7 @@
 
 * **담당 트랙**: `Track 2B/3C-SW` (단독 소유)
 * **참조 계약**: [../../../../contracts/icd_electrical_can.md](../../../../contracts/icd_electrical_can.md), [../../../../contracts/icd_ros2_interfaces.md](../../../../contracts/icd_ros2_interfaces.md)
+* **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
 
 ## 핵심 요구사항 및 무대기 검증 (Standalone DoD)
 

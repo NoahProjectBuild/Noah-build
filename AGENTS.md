@@ -69,6 +69,7 @@ git merge main
 
 ## 5. 핵심 기준 문서 (Single Source of Truth)
 
+* 전 Phase (0~6) 2계층 가이드 허브 & 집필 표준 템플릿: [docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md), [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md)
 * 병렬 개발 경계 계약 (기구 · 전장/CAN · ROS 2 ICD): [contracts/README.md](contracts/README.md), [contracts/system_params.yaml](contracts/system_params.yaml)
 * 프로젝트 로드맵 & 오픈 기여 트랙: [docs/ROADMAP.md](docs/ROADMAP.md)
 * 기여 가이드 & PR 체크리스트: [CONTRIBUTING.md](CONTRIBUTING.md)
