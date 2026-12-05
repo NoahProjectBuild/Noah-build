@@ -49,6 +49,7 @@ MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 �
 | 모터 | `5010 360KV` 팬케이크 아웃러너 BLDC (6S / 24V급) |
 | 감속기 | 자체 설계 1단 유성감속기 (6.0:1 ~ 7.5:1, 3D 프린팅) |
 | 액추에이터 드라이버 | `Ø54.0 mm` 4층 PCB (`Board1 v1.0`): `ESP32-S3-WROOM-1-N8` + `DRV8323RSRGZR` + `AON6262E ×6` + `5 mΩ 3W ×3` + `MT6701CT-ACD-R` + `SN65HVD230DR` |
+| 메인 호스트 컨트롤러 | **Raspberry Pi 5** (Linux `socketcan` `1 Mbps` — Phase 1C~2는 PC + `CANable 2.0` 벤치 병행, Phase 3~5 온보드 통합) |
 | PCB 제작 / 조립 | JLCPCB 4층 표준(`1.6 mm`, `JLC04161H-7628`) + SMT (단면 Top SMT 절약 옵션 지원) |
 | 3D 프린터 | Bambu Lab H2D AMS Combo (`PA6-CF` / `PETG-CF` / `ASA`, 발끝 `TPU 95A`) |
 | 툴체인 | EasyEDA Pro, Fusion 360, PlatformIO (`ESP32-S3`), Python (`pytest`), MuJoCo (예정) |

@@ -31,6 +31,7 @@ $$\tau_{out} \approx K_t \cdot I \cdot i \cdot \eta$$
 $$\tau_{cmd} = K_p (q_{des} - q) + K_d (\dot q_{des} - \dot q) + \tau_{ff}$$
 
   FOC 루프 10~20 kHz, CAN 1 Mbps 상위 명령 500 Hz~1 kHz.
+- 메인 호스트 컨트롤러: **Raspberry Pi 5** (온보드 상위 제어·보행·비전 담당, Linux `socketcan` `1 Mbps`로 12축 `ESP32-S3` 액추에이터 제어; Phase 1C~2 단일/다리 벤치 단계는 PC + `CANable 2.0` 병행, 본체 탑재 시 전용 `5V/5A` 벅 레귤레이터 + IMU 구성).
 
 ## 2. Bambu Lab H2D 출력 가이드
 
@@ -53,9 +54,9 @@ $$\tau_{cmd} = K_p (q_{des} - q) + K_d (\dot q_{des} - \dot q) + \tau_{ff}$$
 | **Phase 1B** | 액추에이터 1호기 기구 CAD | QDD 모듈(Fusion 360), H2D 출력 | 예정 |
 | **Phase 1C** | 펌웨어 & PC CAN 벤치 | [FIRMWARE_1C_ACTUATOR.md](FIRMWARE_1C_ACTUATOR.md), [GUIDE_1C](../firmware/actuator_esp32s3/guides/README.md), `grade.ps1` | **골격·채점기·가이드 완료 (`1C-1` 진행 대기)** |
 | **Phase 2** | 3-DOF 다리 + 수직 지그 | 백드라이브, IK, 점프 테스트 | 예정 |
-| Phase 3 | 4족 조립 | 액추에이터 ×12, 몸통, 배터리, IMU | 예정 |
+| Phase 3 | 4족 조립 | 액추에이터 ×12, 몸통, **Raspberry Pi 5**, 배터리, IMU | 예정 |
 | Phase 4 | 보행 | MuJoCo, trot 제어 / RL | 예정 |
-| Phase 5 | 비전 자율주행 | RPi 5/Jetson + 뎁스 카메라 | 예정 |
+| Phase 5 | 비전 자율주행 | **Raspberry Pi 5** + 뎁스 카메라 | 예정 |
 
 CAN 프로토콜(MIT 패킷)을 처음부터 유지하여 Phase 3~5에서 그대로 확장합니다.
 

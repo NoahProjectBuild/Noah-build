@@ -18,9 +18,9 @@
 | **Phase 1B** | 액추에이터 1호기 기구 CAD & H2D 출력 | `cad/fusion360/` 유성감속기·모터 마운트·자석 캐리어 (`STEP`) | **진행 대기 (기여 환영)** |
 | **Phase 1C** | ESP32-S3 SimpleFOC + MIT-CAN 펌웨어 & PC 벤치 | [FIRMWARE_1C_ACTUATOR.md](FIRMWARE_1C_ACTUATOR.md), [GUIDE_1C1~1C6](../firmware/actuator_esp32s3/guides/README.md), `grade.ps1` | **스타터 키트 완료 / 실물 벤치 대기** |
 | **Phase 2** | 3-DOF 다리 1개 + 수직 테스트 지그 | 링크 CAD, HTD-3M 무릎 벨트, IK, 수직 점프 지그 | **예정** |
-| **Phase 3** | 4족 본체 조립 (`12-DOF`) | 액추에이터 ×12, 몸통 프레임, 6S 배전, IMU | **예정** |
+| **Phase 3** | 4족 본체 조립 (`12-DOF`) | 액추에이터 ×12, 몸통 프레임, **Raspberry Pi 5**, 6S 배전, IMU | **예정** |
 | **Phase 4** | 보행 제어 & MuJoCo 시뮬레이션 | `sim/mujoco/` MJCF 디지털 트윈, Trot/MPC/RL 보행 | **예정** |
-| **Phase 5** | 비전 기반 자율주행 | RPi 5 / Jetson + 뎁스 카메라, 장애물 회피 | **예정** |
+| **Phase 5** | 비전 기반 자율주행 | **Raspberry Pi 5** + 뎁스 카메라, 장애물 회피 | **예정** |
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### Track 3. Phase 1A v1.1 & Phase 1C 실물 검증 (`hardware/`, `firmware/`, `software/`)
 * [ ] **실물 보드 Stage 1~5 벤치 리포트**: `Board1 v1.0` 제작 후 오실로스코프 게이트 파형, 열화상 온도, 실측 $K_t$ 및 백드라이브 토크 데이터 공유.
-* [ ] **Linux `socketcan` 실기기 테스트**: `software/leg_controller/bench_cli.py`의 `--interface socketcan` 실물 `CANable 2.0` 연동 검증 및 지연 시간 측정.
+* [ ] **Linux `socketcan` 실기기 테스트 (Raspberry Pi 5 기준)**: `software/leg_controller/bench_cli.py`의 `--interface socketcan` 실물 `CANable 2.0` 연동 검증 및 지연 시간 측정.
 * [ ] **`Board1 v1.1` 하드웨어 개선 제안**: `SNA/SNB/SNC` 전용 켈빈 차동 배선, 온보드 전해캡 패드 검토, CAN 버스 ESD/TVS(`PESD1CAN`) 추가 등.
 
 ### Track 4. Phase 2 ~ 5 — 3-DOF 다리 · MuJoCo 시뮬레이션 · 보행 (`sim/`, `software/`)
