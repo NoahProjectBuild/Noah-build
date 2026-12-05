@@ -55,7 +55,7 @@ CAN 프로토콜(MIT 패킷)을 처음부터 유지하여 Phase 3~5에서 그대
 
 ## 4. 공동 개발 역할 분담 (게이트마다 사용자 확인 후 진행)
 
-> 프로젝트 전역 에이전트 규칙은 [AGENTS.md](../AGENTS.md) 및 [.agents/rules/co-development.md](../.agents/rules/co-development.md)에 등록되어 있으며, 사용자가 명시적으로 위임하기 전까지는 AI가 구현을 독점하지 않고 함께 단계별로 진행합니다.
+> 프로젝트 전역 에이전트 규칙은 [AGENTS.md](../AGENTS.md) 및 [.agents/rules/co-development.md](../.agents/rules/co-development.md)에 등록되어 있습니다. 오픈소스 기여 트랙은 [ROADMAP.md](ROADMAP.md)와 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하며, **새 단계 진입 시 공용 산출물을 `main`에 먼저 푸시한 뒤 로컬 작업 브랜치에 반영**합니다.
 
 | 단계 | 사용자 직접 작업 | Antigravity 역할 |
 | :--- | :--- | :--- |

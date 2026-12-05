@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙: 사용자가 직접 개발에 참여하여 AI와 함께 설계·구현·검증·학습하는 협업 프로토콜"
+description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 새 단계 시작 시 GitHub main 공개 우선 동기화 프로토콜"
 ---
 
 # Noah 프로젝트 공동 개발 규칙 (Active Co-Development)
@@ -25,3 +25,14 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙: 사
 4. **블랙박스 배제 및 성장 기록 연계**
    - AI가 위임받아 자동화하거나 수리한 구간은 **원인·원리·핵심 수치·검증 결과**를 투명하게 설명해 공동 개발자가 언제든 직접 제어·수정할 수 있게 합니다.
    - AI가 대신 처리한 영역은 `docs/learning_log/`의 `Skill Debt` 회수 흐름과 모순되지 않도록 명확히 구분해 기록합니다.
+
+5. **새 단계 시작 시 Git 공개 우선 동기화 (Public-First Phase Git Protocol)**
+   - 새로운 Phase/Stage를 시작하거나 공용 가이드·로드맵·스켈레톤·에이전트 규칙을 갱신할 때는 반드시 다음 순서를 따릅니다:
+     1. 현재 로컬 작업 브랜치(`my-progress` 등)의 미커밋 작업이 있다면 먼저 정리·커밋합니다.
+     2. `main` 브랜치로 전환(`git checkout main`)해 최신 `origin/main`과 동기화한 뒤, **공개용 공용 산출물만** 선택 스테이징·커밋하여 **`git push origin main`** 으로 GitHub `main`에 먼저 푸시합니다.
+     3. 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물은 절대 `main`에 섞지 않습니다.
+     4. `main` 푸시 완료 후 로컬 작업 브랜치(`my-progress`)로 복귀해 **`git merge main`** 으로 최신 `main` 변경 사항을 반영한 뒤 작업을 이어갑니다.
+
+6. **오픈소스 기여자 친화성 & 스타터 키트 불변식**
+   - `main`의 학습용 스켈레톤(`firmware/actuator_esp32s3/include/core/*.h`, `software/leg_controller/*.py`)을 사용자 합의 없이 완성 답안으로 덮어쓰지 않습니다.
+   - 외부 기여자가 PR을 준비할 때도 동일한 하드웨어 안전·핀맵·검증 기준을 적용합니다.

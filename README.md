@@ -45,12 +45,26 @@ MIT Mini Cheetah 아키텍처에서 영감을 받은 저가형 백드라이브 �
 
 ---
 
+## 기여하기 & 로드맵 (Contributing & Roadmap)
+
+누구나 이 저장소의 **설계·기구 CAD·펌웨어·시뮬레이션·툴링**을 함께 발전시킬 수 있습니다.
+
+* **오픈 기여 트랙 확인**: [docs/ROADMAP.md](docs/ROADMAP.md)에서 Phase 1B 기구 CAD(`STEP`), Linux/macOS `grade.sh`, GitHub Actions CI, 영문 문서, MuJoCo 디지털 트윈 등 바로 참여 가능한 항목을 확인하세요.
+* **기여 절차 및 검증 기준**: [CONTRIBUTING.md](CONTRIBUTING.md)와 [SECURITY.md](SECURITY.md)를 참고하세요.
+* **브랜치 운영 원칙 (`Public-First`)**:
+  * **`main`**: 누구나 처음부터 따라 만들 수 있는 공개 스타터 키트·가이드·스켈레톤·검증된 하드웨어 설계를 유지합니다. 새 단계(Phase/Stage)를 시작할 때는 공용 문서를 먼저 `main`에 푸시합니다.
+  * **로컬 작업 브랜치(`my-progress` 등)**: 개인의 `1C` 빈칸 풀이, 개인 `learning_log`, 로컬 실험 작업은 별도 브랜치에서 진행하고 `main` 변경 사항을 주기적으로 머지(`git merge main`)합니다.
+
 ## 저장소 구조
 
 | 경로 | 내용 |
 | :--- | :--- |
-| [AGENTS.md](AGENTS.md) | 프로젝트 전역 에이전트 가이드 (공동 개발 헌장 및 영역별 협업 프로토콜) |
-| [.agents/rules/co-development.md](.agents/rules/co-development.md) | 워크스페이스 상시 적용(`always_on`) 공동 개발 규칙 |
+| [AGENTS.md](AGENTS.md) | 프로젝트 전역 에이전트 가이드 (공동 개발 헌장, 브랜치 프로토콜, 불변 안전 규격) |
+| [.agents/rules/co-development.md](.agents/rules/co-development.md) | 워크스페이스 상시 적용(`always_on`) 공동 개발 및 `main` 우선 동기화 규칙 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 오픈소스 기여 가이드, 영역별 체크리스트, PR 절차 |
+| [SECURITY.md](SECURITY.md) | 고전압(`24V`)·모터 안전 수칙 및 결함 제보 절차 |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Phase 0~5 마일스톤 현황 및 오픈 기여 트랙 |
+| [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | PR 체크리스트 및 이슈 템플릿(`.github/ISSUE_TEMPLATE/`) |
 | [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) | 전체 로드맵, 토크 예산, 단계별 역할 분담 |
 | [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) | Stage 1A FOC 보드 확정 사양, 실물 핀맵, 전기 감사 이력 |
 | [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md) | Stage 1C ESP32-S3 펌웨어 아키텍처, MIT-CAN 프로토콜, 5단계 브링업 |

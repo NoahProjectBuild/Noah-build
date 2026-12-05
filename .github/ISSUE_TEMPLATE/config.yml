@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 보안 및 물리/전기 안전 결함 제보 (Security Advisory)
+    url: https://github.com/srain0626/Noah/security/advisories/new
+    about: 24V 역극성, 화재 위험, 안전 인터록 우회 등 민감한 안전 결함은 비공개로 제보해 주세요.
+  - name: 프로젝트 로드맵 & 오픈 기여 트랙 (ROADMAP)
+    url: https://github.com/srain0626/Noah/blob/main/docs/ROADMAP.md
+    about: 기여 가능한 항목(Phase 1B CAD, Linux grade.sh, CI, MuJoCo 등)을 먼저 확인해 보세요.

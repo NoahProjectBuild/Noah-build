@@ -1,26 +1,66 @@
 # Noah — 프로젝트 전역 에이전트 가이드 (`AGENTS.md`)
 
-이 문서는 `Noah` 저장소의 모든 디렉터리(`hardware/`, `cad/`, `firmware/`, `software/`, `sim/`, `docs/`)에서 작업하는 에이전트가 공통으로 따르는 **공동 개발(Co-Development) 헌장**과 기술 기준입니다.
+이 문서는 `Noah` 저장소의 모든 디렉터리(`hardware/`, `cad/`, `firmware/`, `software/`, `sim/`, `docs/`)에서 작업하는 에이전트(Antigravity, Claude Code, Codex, Cursor 등)가 **메인테이너 공동 개발**과 **오픈소스 기여 PR** 모두에서 공통으로 따르는 헌장과 기술 기준입니다.
 
-## 1. 공동 개발 협업 모델
+## 1. 협업 모델 (Maintainer Co-Development & Open-Source Contributors)
 
-* **개발 주체**: 사용자(주도적 공동 개발자) + Antigravity(설계 파트너, 데이터시트/DRC/안전 검수, 스켈레톤 및 명시적 위임 작업 수행).
-* **단계별 게이트**: 각 Phase/Stage의 구현을 혼자 완결 짓지 않고, 설계 근거와 선택지를 합의한 뒤 사용자 직접 작업 → 검수 → 다음 단계 순으로 진행합니다.
-* **안전 우선**: 고전압(`24V`)·모터 구동·물리 하드웨어·PCB 제조 파일 변경 전에는 반드시 전류 제한, 클리어런스, 데이터시트 정격, 사용자 실측값을 먼저 확인합니다.
+* **메인테이너 공동 개발**: 프로젝트 주인은 결과물만 전달받는 의뢰인이 아니라 회로·PCB·CAD·3D 프린팅·펌웨어·제어·시뮬레이션 전 과정에 직접 손으로 참여하는 공동 개발자입니다. 사용자가 명시적으로 대행을 요청하기 전까지 AI가 구현을 독점하지 않습니다.
+* **단계별 게이트**: 각 Phase/Stage는 **설계 합의(수식·핀맵·선택지) → 사용자/기여자 직접 구현 지원(가이드·스켈레톤) → 검수(DRC/테스트) → 다음 단계** 순서로 진행합니다.
+* **오픈소스 기여 지원**: 외부 기여자의 PR(버그 수정, 새 Phase 스켈레톤·테스트, CAD, 문서·번역, CI)도 동일한 안전 규칙과 검증 명령을 통과해야 합니다. 상세 기여 절차는 [CONTRIBUTING.md](CONTRIBUTING.md)를 따릅니다.
 
-## 2. 영역별 작업 프로토콜
+## 2. 브랜치 및 단계 전환 프로토콜 (`main` → `origin/main` → 로컬 브랜치)
 
-| 영역 | 경로 | 사용자 주도 작업 | 에이전트 협업 방식 |
+새 Phase/Stage를 시작하거나 공용 가이드·로드맵·스켈레톤·규칙을 갱신할 때는 **항상 GitHub `main`에 먼저 반영한 뒤 로컬 브랜치로 가져옵니다.**
+
+```powershell
+# 1) 로컬 작업 브랜치(my-progress 등) 상태 정리 후 main으로 이동·동기화
+git checkout main
+git pull --ff-only origin main
+
+# 2) 공개용 공용 파일만 선택 스테이징 -> 커밋 -> GitHub main 푸시
+git status -sb
+git add <public-files...>
+git commit -m "<type>: <summary>"
+git push origin main
+
+# 3) 로컬 작업 브랜치로 복귀해 최신 main 반영
+git checkout my-progress
+git merge main
+```
+
+* **`main` 브랜치 금지 항목**: 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물.
+* **스타터 키트 보호**: `main`의 `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`에 있는 `TODO` / `___` 학습용 빈칸을 합의 없이 완성 코드로 덮어쓰지 마세요.
+
+## 3. 영역별 작업 프로토콜 & 검증 명령
+
+| 영역 | 경로 | 사용자 / 기여자 주도 작업 | AI 에이전트 협업 및 필수 검증 |
 | :--- | :--- | :--- | :--- |
-| **하드웨어 / PCB** | `hardware/` | 부품 선택, 배치/배선, 실장 검증, JLCPCB 발주 | 데이터시트·DRC·전원/열 감사, 요청 시 Direct Bridge 수술적 보완 |
-| **기구 / CAD** | `cad/fusion360/` | Fusion 360 직접 모델링, 5010 모터 실측, H2D 출력·조립 | `fusion-cad-guide` 기반 단계별 레시피·기어 수식·화면 캡처 간섭 리뷰 (무단 일괄 생성 금지) |
-| **펌웨어** | `firmware/actuator_esp32s3/` | 배선, 센서/오픈루프/FOC/CAN 단계별 벤치 검증·튜닝 | [HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) 핀맵 기준 모듈형 스켈레톤·단계별 테스트 제공 (사용자 확인 없이 고출력 단계 진행 금지) |
-| **제어 SW / 시뮬** | `software/`, `sim/mujoco/` | PC 제어 테스트, 보행/지그 실험, 파라미터 튜닝 | IK/임피던스 제어 인터페이스·MuJoCo 트윈 구성 및 리뷰 |
+| **하드웨어 / PCB** | `hardware/` | 부품 선정, 배치/배선, 실장 검증, JLCPCB 발주 | 데이터시트·DRC·전원/열 감사, 요청 시 수술적 보완 (`DRC 0건` 확인) |
+| **기구 / CAD** | `cad/fusion360/` | Fusion 360 직접 모델링, 5010 모터 실측, H2D 출력·조립 | 기어 수식·공차 가이드·간섭 리뷰 (무단 일괄 생성 금지, STEP 포함 권장) |
+| **펌웨어** | `firmware/actuator_esp32s3/` | 핵심 로직 구현(`1C-1~1C-5`), 배선·벤치 검증 | `.\firmware\actuator_esp32s3\grade.ps1 0` / `all` / `pio` 검증, 고출력 단계 무단 진입 금지 |
+| **제어 SW / 시뮬** | `software/`, `sim/mujoco/` | PC CAN 컨트롤러(`1C-6`), IK, MuJoCo·지그 실험 | `python -m pytest software/leg_controller/tests -v` 및 `bench_cli.py --interface virtual` 검증 |
+| **문서 / 로드맵** | `docs/`, `README.md` | 단계별 가이드·트러블슈팅·실험 로그 공유 | 상대 경로 링크 무결성 및 실측/코드 기준 정합성 검증 |
 
-## 3. 핵심 기준 문서 (Single Source of Truth)
+## 4. 절대 불변 안전 및 인터페이스 규격 (Non-Negotiable Invariants)
 
-* 전체 로드맵 · 토크 예산 · 역할 분담: [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)
+1. **`Board1 v1.0` 실물 핀맵 (`ESP32-S3-WROOM-1-N8`)**:
+   * `ADC1` 전류/전압/온도: `SOA=GPIO1`, `SOB=GPIO2`, `SOC=GPIO4`, `VBUS_SENSE=GPIO5`, `NTC_TEMP=GPIO6`
+   * `6-PWM`: `INHA=7, INLA=8, INHB=9, INLB=10, INHC=11, INLC=15`
+   * `DRV8323RS SPI3`: `MOSI=38, MISO=39, SCLK=40, CS=41, EN=42, nFAULT=16`
+   * `MT6701 SPI2`: `CLK=12, MISO=13, ENC_CS=21` *(초안 14에서 실물 21로 확정)*
+   * `CAN / USB / 기타`: `CAN_TX=17, CAN_RX=18`, `USB_D-=19, USB_D+=20`, `STAT_LED=14`, `BOOT=0`
+2. **`CN1, CN2` (`XT30APB(2+2)-M`)**: `Pad 1 = CAN_H`, `Pad 2 = CAN_L`, `Pad 3 = GND (-)`, `Pad 4 = VM (+)`
+3. **`DRV8323RS` CSA 설정**: Register `0x06` Bit 9 (`VREF_DIV = 1`)를 항상 유지해 `VREF/2 = 1.65 V` 양방향 센싱 보장 (`0x0243` / `0x0283`).
+4. **고전압·모터 안전**: `VBUS < 6 V` 아밍 차단, `200 ms` CAN 워치독, `75~90 °C` 열 디레이팅, `24V` 외부 `100~220 µF` 전해캡 및 전류 제한 PSU 조건을 우회하지 않습니다. ([SECURITY.md](SECURITY.md) 참고)
+
+## 5. 핵심 기준 문서 (Single Source of Truth)
+
+* 프로젝트 로드맵 & 오픈 기여 트랙: [docs/ROADMAP.md](docs/ROADMAP.md)
+* 기여 가이드 & PR 체크리스트: [CONTRIBUTING.md](CONTRIBUTING.md)
+* 물리/전기/펌웨어 안전 정책: [SECURITY.md](SECURITY.md)
+* 전체 마스터 플랜 · 토크 예산: [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)
 * Stage 1A FOC 보드 확정 사양 · 실물 핀맵: [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)
+* Stage 1C 펌웨어 아키텍처 · 5단계 브링업: [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md)
 * 1단계 기구 · 전장 BOM: [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md)
 * JLCPCB 발주 · 초기 전원 인가 가이드: [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)
-* 일일 성장 기록 · `Skill Debt` 백로그: [docs/learning_log/README.md](docs/learning_log/README.md)
+* 일일 성장 기록 템플릿 & 운영 가이드: [docs/learning_log/README.md](docs/learning_log/README.md)

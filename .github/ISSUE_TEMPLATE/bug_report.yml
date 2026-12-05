@@ -1,0 +1,36 @@
+name: Bug Report (버그 / 하드웨어·펌웨어 결함 제보)
+description: 펌웨어, 호스트 CAN, PCB 문서/회로, 또는 가이드/채점기 오류를 제보합니다.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 발생 영역
+      options:
+        - Firmware (ESP32-S3 / SimpleFOC)
+        - Host Control / CAN (software/leg_controller)
+        - Hardware / PCB (Board1 v1.0)
+        - CAD / 3D Print
+        - Docs / Guides / grade.ps1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 현상 및 재현 절차
+      description: 어떤 조건에서 어떤 문제가 발생했는지 적어 주세요.
+      placeholder: "예: stage2_openloop 실행 시 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 환경 / 하드웨어 정보
+      description: 보드 리비전, OS, PlatformIO/Python 버전, 전원/어댑터(CANable 등) 정보를 적어 주세요.
+      placeholder: "예: Board1 v1.0, Windows 11, CANable 2.0, 24V PSU (0.5A limit)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: 로그 / 테스트 출력
+      render: text

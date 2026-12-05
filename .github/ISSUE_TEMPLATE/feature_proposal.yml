@@ -1,0 +1,29 @@
+name: Feature / Contribution Proposal (기능 제안 & 기여 신청)
+description: 로드맵 트랙 참여, 새 Phase 스켈레톤, CAD 모델, CI/번역 등 기여를 제안합니다.
+title: "[Proposal] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: phase
+    attributes:
+      label: 관련 단계 / 트랙
+      options:
+        - Track 1 - Cross-platform Tooling & CI (grade.sh, GitHub Actions, i18n)
+        - Track 2 - Phase 1B Actuator CAD (Fusion 360 / STEP)
+        - Track 3 - Phase 1A v1.1 / 1C Bench Validation
+        - Track 4 - Phase 2~5 (3-DOF Leg, MuJoCo, Gait, Vision)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표 및 설계 개요
+      description: 구현하려는 내용과 관련 문서(ROADMAP.md / MASTER_PLAN.md)와의 연계를 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 검증 계획
+      description: 테스트(pytest, grade.ps1, DRC, STEP 간섭 체크, 실물 출력 등)를 어떻게 수행할지 적어 주세요.
