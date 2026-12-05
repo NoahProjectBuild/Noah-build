@@ -59,21 +59,21 @@ enum class Drv8323IDriveN : uint8_t {
 // TODO(1C-2): Build 16-bit SPI write frame: [15]=0 (W), [14:11]=reg, [10:0]=data11.
 // Refer to firmware/actuator_esp32s3/guides/GUIDE_1C2_SPI_PROTOCOLS.md
 inline uint16_t drv8323_make_write_frame(uint8_t reg, uint16_t data11) {
-    (void)reg;
-    (void)data11;
-    return 0u;
+    return static_cast<uint16_t>(
+        ((static_cast<uint16_t>(reg) & 0x07Fu) << 11) | (data11 & 0x07FFu)
+    );
 }
 
 // TODO(1C-2): Build 16-bit SPI read frame: [15]=1 (R), [14:11]=reg, [10:0]=0.
 inline uint16_t drv8323_make_read_frame(uint8_t reg) {
-    (void)reg;
-    return 0u;
+    return static_cast<uint16_t>(
+        (1u << 15) | ((static_cast<uint16_t>(reg) & 0x0Fu) << 11) 
+    );
 }
 
 // TODO(1C-2): Extract 11-bit register payload [10:0] from 16-bit SPI response word.
 inline uint16_t drv8323_extract_data(uint16_t rx_word) {
-    (void)rx_word;
-    return 0u;
+    return static_cast<uint16_t>(rx_word & 0x07FFu);
 }
 
 // TODO(1C-2): Build Register 0x02 (Driver Control) 11-bit value.
@@ -83,11 +83,12 @@ inline uint16_t drv8323_build_driver_ctrl(
     bool coast = false,
     bool brake = false,
     bool clr_flt = false) {
-    (void)pwm_mode_6x;
-    (void)coast;
-    (void)brake;
-    (void)clr_flt;
-    return 0u;
+    uint16_t val = 0;
+    if (!pwm_mode_6x) { val |= (1u << 5 ); }
+    if (coast) { val |= (1u << 2); }
+    if (brake) { val |= (1u << 1); }
+    if (clr_flt) { val |= (1u << 0); }
+    return static_cast<uint16_t>(val & 0x07FFu);
 }
 
 inline constexpr uint16_t drv8323_build_gate_hs(
@@ -129,10 +130,21 @@ inline uint16_t drv8323_build_csa_ctrl(
     int gain_vv = 10,
     bool cal_all = false,
     uint8_t sen_lvl = 0x3u) {
-    (void)gain_vv;
-    (void)cal_all;
-    (void)sen_lvl;
-    return 0u;
+        uint16_t gain_code = 0x01u;
+        if (gain_vv == 5)       gain_code = 0x0u;
+        else if (gain_vv == 10) gain_code = 0x1u;
+        else if (gain_vv == 20) gain_code = 0x2u;
+        else if (gain_vv == 40) gain_code = 0x3u;
+        
+        uint16_t val = static_cast<uint16_t>(
+            (1u << 9) |
+            ((gain_code & 0x03u) << 6) |
+            (static_cast<uint16_t>(sen_lvl) & 0x03u)
+        );
+        if (cal_all) {
+            val |= (0x07u << 2);
+        }
+    return static_cast<uint16_t>(val & 0x07FFu);
 }
 
 inline void drv8323_decode_faults(uint16_t reg0, uint16_t reg1, char* buf, size_t len) {

@@ -47,34 +47,43 @@ struct MITState {
 // TODO(1C-3): Quantize float x in [x_min, x_max] into an unsigned integer of `bits` width.
 // Refer to firmware/actuator_esp32s3/guides/GUIDE_1C3_MIT_CAN.md
 inline uint32_t float_to_uint(float x, float x_min, float x_max, int bits) {
-    (void)x;
-    (void)x_min;
-    (void)x_max;
-    (void)bits;
-    return 0u;
+    const float clamped = std::clamp(x, x_min, x_max);
+    const float span = x_max - x_min;
+    const uint32_t max_int = (bits >= 32) ? 0xFFFFFFFFu : ((1u << bits) - 1u);
+    const float scaled = ((clamped - x_min) / span) * max_int;
+    return static_cast<uint32_t>(scaled + 0.5f) & max_int;
 }
 
 // TODO(1C-3): Dequantize `bits`-wide unsigned integer back into float in [x_min, x_max].
 inline float uint_to_float(uint32_t x_int, float x_min, float x_max, int bits) {
-    (void)x_int;
-    (void)x_min;
-    (void)x_max;
-    (void)bits;
-    return 0.0f;
+    const uint32_t max_int = (bits >= 32) ? 0xFFFFFFFFu : ((1u << bits) - 1u);
+    const float span = x_max - x_min;
+    return (static_cast<float>(x_int & max_int) * span) / static_cast<float>(max_int) + x_min;
 }
 
 // TODO(1C-3): Detect 8-byte MIT special mode frames (bytes 0..6 == 0xFF, byte 7 == FC/FD/FE/FB).
 inline MITSpecialFrame detect_mit_special_frame(const uint8_t data[8]) {
-    (void)data;
-    return MITSpecialFrame::kNone;
+    for (int i = 0; i < 7; i++) {
+        if (data[i] != 0xFFu) {
+            return MITSpecialFrame::kNone;
+        }
+    }
+    switch (data[7]) {
+        case 0xFCu: return MITSpecialFrame::kEnterMotorMode;
+        case 0xFDu: return MITSpecialFrame::kExitMotorMode;
+        case 0xFEu: return MITSpecialFrame::kZeroPosition;
+        case 0xFFu: return MITSpecialFrame::kClearFaults;
+        default:    return MITSpecialFrame::kNone;
+    }
 }
 
 // TODO(1C-3): Encode an 8-byte MIT special mode frame.
 inline void encode_mit_special_frame(MITSpecialFrame cmd, uint8_t out[8]) {
-    (void)cmd;
-    for (int i = 0; i < 8; ++i) {
-        out[i] = 0u;
+    for (int i = 0; i < 7; ++i) {
+        out[i] = 0xFFu;
     }
+
+    out[7] = static_cast<uint8_t>(cmd);
 }
 
 // TODO(1C-3): Pack MITCommand (16b p_des, 12b v_des, 12b kp, 12b kd, 12b t_ff) into 8 CAN bytes.

@@ -40,14 +40,32 @@ inline constexpr uint8_t kMt6701Crc6Table[64] = {
 // TODO(1C-2): Compute 6-bit CRC over the 18-bit payload [D13:0 | Mg3:0] using kMt6701Crc6Table.
 // Refer to firmware/actuator_esp32s3/guides/GUIDE_1C2_SPI_PROTOCOLS.md
 inline uint8_t crc6_mt6701_18bit(uint32_t data18) {
-    (void)data18;
-    return 0u;
+    uint8_t idx = static_cast<uint8_t>((data18 >> 12) & 0x03Fu);
+    uint8_t crc = static_cast<uint8_t>((data18 >> 6) & 0x03Fu);
+    idx = static_cast<uint8_t>(crc ^ kMt6701Crc6Table[idx]);
+
+    crc = static_cast<uint8_t>(data18 & 0x03Fu);
+    idx = static_cast<uint8_t>(crc ^ kMt6701Crc6Table[idx]);
+    return kMt6701Crc6Table[idx];
 }
 
 // TODO(1C-2): Unpack 24-bit MT6701 SSI frame into Mt6701Frame and verify CRC-6.
 inline Mt6701Frame decode_mt6701_ssi24(uint32_t raw24) {
-    (void)raw24;
-    return Mt6701Frame{};
+    Mt6701Frame frame{};
+    const uint32_t m = raw24 & 0x00FFFFFFu;                         // 14 bit angle
+    frame.raw_angle = static_cast<uint16_t>((m >> 10) & 0x03FFFu);
+    frame.angle_rad = (static_cast<float>(frame.raw_angle) / static_cast<float>(kMt6701Cpr)) * kTwoPi;
+
+    frame.track_loss = ((m >> 9) & 0x01u) != 0u;                           // Bit 9
+    frame.push_button = ((m >> 8) & 0x01u) != 0u;                          // Bit 8
+
+    frame.field_status = static_cast<Mt6701FieldStatus>((m >> 6) & 0x03u); // Bits [7:6]
+
+    frame.crc_rx = static_cast<uint8_t>(m & 0x3Fu);
+    frame.crc_calc = crc6_mt6701_18bit(m >> 6);
+    frame.crc_ok = (frame.crc_rx == frame.crc_calc);
+
+    return frame;
 }
 
 }  // namespace noah::core
