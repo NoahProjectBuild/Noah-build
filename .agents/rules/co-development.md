@@ -32,6 +32,7 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 
      2. `main` 브랜치로 전환(`git checkout main`)해 최신 `origin/main`과 동기화한 뒤, **공개용 공용 산출물만** 선택 스테이징·커밋하여 **`git push origin main`** 으로 GitHub `main`에 먼저 푸시합니다.
      3. 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물은 절대 `main`에 섞지 않습니다.
      4. `main` 푸시 완료 후 로컬 작업 브랜치(`my-progress`)로 복귀해 **`git merge main`** 으로 최신 `main` 변경 사항을 반영한 뒤 작업을 이어갑니다.
+     5. 팀 실물 제작 레포(Org Fork / 별도 제작 레포)를 병행 운영하는 경우, 완성된 `1C` 구현·실물 캘리브레이션·팀 실험은 제작 레포에서 협업하고, 공용 가이드·드라이버·검증된 하드웨어 개선만 메인 가이드 레포(`Noah` `main`)로 역기여합니다.
 
 6. **오픈소스 기여자 친화성 & 스타터 키트 불변식**
    - `main`의 학습용 스켈레톤(`firmware/actuator_esp32s3/include/core/*.h`, `software/leg_controller/*.py`)을 사용자 합의 없이 완성 답안으로 덮어쓰지 않습니다.

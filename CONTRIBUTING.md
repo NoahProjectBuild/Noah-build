@@ -38,6 +38,13 @@
 | **하드웨어 / CAD** | 회로도/PCB(DRC 0건 + Gerber/BOM/CPL), `pdb_estop_3`, Fusion 360/FreeCAD 원본 + **`STEP` 파일**, 공차 쿠폰 | 개인 임시 백업(`backup_*.json`, `last_*.json`), 특정 보드 전용 일회성 실험 스크립트 |
 | **문서 / CI** | 가이드(`GUIDE_*`), `contracts/`, [ROADMAP.md](docs/ROADMAP.md), 다국어 번역, GitHub Actions CI, `grade.sh` | 개인 일일 회고 로그(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`) |
 
+* **팀 실물 로봇 공동 제작 (권장 — Org Fork / Template)**:
+  1. 팀 **GitHub Organization**에서 이 저장소를 **Fork** (공개 협업)하거나 상단 **`Use this template`** 버튼으로 별도 제작 레포(예: `<org>/Noah-build`, 비공개 가능)를 생성합니다.
+  2. 로컬에서 `origin`은 팀 제작 레포, `upstream`은 `https://github.com/srain0626/Noah.git`으로 연결해 두고, 가이드·드라이버 최신 기준선은 `git fetch upstream` → `git merge upstream/main`으로 반영합니다.
+  3. 실물 제작 중 발견한 공용 버그 수정·기구 `STEP`·하드웨어 개선은 팀 완성 답안을 제외하고 `upstream/main`으로 PR을 보냅니다.
+* **개인 단독 학습**: 저장소를 포크하거나 로컬 작업 브랜치(`git checkout -b my-progress`)에서 `1C-1 ~ 1C-6` 빈칸을 채워 진행하세요.
+* **새 단계 시작 & 공용 기여**: 새 Phase/Stage 공용 산출물이나 PR은 항상 메인 레포 `main` 기준으로 작성합니다.
+
 ---
 
 ## 3. 영역별 필수 검증 명령

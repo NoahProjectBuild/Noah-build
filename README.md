@@ -43,6 +43,11 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 ### 4. 병렬 트랙 참여하기 (Phase 1B ~ Phase 6 동시 진행)
 * 기구 CAD(`cad/phase1b_actuator/` ~ `cad/modules/`), 안전 배전 보드(`hardware/pdb_estop_3/`), `ROS 2 Jazzy` 제어·시뮬레이션·비전·매니퓰레이션(`software/ros2_ws/`, `sim/mujoco/`)은 [docs/ROADMAP.md](docs/ROADMAP.md)의 트랙별 스텁과 합격 게이트(DoD)를 따라 독립적으로 착수할 수 있습니다.
 
+### 5. 2-레포 협업 구조 (가이드 레포 vs 팀 실물 제작 레포)
+* **`Noah` (`main`, GitHub Template)**: 누구나 처음부터 따라 만들 수 있는 공개 스타터 키트·가이드·스켈레톤·검증된 하드웨어 설계를 유지합니다. 새 단계(Phase/Stage)를 시작할 때는 공용 문서를 먼저 `main`에 푸시합니다.
+* **팀 실물 제작 레포 (권장: Org Fork / Template)**: 다른 사람과 함께 실제 로봇을 제작할 때는 팀 **GitHub Organization**으로 이 레포를 **Fork**하거나 상단의 **`Use this template`** 버튼으로 별도 제작 레포(예: `<org>/Noah-build`)를 만들어 `1C` 구현·실물 캘리브레이션·튜닝을 협업합니다.
+* **개인 단독 학습**: 별도 제작 레포 없이 로컬 작업 브랜치(`my-progress` 등)에서 빈칸을 채우며 `git merge main`으로 최신 기준선을 반영할 수도 있습니다.
+
 ---
 
 ## 확정 시스템 기준 (`v2.3`)

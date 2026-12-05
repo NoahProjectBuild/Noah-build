@@ -30,6 +30,7 @@ git merge main
 
 * **`main` 브랜치 금지 항목**: 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물.
 * **스타터 키트 보호**: `main`의 `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`에 있는 `TODO` / `___` 학습용 빈칸을 합의 없이 완성 코드로 덮어쓰지 마세요.
+* **팀 실물 제작 레포 (`Org Fork` / `Noah-build`) 운영**: 팀 단위 실물 제작은 메인 가이드 레포(`Noah`)와 분리된 Org Fork/Template 레포에서 진행하며, 메인 레포(`upstream/main`)에는 공용 가이드·스켈레톤·검증된 하드웨어/기구 산출물만 반영합니다.
 
 ## 3. 영역별 작업 프로토콜 & 검증 명령
 
