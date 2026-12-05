@@ -32,12 +32,12 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 
      2. `main` 브랜치로 전환(`git checkout main`)해 최신 `origin/main`과 동기화한 뒤, **공개용 공용 산출물만** 선택 스테이징·커밋하여 **`git push origin main`** 으로 GitHub `main`에 먼저 푸시합니다.
      3. 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물은 절대 `main`에 섞지 않습니다.
      4. `main` 푸시 완료 후 로컬 작업 브랜치(`my-progress`)로 복귀해 **`git merge main`** 으로 최신 `main` 변경 사항을 반영한 뒤 작업을 이어갑니다.
-     5. 팀 실물 제작 레포(Org Fork / 별도 제작 레포)를 병행 운영하는 경우, 완성된 `1C` 구현·실물 캘리브레이션·팀 실험은 제작 레포에서 협업하고, 공용 가이드·드라이버·검증된 하드웨어 개선만 메인 가이드 레포(`Noah` `main`)로 역기여합니다.
+     5. 팀 실물 제작 레포(Org Fork / 별도 제작 레포)를 병행 운영하는 경우, 전 Phase(Phase 0~6+)의 실물 구현·학습용 빈칸 풀이·개체별 캘리브레이션·팀 실험은 제작 레포에서 협업하고, 모든 Phase의 가이드·트러블슈팅·공용 설계/드라이버/CAD/시뮬 개선은 메인 가이드 레포(`Noah` `main`)로 역기여합니다.
 
 6. **오픈소스 기여자 친화성 & 스타터 키트 불변식**
    - `main`의 학습용 스켈레톤(`firmware/actuator_esp32s3/include/core/*.h`, `software/leg_controller/*.py`)을 사용자 합의 없이 완성 답안으로 덮어쓰지 않습니다.
    - 외부 기여자가 PR을 준비할 때도 동일한 하드웨어 안전·핀맵·검증 기준을 적용합니다.
 
-7. **업스트림 가이드 PR 기여 의무 (Mandatory Upstream Guide PR-Back)**
-   - 이 레포(`srain0626/Noah`)를 포크·템플릿으로 활용하는 모든 작업(팀 제작 레포 `NoahProjectBuild/Noah-build` 포함)에서 가이드 문서, 트러블슈팅, 공용 드라이버·테스트·ICD·검증된 하드웨어/CAD 개선이 발생하면 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 가이드 프로젝트 전체에 기여**합니다.
-   - 에이전트는 작업 완료 시 변경 파일을 업스트림 PR 대상(가이드/공용)과 제작 레포 전용(`1C` 풀이 답안·개체별 캘리브레이션·개인 로그)으로 자동 분리해, 업스트림 PR 누락을 방지하고 `upstream/main` 기준 PR 브랜치 생성 및 `gh pr create --repo srain0626/Noah --base main` 제출까지 자동으로 안내·실행합니다.
+7. **업스트림 가이드 PR 기여 의무 (Mandatory Upstream Guide PR-Back — 전 Phase 자동 적용)**
+   - `Phase 1C`에 국한하지 않고 **Phase 0 ~ Phase 6+ 전 Phase**에서 이 레포(`srain0626/Noah`)를 포크·템플릿으로 활용해 개발하며 가이드를 새로 생성·보완하거나 트러블슈팅·공용 드라이버·테스트·ICD·검증된 하드웨어/CAD/시뮬레이션 개선 사항을 만들면 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 가이드 프로젝트 전체에 기여**합니다.
+   - 에이전트는 어느 Phase에서든 작업 완료 시 변경 파일을 업스트림 PR 대상(가이드/공용 산출물)과 제작 레포 전용(전 Phase `TODO` 풀이 답안·개체별 캘리브레이션·개인 로그)으로 자동 분리해, 별도 재요청 없이도 `upstream/main` 기준 PR 브랜치 생성 및 `gh pr create --repo srain0626/Noah --base main` 제출까지 자동으로 실행·안내합니다.

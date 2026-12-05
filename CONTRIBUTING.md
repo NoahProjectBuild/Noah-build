@@ -41,12 +41,12 @@
 * **팀 실물 로봇 공동 제작 (권장 — Org Fork / Template)**:
   1. 팀 **GitHub Organization**에서 이 저장소를 **Fork** (공개 협업)하거나 상단 **`Use this template`** 버튼으로 별도 제작 레포(예: `<org>/Noah-build`, 비공개 가능)를 생성합니다.
   2. 로컬에서 `origin`은 팀 제작 레포, `upstream`은 `https://github.com/srain0626/Noah.git`으로 연결해 두고, 가이드·드라이버 최신 기준선은 `git fetch upstream` → `git merge upstream/main`으로 반영합니다.
-  3. 실물 제작 중 발견한 공용 버그 수정·기구 `STEP`·하드웨어 개선·새로 작성하거나 보완한 가이드는 팀 완성 답안을 제외하고 **`upstream/main`에 PR을 올려 반드시 메인 프로젝트에 기여**합니다.
+  3. **전 Phase(`Phase 0 ~ Phase 6+`) 공통**: 실물 제작 중 발견한 공용 버그 수정·기구 `STEP`·하드웨어/ROS 2/MuJoCo 개선·새로 작성하거나 보완한 가이드는 팀 완성 답안을 제외하고 **`upstream/main`에 PR을 올려 반드시 메인 프로젝트에 기여**합니다.
 * **개인 단독 학습**: 저장소를 포크하거나 로컬 작업 브랜치(`git checkout -b my-progress`)에서 `1C-1 ~ 1C-6` 빈칸을 채워 진행하세요.
 * **새 단계 시작 & 공용 기여**: 새 Phase/Stage 공용 산출물이나 PR은 항상 메인 레포 `main` 기준으로 작성합니다.
 
 > [!IMPORTANT]
-> **필수 기여 원칙 (Upstream Guide PR Mandate)**: 이 저장소(`srain0626/Noah`)를 포크, 템플릿 또는 기반 프로젝트로 활용해 로봇을 제작하면서 새로 작성·보완·수정한 모든 가이드, 트러블슈팅, 공용 설계/ICD/드라이버/CAD(`STEP`) 개선 사항은 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 전체 가이드 프로젝트에 기여**해야 합니다. (학습용 `TODO`/`___` 빈칸 풀이 답안과 개인 학습 로그는 제외.)
+> **필수 기여 원칙 (Upstream Guide PR Mandate — 전 Phase 적용)**: `Phase 1C`에 한정하지 않고 **모든 Phase(`Phase 0 ~ Phase 6+`, 회로·기구 CAD·펌웨어·ROS 2·MuJoCo·비전·로봇팔 전 영역)**에서 이 저장소(`srain0626/Noah`)를 포크·템플릿·기반 프로젝트로 활용해 제작하면서 새로 생성·보완·수정한 모든 가이드, 트러블슈팅, 공용 설계/ICD/드라이버/CAD(`STEP`)/시뮬 개선 사항은 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 전체 가이드 프로젝트에 기여**해야 합니다. (전 Phase 학습용 `TODO`/`___` 빈칸 풀이 답안과 개체별 캘리브레이션·개인 로그는 제외.)
 
 ---
 
