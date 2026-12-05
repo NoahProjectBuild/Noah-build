@@ -1,0 +1,18 @@
+# Build & test artifacts
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+.pio/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments & IDE
+.venv/
+rheopcb/.venv/
+.vscode/
+.DS_Store
+Thumbs.db
