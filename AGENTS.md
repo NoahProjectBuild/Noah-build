@@ -28,7 +28,7 @@ git checkout my-progress
 git merge main
 ```
 
-* **`main` 브랜치 금지 항목**: 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물.
+* **`main` 브랜치 금지 항목**: 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화·임시 백업·실험 산출물.
 * **스타터 키트 보호**: `main`의 `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`에 있는 `TODO` / `___` 학습용 빈칸을 합의 없이 완성 코드로 덮어쓰지 마세요.
 * **팀 실물 제작 레포 (`Org Fork` / `Noah-build`) 운영**: 팀 단위 실물 제작은 메인 가이드 레포(`Noah`)와 분리된 Org Fork/Template 레포에서 진행하며, 메인 레포(`upstream/main`)에는 공용 가이드·스켈레톤·검증된 하드웨어/기구 산출물만 반영합니다.
 
@@ -38,7 +38,7 @@ git merge main
 * **AI 에이전트 자동 실행 절차 (Auto-Enforcement — 전 Phase 적용)**:
   1. **가이드 생성·수정 감지 및 분류**: 어느 Phase에서든 작업을 마칠 때마다 변경 파일을 자동 분류합니다:
      * **업스트림 PR 자동 대상 (전 Phase 공용)**: 모든 Phase의 `docs/`, `GUIDE_*.md`, `README.md`, 조립·출력·배선·브링업·튜닝·시뮬레이션·트러블슈팅 가이드, `contracts/`(ICD), `hardware/`(검증된 회로/PCB·PDB·BOM 개선), `cad/`(검증된 공용 `STEP`·공차 쿠폰), `firmware/`(`drivers/`, `tests_host/`, `grade.*`, 스켈레톤), `software/`(`ros2_ws/` 공용 패키지·테스트), `sim/mujoco/`(공용 MJCF·환경).
-     * **제작 레포 전용 유지 대상 (PR 제외)**: 전 Phase에 걸친 학습용 `TODO`/`___` 스타터 빈칸 풀이 답안, 실물 개체별 캘리브레이션·CAN ID·현장 튜닝 파라미터, 개인 학습 로그(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 일회성 로컬 실험 백업.
+     * **제작 레포 전용 유지 대상 (PR 제외)**: 전 Phase에 걸친 학습용 `TODO`/`___` 스타터 빈칸 풀이 답안, 실물 개체별 캘리브레이션·CAN ID·현장 튜닝 파라미터, 일회성 로컬 실험·백업 파일.
   2. **자동 업스트림 PR 제출**: **업스트림 PR 자동 대상**이 1건이라도 생성·수정된 경우, 에이전트는 사용자가 별도로 재요청하지 않더라도 포크/로컬 커밋에서 멈추지 않고 다음을 **자동으로 실행**합니다:
      * `upstream` 리모트(`https://github.com/srain0626/Noah.git`) 확인 및 미등록 시 등록.
      * `upstream/main`에서 PR 전용 브랜치(`docs/phase<N>-<topic>`, `feat/phase<N>-<topic>` 등)를 분기해 **가이드 및 공용 변경분만 선택 반영**(개인 답안·개체별 설정 제외).
@@ -79,4 +79,3 @@ git merge main
 * Stage 1C 펌웨어 아키텍처 · 5단계 브링업: [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md)
 * 1단계 기구 · 전장 BOM: [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md)
 * JLCPCB 발주 · 초기 전원 인가 가이드: [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)
-* 일일 성장 기록 템플릿 & 운영 가이드: [docs/learning_log/README.md](docs/learning_log/README.md)

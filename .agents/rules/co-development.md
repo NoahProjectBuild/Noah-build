@@ -22,15 +22,14 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 
    - 사용자가 직접 수정한 코드, 회로도/PCB, CAD 치수, 설정 파일을 임의로 덮어쓰지 않습니다.
    - 수정 전에는 반드시 현재 상태를 먼저 읽고 백업(JSON/Git 등)을 남긴 뒤, 사용자의 설계 의도를 유지하면서 최소 범위로만 보완합니다.
 
-4. **블랙박스 배제 및 성장 기록 연계**
+4. **블랙박스 배제 (Transparent Engineering)**
    - AI가 위임받아 자동화하거나 수리한 구간은 **원인·원리·핵심 수치·검증 결과**를 투명하게 설명해 공동 개발자가 언제든 직접 제어·수정할 수 있게 합니다.
-   - AI가 대신 처리한 영역은 `docs/learning_log/`의 `Skill Debt` 회수 흐름과 모순되지 않도록 명확히 구분해 기록합니다.
 
 5. **새 단계 시작 시 Git 공개 우선 동기화 (Public-First Phase Git Protocol)**
    - 새로운 Phase/Stage를 시작하거나 공용 가이드·로드맵·스켈레톤·에이전트 규칙을 갱신할 때는 반드시 다음 순서를 따릅니다:
      1. 현재 로컬 작업 브랜치(`my-progress` 등)의 미커밋 작업이 있다면 먼저 정리·커밋합니다.
      2. `main` 브랜치로 전환(`git checkout main`)해 최신 `origin/main`과 동기화한 뒤, **공개용 공용 산출물만** 선택 스테이징·커밋하여 **`git push origin main`** 으로 GitHub `main`에 먼저 푸시합니다.
-     3. 개인 학습 기록(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`), 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화/실험 산출물은 절대 `main`에 섞지 않습니다.
+     3. 개인 풀이 답안(스타터 키트 `___` 빈칸을 채운 코드), 로컬 전용 자동화·임시 백업·실험 산출물은 절대 `main`에 섞지 않습니다.
      4. `main` 푸시 완료 후 로컬 작업 브랜치(`my-progress`)로 복귀해 **`git merge main`** 으로 최신 `main` 변경 사항을 반영한 뒤 작업을 이어갑니다.
      5. 팀 실물 제작 레포(Org Fork / 별도 제작 레포)를 병행 운영하는 경우, 전 Phase(Phase 0~6+)의 실물 구현·학습용 빈칸 풀이·개체별 캘리브레이션·팀 실험은 제작 레포에서 협업하고, 모든 Phase의 가이드·트러블슈팅·공용 설계/드라이버/CAD/시뮬 개선은 메인 가이드 레포(`Noah` `main`)로 역기여합니다.
 
@@ -40,4 +39,4 @@ description: "Noah 프로젝트 전역 공동 개발(Co-Development) 규칙 및 
 
 7. **업스트림 가이드 PR 기여 의무 (Mandatory Upstream Guide PR-Back — 전 Phase 자동 적용)**
    - `Phase 1C`에 국한하지 않고 **Phase 0 ~ Phase 6+ 전 Phase**에서 이 레포(`srain0626/Noah`)를 포크·템플릿으로 활용해 개발하며 가이드를 새로 생성·보완하거나 트러블슈팅·공용 드라이버·테스트·ICD·검증된 하드웨어/CAD/시뮬레이션 개선 사항을 만들면 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 가이드 프로젝트 전체에 기여**합니다.
-   - 에이전트는 어느 Phase에서든 작업 완료 시 변경 파일을 업스트림 PR 대상(가이드/공용 산출물)과 제작 레포 전용(전 Phase `TODO` 풀이 답안·개체별 캘리브레이션·개인 로그)으로 자동 분리해, 별도 재요청 없이도 `upstream/main` 기준 PR 브랜치 생성 및 `gh pr create --repo srain0626/Noah --base main` 제출까지 자동으로 실행·안내합니다.
+   - 에이전트는 어느 Phase에서든 작업 완료 시 변경 파일을 업스트림 PR 대상(가이드/공용 산출물)과 제작 레포 전용(전 Phase `TODO` 풀이 답안·개체별 캘리브레이션·로컬 실험 파일)으로 자동 분리해, 별도 재요청 없이도 `upstream/main` 기준 PR 브랜치 생성 및 `gh pr create --repo srain0626/Noah --base main` 제출까지 자동으로 실행·안내합니다.

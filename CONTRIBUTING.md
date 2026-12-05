@@ -36,7 +36,7 @@
 | :--- | :--- | :--- |
 | **펌웨어 / SW** | 드라이버(`drivers/`), `stage0~5` 브링업, `1C-0` 공용 패치, 테스트 하네스, `software/ros2_ws/` 패키지 | `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`의 **`TODO` / `___` 빈칸을 채운 개인 풀이 답안** |
 | **하드웨어 / CAD** | 회로도/PCB(DRC 0건 + Gerber/BOM/CPL), `pdb_estop_3`, Fusion 360/FreeCAD 원본 + **`STEP` 파일**, 공차 쿠폰 | 개인 임시 백업(`backup_*.json`, `last_*.json`), 특정 보드 전용 일회성 실험 스크립트 |
-| **문서 / CI** | 가이드(`GUIDE_*`), `contracts/`, [ROADMAP.md](docs/ROADMAP.md), 다국어 번역, GitHub Actions CI, `grade.sh` | 개인 일일 회고 로그(`docs/learning_log/2026-*.md`, `MISTAKE_NOTE.md`, `state.json`) |
+| **문서 / CI** | 가이드(`GUIDE_*`), `contracts/`, [ROADMAP.md](docs/ROADMAP.md), 다국어 번역, GitHub Actions CI, `grade.sh` | 로컬 전용 메모·임시 초안 |
 
 * **팀 실물 로봇 공동 제작 (권장 — Org Fork / Template)**:
   1. 팀 **GitHub Organization**에서 이 저장소를 **Fork** (공개 협업)하거나 상단 **`Use this template`** 버튼으로 별도 제작 레포(예: `<org>/Noah-build`, 비공개 가능)를 생성합니다.
@@ -46,7 +46,7 @@
 * **새 단계 시작 & 공용 기여**: 새 Phase/Stage 공용 산출물이나 PR은 항상 메인 레포 `main` 기준으로 작성합니다.
 
 > [!IMPORTANT]
-> **필수 기여 원칙 (Upstream Guide PR Mandate — 전 Phase 적용)**: `Phase 1C`에 한정하지 않고 **모든 Phase(`Phase 0 ~ Phase 6+`, 회로·기구 CAD·펌웨어·ROS 2·MuJoCo·비전·로봇팔 전 영역)**에서 이 저장소(`srain0626/Noah`)를 포크·템플릿·기반 프로젝트로 활용해 제작하면서 새로 생성·보완·수정한 모든 가이드, 트러블슈팅, 공용 설계/ICD/드라이버/CAD(`STEP`)/시뮬 개선 사항은 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 전체 가이드 프로젝트에 기여**해야 합니다. (전 Phase 학습용 `TODO`/`___` 빈칸 풀이 답안과 개체별 캘리브레이션·개인 로그는 제외.)
+> **필수 기여 원칙 (Upstream Guide PR Mandate — 전 Phase 적용)**: `Phase 1C`에 한정하지 않고 **모든 Phase(`Phase 0 ~ Phase 6+`, 회로·기구 CAD·펌웨어·ROS 2·MuJoCo·비전·로봇팔 전 영역)**에서 이 저장소(`srain0626/Noah`)를 포크·템플릿·기반 프로젝트로 활용해 제작하면서 새로 생성·보완·수정한 모든 가이드, 트러블슈팅, 공용 설계/ICD/드라이버/CAD(`STEP`)/시뮬 개선 사항은 **반드시 메인 레포(`srain0626/Noah` `main`)에 PR을 올려 전체 가이드 프로젝트에 기여**해야 합니다. (전 Phase 학습용 `TODO`/`___` 빈칸 풀이 답안과 개체별 캘리브레이션·로컬 실험 파일은 제외.)
 
 ---
 
