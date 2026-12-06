@@ -1,6 +1,6 @@
 # 레고 설명서 2C-2: 3-DOF 해석적 FK/IK · 야코비안 임피던스 (`τ = JᵀF`)
 
-목표: `d1 = 75 mm`, `L1 = L2 = 160 mm`, `R_foot = 14 mm`를 반영한 **3-DOF 해석적 FK/IK**와 발끝 가상 스프링-댐퍼 임피던스 $\tau = J^\top (K_{\text{cart}}(p_d - p) + D_{\text{cart}}(\dot p_d - \dot p)) + \tau_{\text{ff}}$를 구현하고, FK↔IK 왕복 오차 `< 1e-5 m` · 특이점 클램핑 `gtest`를 통과합니다.
+목표: `d1 = 39.0 mm`, `L1 = L2 = 160 mm`, `R_foot = 14 mm`를 반영한 **3-DOF 해석적 FK/IK**와 발끝 가상 스프링-댐퍼 임피던스 $\tau = J^\top (K_{\text{cart}}(p_d - p) + D_{\text{cart}}(\dot p_d - \dot p)) + \tau_{\text{ff}}$를 구현하고, FK↔IK 왕복 오차 `< 1e-5 m` · 특이점 클램핑 `gtest`를 통과합니다.
 
 > 상위 레퍼런스: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) (`geometry_m`) · 패키지 목차: [README.md](README.md)
 > 좌표계: **REP-103** (`+X` 전방, `+Y` 좌측, `+Z` 상향) — [icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) `§1`

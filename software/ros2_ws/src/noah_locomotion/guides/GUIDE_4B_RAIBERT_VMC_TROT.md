@@ -1,6 +1,6 @@
 # 레고 설명서 4B: 해석적 Raibert / VMC Trot — 대각 2발 지지 보행
 
-목표: 내전 트림 스탠스 폭 **`250 mm`** (`d_eff = 55 mm`)에서 `Hip_AA` 피크 토크를 **`27%` 저감**하는 스윙 궤적 + Raibert 발착지 + VMC(Virtual Model Control) 대각 2발 지지력 분배로 무부하 평지 속도 **`≥ 0.6 m/s`** Trot 보행을 구현합니다.
+목표: 내전 트림 스탠스 폭 **`190 mm`** (`d_eff = 25 mm`)에서 `Hip_AA` 피크 토크를 **`35.9%` 저감**하는 스윙 궤적 + Raibert 발착지 + VMC(Virtual Model Control) 대각 2발 지지력 분배로 무부하 평지 속도 **`≥ 0.6 m/s`** Trot 보행을 구현합니다.
 
 > 상위 계약: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) · [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_4A_STAND_AND_POSE_CONTROL.md](GUIDE_4A_STAND_AND_POSE_CONTROL.md)
 > **Zero-Wait**: 실물 로봇 없이 `noah_mujoco_sim` 트윈에서 `≥ 0.6 m/s` Trot 보행과 발끝 슬립 억제를 먼저 검증할 수 있습니다.
@@ -20,8 +20,8 @@
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
 | 보행 위상 | Trot — 대각 2발(DIAGONAL) 동시 지지 | 4발→2발 리듬 |
-| 스탠스 폭 | **`250 mm`** (유효 폭 `d_eff = 55 mm`) | 내전 트림 |
-| 트림 효과 | `Hip_AA` 피크 토크 **`27%` 저감** | 4B 설계 목표 |
+| 스탠스 폭 | **`190 mm`** (유효 모멘트암 `d_eff = 25 mm`, 중립 `218 mm`) | 내전 트림 |
+| 트림 효과 | `Hip_AA` 피크 토크 **`35.9%` 저감** (`1.97 Nm`, `SF 1.95×`) | 4B 설계 목표 |
 | 착지 제어 | Raibert — 발착지 위치 피드백 | 전진 속도 결정 |
 | 지지력 분배 | VMC — 가상 모델(스프링-래그) 목표 힘 | 슬립·넘어짐 방지 |
 
@@ -62,7 +62,7 @@
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): MuJoCo 및 실차 무부하 평지 속도 **`≥ 0.6 m/s`**, 발끝 슬립 억제.
-2. 검산 문제: 스탠스 폭을 `290 mm` (`d1 = 75 mm`)에서 `250 mm` (`d_eff = 55 mm`)로 좁혔을 때 `Hip_AA` 피크 토크가 `27%` 줄어드는 기하학적 이유는? → 내전 트림으로 지지 다리의 측방 지면 반력 모멘트 암이 줄어들기 때문($(75 - 55)/75 = 26.7\% \approx 27\%$, `system_params.yaml` `stance_width_walk_trim`).
+2. 검산 문제: 스탠스 폭을 `218 mm` (`d1 = 39 mm`)에서 `190 mm` (`d_eff = 25 mm`)로 좁혔을 때 `Hip_AA` 피크 토크가 `35.9%` 줄어드는 기하학적 이유는? → 내전 트림으로 지지 다리의 측방 지면 반력 모멘트 암이 줄어들기 때문($(39 - 25)/39 = 35.9\%$, `system_params.yaml` `stance_width_walk_trim`).
 
 ---
 
