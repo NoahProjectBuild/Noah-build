@@ -20,7 +20,7 @@
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
 | 기하 상수 | `L1 = L2 = 0.160`, `d1 = 0.075`, `R_foot = 0.014` (m) | `system_params.yaml` |
-| 상부 루트 | `mount_top_front @ (+0.095, 0, +0.052) m` | ICD |
+| 상부 루트 | `mount_top_front @ (+0.060, 0, +0.052) m` | ICD |
 | 페이로드 분기 | `${payload}` ∈ `none / arm_5dof / turret` — xacro `if/unless` | 동적 조립 |
 | 관절 영점 | `0 rad` = 다리 수직 일직선 하향 (REP-103 부호) | ICD §2 |
 | 질량 한도 | `payload:=none` 총질량 `≤ 5.65 kg` | `curb_weight` |

@@ -22,7 +22,7 @@ flowchart TB
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
 | 기하 | `L1 = L2 = 0.160 m`, `d1 = 0.075 m`, `R_foot = 0.014 m` | `system_params.yaml` |
-| 상부 루트 | `mount_top_front @ (+0.095, 0, +0.052) m` | `icd_ros2_interfaces.md` |
+| 상부 루트 | `mount_top_front @ (+0.060, 0, +0.052) m` | `icd_ros2_interfaces.md` |
 | 페이로드 옵션 | `payload:=none \| arm_5dof \| turret` | Xacro 동적 조립 |
 | 반사 관성 | `armature = 0.00137 kg·m²` (Hip) / `0.00309 kg·m²` (Knee) | 물리 등가성 |
 | 물리 스텝 | `dt = 0.0005 ~ 0.001 s` | 임피던스 직접 연산 주기 |

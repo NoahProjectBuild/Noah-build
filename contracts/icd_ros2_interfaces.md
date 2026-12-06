@@ -51,8 +51,8 @@
 `map` → `odom` (`noah_state_estimator` 발행) → `base_link` (몸통 기하 중심) →
 * 4개 다리 체인 (`fl_hip_aa_link` → `fl_thigh_link` → `fl_calf_link` → `fl_foot_link`, 구심 기준)
 * `imu_link` (`ICM-42688-P` 장착 위치)
-* `front_camera_link` (`X = +0.175 m` 노즈 뎁스 카메라)
-* **`mount_top_front`** (`xyz = +0.095, 0.0, +0.052 m` — `payload:=arm_5dof` 등 상부 모듈 루트 프레임)
+* `front_camera_link` (`xyz = +0.265, 0.0, +0.008 m` 전방 스텔스 바이저 `OAK-D Lite` 뎁스 카메라)
+* **`mount_top_front`** (`xyz = +0.060, 0.0, +0.052 m` — `payload:=arm_5dof` 등 상부 모듈 루트 프레임)
 
 ### 3.2 상위 제어 표준 토픽
 * `/cmd_vel` (`geometry_msgs/msg/TwistStamped`, `50 Hz`, `RELIABLE`): `noah_perception_nav` 또는 텔레옵 → `noah_locomotion`

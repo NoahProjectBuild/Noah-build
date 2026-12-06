@@ -20,6 +20,10 @@ mass_budget_kg:
 geometry_m:
   body_length_hip_to_hip: 0.350       # FL/FR X = +0.175, RL/RR X = -0.175
   body_width_hip_aa: 0.140            # Left Y = +0.070, Right Y = -0.070
+  chassis_center_bay_length: 0.240    # X in [-0.120, +0.120] m open X-truss skeleton bay
+  open_shoulder_bay_x_range: [0.120, 0.228] # Open roll bays at front/rear shoulders (|X| in [120, 228] mm)
+  front_camera_x: 0.265               # Sleek front sensor visor pod (X in [+0.228, +0.276] m)
+  spine_carbon_tubes: "4x_OD16xID14_472mm_3K" # 4x 3K CF spine tubes at Y=+-46 mm, Z=-20/+34 mm
   hip_aa_to_thigh_offset_d1: 0.075    # Lateral offset from Hip_AA axis to thigh sagittal plane
   stance_width_neutral: 0.290         # 0.140 + 2 * 0.075
   stance_width_walk_trim: 0.250       # Effective lateral lever d_eff = 0.055 m (-27% Hip_AA torque)
@@ -154,9 +158,9 @@ can_topology:
 modport_v1:
   frame_id: "mount_top_front"
   parent_frame: "base_link"
-  xyz_m: [0.095, 0.0, 0.052]
+  xyz_m: [0.060, 0.0, 0.052]
   rpy_rad: [0.0, 0.0, 0.0]
-  flange_footprint_mm: [80.0, 80.0]   # X in [+55, +135] mm, Y in [-40, +40] mm
+  flange_footprint_mm: [80.0, 80.0]   # X in [+20, +100] mm, Y in [-40, +40] mm over skeleton center bay
   bolt_grid_pitch_mm: 40.0
   bolt_spec: "M4_heat_set_max_depth_6mm"
   dowel_pins: "2x_D5_H7"

@@ -11,7 +11,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 | 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
 | :---: | :---: | :---: |
 | ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](docs/assets/noah_modular_arm_concept.png) |
-| 상판 전방 브로우 `OAK-D Lite`(시야·롤 무간섭) + 전·후방 `Ab/Ad` 드럼 & 중앙 롤 샤프트 → `[내측 Hip \| 은색 T-허브 \| 외측 Knee]` 좌우 대칭(`3×4=12축`) + 중공 벨트 상부 링크 | `rear_pcb_cover`(`XT30` 90° 포켓) + `Ø54 mm` FOC PCB → `motor_housing` + `5010 360KV` → `7.0:1` 헤링본 & 축방향 2분할 링(`PCD Ø76`) → 더블시어 캐리어 + `6708-2RS ×2` → `PCD Ø32` 출력 허브 | 동일 12-DOF 본체 상판 `Noah-ModPort`(`40×40 M4` 그리드)에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 볼트온 장착(`AUX_XT30`·`USB-C` 직결) |
+| `4× Ø16 mm` 3K 카본 스파인 + 오픈 X-트러스 경량 스켈레톤 섀시 & 전방 저상 `OAK-D Lite` 바이저(`+265 mm`) + 오픈 숄더 롤 베이(`±45°` 무간섭) + MIT식 중공 벨트 상부 링크·CNC 포켓 가공 하부 링크(`3×4=12축` 좌우 대칭) | `rear_pcb_cover`(`XT30` 90° 포켓) + `Ø54 mm` FOC PCB → `motor_housing` + `5010 360KV` → `7.0:1` 헤링본 & 축방향 2분할 링(`PCD Ø76`) → 더블시어 캐리어 + `6708-2RS ×2` → `PCD Ø32` 출력 허브 | 동일 스켈레톤 12-DOF 본체 중앙 `Noah-ModPort`(`+60, 0, +52 mm`, `40×40 M4` 그리드)에 `Noah-Arm` 5-DOF 트러스 경량 매니퓰레이터 볼트온 장착(`AUX_XT30`·`USB-C` 직결) |
 
 ---
 
@@ -79,13 +79,13 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 
 | 시스템 항목 | 확정 제원 ([contracts/system_params.yaml](contracts/system_params.yaml)) |
 | :--- | :--- |
-| **체급 / 탑재량** | 기본 본체 공차중량 **`≤ 5.65 kg`** (`L1=L2=160 mm`, `350×140 mm` 바디, 내전 트림 스탠스 `250 mm`) + 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.80 kg`) |
+| **체급 / 탑재량** | 기본 본체 공차중량 **`≤ 5.65 kg`** (`L1=L2=160 mm`, `350×140 mm` 고관절 배치, `4× Ø16 mm` 카본 스파인 + 오픈 X-트러스 경량 스켈레톤, 내전 트림 스탠스 `250 mm`) + 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.80 kg`) |
 | **QDD 액추에이터** | 후방 샤프트 `5010 360KV` + **`7.0:1` 전위 헤링본 1단 유성**($m_t=0.90\text{ mm}, x_{n,s}=+0.28$, `Z=+46` 상/하 2분할 링, 더블시어 캐리어, `MR105ZZ ×2`, `6708-2RS ×2`, 밀폐 외곽 `Ø85×68 mm`, `≤ 305 g`, 피크 `3.85 Nm`) |
 | **무릎 벨트 구동** | 고관절 전방 돌출 `[Hip \| 은색 T-허브 \| Knee]` 동축 배치 + **`HTD-3M 9 mm` (`405-3M`) + 알루미늄 풀리(`20T:30T`)** + 텐셔너 (`총 10.5:1`, 피크 `5.49 Nm`) |
 | **드라이버 PCB** | `Ø54.0 mm` 4층 `Board1 v1.0`: `ESP32-S3-WROOM-1-N8` + `DRV8323RSRGZR` (`0x0243`) + `AON6262E ×6` + `5 mΩ ×3` + `MT6701CT-ACD-R` + `SN65HVD230DR` |
 | **온보드 연산 / CAN** | **Raspberry Pi 5** (`Ubuntu 24.04` + 커스텀 `PREEMPT_RT`, **ROS 2 Jazzy `ros2_control`**) + **`4+1` 채널 `1 Mbps` CAN** (`can0~can3` 다리 `1 kHz` + `can4` 상판 확장) |
 | **전원 / 안전 배전** | `6S` 배터리(`XT60`, `±45 mm` 슬라이딩 레일) + `45A Slow-Blow` 퓨즈 + **E-Stop 연동 `> 28.5 V` 능동 회생 브레이크 초퍼(`VBUS < 30.5 V`)** + 듀얼 `5.1V/5A + 5.0V/3A` 동기식 벅 |
-| **상판 `Noah-ModPort`** | `mount_top_front (+95, 0, +52 mm)` `80×80 mm` 도킹면 (`40×40 mm M4` 깊이 `≤ 6 mm` + `2× Ø5` 핀) + `AUX_XT30`(`24V 15A` + `can4` + `PESD1CAN`, Cold-Swap) + 차폐 `AUX_USB` |
+| **상판 `Noah-ModPort`** | `mount_top_front (+60, 0, +52 mm)` `80×80 mm` 도킹면 (`40×40 mm M4` 깊이 `≤ 6 mm` + `2× Ø5` 핀) + `AUX_XT30`(`24V 15A` + `can4` + `PESD1CAN`, Cold-Swap) + 차폐 `AUX_USB` |
 
 ---
 
