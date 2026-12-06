@@ -2,7 +2,7 @@
 
 목표: `Noah-ModPort v1.0` 규격에 맞춰 자중 **`≤ 1.05 kg`**(어댑터 포함 `≤ 1.15 kg`), 가반하중 **`≥ 300 g`** 의 `Noah-Arm` 5-DOF 팔을 설계합니다. `J1~J3`은 본체와 동일한 `ICD-ACT-1B` QDD(`can4`)를 재사용하고, 손목·그리퍼(`J4~J5+G`)는 경량 시리얼 서보로 구성합니다.
 
-> 상위 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3 ICD-MODPORT`) · 트랙 목차: [README.md](README.md) · Zero-Wait: [../../../cad/envelopes/README.md](../../../cad/envelopes/README.md) (`modport_top_deck_v10.step`)
+> 상위 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3 ICD-MODPORT`) · 트랙 목차: [README.md](README.md) · Zero-Wait: [../../../cad/envelopes/README.md](../../../cad/envelopes/README.md) (`modport_top_deck_v10.step`) · **CadPilot Overlay**: [../cadpilot/README.md](../cadpilot/README.md) (`6a1`)
 
 ---
 
@@ -35,7 +35,7 @@
 
 1. 베이스: `ModPort` 플레이트(`80×80`) + QDD 마운트 `3×` (`PCD Ø76` 패턴 호환)
 2. 링크: Shoulder(`J1` yaw) → Upper arm → Elbow(`J2` pitch) → Forearm → Wrist(`J3` roll) → 서보 손목(`J4`) + 그리퍼(`J5+G`)
-3. 각 QDD는 `Ø85 × 68 mm` envelope 더미로 자리 확인 후 메쉬 드롭인
+3. 각 QDD는 `Ø85.0 × 50.0 mm` envelope 더미로 자리 확인 후 메쉬 드롭인
 
 ### ② 수납 자세 설계
 

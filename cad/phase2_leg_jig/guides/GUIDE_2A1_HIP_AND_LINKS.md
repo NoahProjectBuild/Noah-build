@@ -1,8 +1,8 @@
 # 레고 설명서 2A-1: `Hip` 브래킷 · 허벅지(`L1`) · 정강이(`L2`) 링크 설계
 
-목표: `ICD-LEG-2`의 코너 좌표(`X=±139.0 mm, Y=±70.0 mm`)와 측방 오프셋 `d_1 = 39.0 mm`를 그대로 반영해 `hip_bracket` · `thigh_l1` · `calf_l2` 3종 링크를 모델링하고, 좌/우 미러링과 전 가동 범위(ROM) 간섭을 `0건`으로 검증합니다.
+목표: `ICD-LEG-2`의 코너 좌표(`X=±204.0 mm, Y=±70.0 mm`)와 측방 오프셋 `d_1 = 39.0 mm`를 그대로 반영해 `hip_bracket` · `thigh_l1` · `calf_l2` 3종 링크를 모델링하고, 좌/우 미러링과 전 가동 범위(ROM) 간섭을 `0건`으로 검증합니다.
 
-> 상위 레퍼런스: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1~2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 목차: [README.md](README.md)
+> 상위 레퍼런스: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1~2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 목차: [README.md](README.md) · **CadPilot Overlay**: [../cadpilot/README.md](../cadpilot/README.md) (`2a1`)
 > **Zero-Wait**: `Track 1B` 기어 완성 불필요 — [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 50.0 mm`)로 즉시 진행합니다.
 
 ---
@@ -19,7 +19,7 @@
 
 | 항목 | 확정 값 | 검증 방법 |
 | :--- | :--- | :--- |
-| 몸통 코너 (`Hip_AA` 축 중심) | `X = ±139.0 mm, Y = ±70.0 mm, Z = 0.0` | `base_link` 기준 격벽 `PCD Ø76.0` 직결 홀과 좌표 대조 |
+| 몸통 코너 (`Hip_AA` 축 중심) | `X = ±204.0 mm, Y = ±70.0 mm, Z = 0.0` | `base_link` 기준 격벽 `PCD Ø76.0` 직결 홀과 좌표 대조 |
 | 측방 오프셋 `d_1` | `39.0 mm` (`Hip_AA` 축 → 허벅지 중심 평면) | 허벅지 링크의 `Hip_FE` 축면까지 수직 거리 계측 |
 | 링크 치수 | `L1 = 160.0 mm` (`Hip_FE`↔`Knee_FE`), `L2 = 160.0 mm` (`Knee_FE`↔발 구심) | 축 간 거리(`center-to-center`) 기준 치수 |
 | 발 패드 | `TPU 95A` 구 반경 `R_foot = 14.0 mm` | 정강이 끝단 `Ø28 mm` 구체 모델 포함 |

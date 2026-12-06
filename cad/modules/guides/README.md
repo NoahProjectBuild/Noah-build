@@ -3,6 +3,7 @@
 목표: 몸통 상판의 **`Noah-ModPort v1.0`**(`40×40 mm M4` + `2× Ø5` 핀 + `AUX_XT30` + `AUX_USB`) 규격에 맞춰 자중 **`≤ 1.05 kg`**(`어댑터 포함 ≤ 1.15 kg`)의 **`Noah-Arm` 5/6-DOF 경량 로봇팔**과 오픈소스 **`SO-101` 볼트온 어댑터**를 설계·조립합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3 ICD-MODPORT`) · [../../../contracts/icd_electrical_can.md](../../../contracts/icd_electrical_can.md) (`§3.2`) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+> **초보자 추천 — `CadPilot Overlay` 인터랙티브 가이드**: Fusion 360 화면 위에 1줄씩 떠서 코치해 주는 3개 모듈(`6A-1`~`6A-3`)은 [../cadpilot/README.md](../cadpilot/README.md)에서 바로 실행할 수 있습니다.
 
 ---
 

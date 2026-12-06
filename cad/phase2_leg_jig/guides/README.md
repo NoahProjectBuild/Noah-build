@@ -3,6 +3,7 @@
 목표: 고관절 동축 배치와 `HTD-3M` 무릎 벨트 구동을 적용한 **3-DOF 다리 모듈(`10.5:1` 무릎, `L1=L2=160 mm`)** 과 단독 낙하·점프 검증용 **`2020 + MGN12H 500 mm` 수직 테스트 지그(`ICD-LEG-2`)** 를 설계·출력·조립합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1~2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+> **초보자 추천 — `CadPilot Overlay` 인터랙티브 가이드**: Fusion 360 화면 위에 1줄씩 떠서 코치해 주는 3개 모듈(`2A-1`~`2A-3`)은 [../cadpilot/README.md](../cadpilot/README.md)에서 바로 실행할 수 있습니다.
 
 ---
 
