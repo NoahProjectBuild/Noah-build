@@ -54,9 +54,9 @@
 모든 신규 본문 가이드 작성 시 반드시 [GUIDE_AUTHORING_TEMPLATE.md](GUIDE_AUTHORING_TEMPLATE.md)와 [../contracts/system_params.yaml](../contracts/system_params.yaml) (`v2.3.0`)을 기준으로 삼습니다. 아래 목록에서 아직 생성되지 않은 본문 파일은 인라인 코드로 표시하며, 파일 생성 PR 시점에 하이퍼링크로 전환합니다.
 
 ### Wave 1 — 기초 워크플로우 · 액추에이터 기구 · 1C 브링업 보완 *(우선 권장)*
-* **Phase 0**: `GUIDE_0A_REPO_WORKFLOW.md`, `GUIDE_0B_ICD_CONTRACTS.md`, `GUIDE_0C_DEV_ENV_AND_BOM.md`
+* **Phase 0**: [GUIDE_0A_REPO_WORKFLOW.md](guides_phase0/GUIDE_0A_REPO_WORKFLOW.md), [GUIDE_0B_ICD_CONTRACTS.md](guides_phase0/GUIDE_0B_ICD_CONTRACTS.md), [GUIDE_0C_DEV_ENV_AND_BOM.md](guides_phase0/GUIDE_0C_DEV_ENV_AND_BOM.md)
 * **Phase 1B**: Tier 1 [MECHANICAL_1B_ACTUATOR.md](MECHANICAL_1B_ACTUATOR.md) · Tier 2 [GUIDE_1B1_MOTOR_AND_COUPON.md](../cad/phase1b_actuator/guides/GUIDE_1B1_MOTOR_AND_COUPON.md), [GUIDE_1B2_HERRINGBONE_GEAR.md](../cad/phase1b_actuator/guides/GUIDE_1B2_HERRINGBONE_GEAR.md), [GUIDE_1B3_CARRIER_AND_HUB.md](../cad/phase1b_actuator/guides/GUIDE_1B3_CARRIER_AND_HUB.md), [GUIDE_1B4_PCB_COVER_AND_QA.md](../cad/phase1b_actuator/guides/GUIDE_1B4_PCB_COVER_AND_QA.md) · [Fusion 360 기어 스크립트](../cad/phase1b_actuator/scripts/generate_noah_herringbone_gears.py)
-* **Phase 1C 확장**: `GUIDE_1C0_INFRA_PATCH.md`, `GUIDE_1C7_HARDWARE_BRINGUP.md`
+* **Phase 1C 확장**: [GUIDE_1C0_INFRA_PATCH.md](../firmware/actuator_esp32s3/guides/GUIDE_1C0_INFRA_PATCH.md), [GUIDE_1C7_HARDWARE_BRINGUP.md](../firmware/actuator_esp32s3/guides/GUIDE_1C7_HARDWARE_BRINGUP.md)
 
 ### Wave 2 — Phase 2 (3-DOF 다리 · 수직 지그 · SocketCAN · 호밍/점프)
 * **Track 2-CAD**: `GUIDE_2A1_HIP_AND_LINKS.md`, `GUIDE_2A2_KNEE_BELT_AND_STOPS.md`, `GUIDE_2A3_VERTICAL_JIG.md`

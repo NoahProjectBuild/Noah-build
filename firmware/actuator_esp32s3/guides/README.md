@@ -31,9 +31,9 @@
 
 ---
 
-## 3. 공용 인프라 패치 & 실물 보드 브링업 확장 가이드 *(Wave 1 예정)*
+## 3. 공용 인프라 패치 & 실물 보드 브링업 확장 가이드 *(Wave 1 완료)*
 
 | 단계 | 가이드 | 대상 파일 / 조건 | 핵심 내용 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **1C-0** | `GUIDE_1C0_INFRA_PATCH.md` *(작성 예정)* | [actuator_config.h](../include/actuator_config.h) · [stage0_production_app.h](../src/stages/stage0_production_app.h) | `7.0:1 / 25 A / 6.0 Nm` 상수 정렬, 인터럽트/큐 기반 TWAI 수신(`1 kHz`), USB CLI `id 1..15`, `setEnabled(true)` 시 `DRV8323` 재초기화 | `grade.ps1 all` & `grade.ps1 pio` 통과 *(스타터 키트 `include/core/*.h` 빈칸 미수정)* |
-| **1C-7** | `GUIDE_1C7_HARDWARE_BRINGUP.md` *(작성 예정)* | `stage1_board_check` ~ `stage5_can_test` + `noah_esp32s3` | 실물 `Board1 v1.0` 수령 후 전류제한 PSU(`0.5 A → 3 A`) 5단계 안전 브링업 및 부하 열시험 | `DRV8323 R6=0x243` 리드백, `1 kHz` CAN 손실 `< 0.05%`, `10 A` 5분 MOSFET `< 75 °C` |
+| **1C-0** | [GUIDE_1C0_INFRA_PATCH.md](GUIDE_1C0_INFRA_PATCH.md) | [actuator_config.h](../include/actuator_config.h) · [stage0_production_app.h](../src/stages/stage0_production_app.h) | `7.0:1 / 25 A / 6.0 Nm` 상수 정렬, 인터럽트/큐 기반 TWAI 수신(`1 kHz`), USB CLI `id 1..15`, `setEnabled(true)` 시 `DRV8323` 재초기화 | `grade.ps1 all` & `grade.ps1 pio` 통과 *(스타터 키트 `include/core/*.h` 빈칸 미수정)* |
+| **1C-7** | [GUIDE_1C7_HARDWARE_BRINGUP.md](GUIDE_1C7_HARDWARE_BRINGUP.md) | `stage1_board_check` ~ `stage5_can_test` + `noah_esp32s3` | 실물 `Board1 v1.0` 수령 후 전류제한 PSU(`0.5 A → 3 A`) 5단계 안전 브링업 및 부하 열시험 | `DRV8323 R6=0x243` 리드백, `1 kHz` CAN 손실 `< 0.05%`, `10 A` 5분 MOSFET `< 75 °C` |
