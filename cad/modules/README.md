@@ -4,6 +4,7 @@
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§3 ICD-MODPORT`), [../../contracts/icd_electrical_can.md](../../contracts/icd_electrical_can.md) (`§3.2`)
 * **선행 단계 대체 스텁**: 4족 본체 없이도 책상 클램프용 `80×80 mm` `ModPort` 테스트 플레이트(`40×40 mm M4` + `2× Ø5 핀`)만 출력하면 즉시 조립·실험 가능
 * **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
+* **초보자용 `CadLearning` 인터랙티브 레시피 (`6A-1~3`)**: [cadpilot/README.md](cadpilot/README.md) · [전 트랙 14모듈 허브](../cadpilot/README.md) (Fusion 360 화면 위 코칭·`[시범]`으로 쉽고 빠르게 학습)
 
 ## 하위 모듈 디렉터리 구성안
 

@@ -3,6 +3,7 @@
 목표: **`408.0 × 140.0 mm`** 완전 외장 `Hip_AA` 배치, **`4× 200 mm` 블랙 아노다이징 `1515` 알루미늄 케이지(`COTS-A`) + `P1-Int-B` 5종 독립 모듈 카트리지**, 하부 `-12 mm` 드롭 벨리 **`±32.0 mm` 슬라이딩 6S 배터리 레일**, 전방 **`150 mm` `1515` `Cam-B` 붐(`+270 mm`)**, 그리고 상판 **`ModPort-B v1.0`**(`40×40 mm M4`) 도킹면을 갖춘 12-DOF 본체 프레임을 설계·출력·조립합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2~3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+> **초보자 추천 — `CadPilot Overlay` 인터랙티브 가이드**: Fusion 360 화면 위에 1줄씩 떠서 코치해 주는 3개 모듈(`3B-1`~`3B-3`)은 [../cadpilot/README.md](../cadpilot/README.md)에서 바로 실행할 수 있습니다.
 
 ---
 

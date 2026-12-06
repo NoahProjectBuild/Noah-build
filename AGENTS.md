@@ -77,6 +77,7 @@ git merge main
 * 전체 마스터 플랜 · 토크 예산: [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)
 * Stage 1A FOC 보드 확정 사양 · 실물 핀맵: [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)
 * Stage 1B QDD 액추에이터 기구 레퍼런스 · Fusion 360 가이드: [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md), [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md)
+* 전 트랙 `CadLearning` (`CadPilot Overlay`) 인터랙티브 CAD 가이드 (14모듈 112스텝): [cad/cadpilot/README.md](cad/cadpilot/README.md)
 * EasyEDA Pro MCP 연동 · 커스텀 Direct Bridge 확장 가이드: [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)
 * Stage 1C 펌웨어 아키텍처 · 5단계 브링업: [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md)
 * 1단계 기구 · 전장 BOM: [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md)
