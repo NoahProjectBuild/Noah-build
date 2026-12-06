@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 영역 (`noah_state_estimator` · RPi 5) | 이번 단계에서 익히는 핵심 기술 / 계약 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **3C-1** | `GUIDE_3C1_RPI5_RT_AND_5CAN.md` *(작성 예정)* | RPi 5 OS & CAN 버스 설정 | `Ubuntu 24.04` + 커스텀 `PREEMPT_RT` 커널, `rmw_cyclonedds_cpp`, `MCP2518FD` SPI/PCIe HAT 또는 USB 2.0 HS `can0~can4` `1 Mbps` udev 고정 | `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상 |
-| **3C-2** | `GUIDE_3C2_IMU_CONTACT_ESTIMATOR.md` *(작성 예정)* | `src/state_estimator_node.cpp` | `ICM-42688-P` / `BMI088` `1 kHz` SPI(`/imu/data_raw`) + 12축 위치·속도·토크 기반 발끝 접촉 확률 융합 Linear Kalman / Invariant EKF → `odom → base_link` TF | MuJoCo 트윈 기준 보행 선속도·고도 추정 오차 수렴 및 드리프트 기준 통과 |
-| **3C-3** | `GUIDE_3C3_FULL_BODY_INTEGRATION_TEST.md` *(작성 예정)* | 12-DOF 본체 통합 체크리스트 | 기본 본체 총중량 **`≤ 5.65 kg`** 계측, 다리 데이지체인 `220 µF` 전해캡·`R17` 종단 검수, 스탠드 위 12축 호밍 & 실차 **E-Stop 차단 시험** | E-Stop 작동 시 회생 스파이크 **`VBUS < 30.5 V`** 및 `RPi 5` 전원·통신 무중단 유지 |
+| **3C-1** | [GUIDE_3C1_RPI5_RT_AND_5CAN.md](GUIDE_3C1_RPI5_RT_AND_5CAN.md) | RPi 5 OS & CAN 버스 설정 | `Ubuntu 24.04` + 커스텀 `PREEMPT_RT` 커널, `rmw_cyclonedds_cpp`, `MCP2518FD` SPI/PCIe HAT 또는 USB 2.0 HS `can0~can4` `1 Mbps` udev 고정 | `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상 |
+| **3C-2** | [GUIDE_3C2_IMU_CONTACT_ESTIMATOR.md](GUIDE_3C2_IMU_CONTACT_ESTIMATOR.md) | `src/state_estimator_node.cpp` | `ICM-42688-P` / `BMI088` `1 kHz` SPI(`/imu/data_raw`) + 12축 위치·속도·토크 기반 발끝 접촉 확률 융합 Linear Kalman / Invariant EKF → `odom → base_link` TF | MuJoCo 트윈 기준 보행 선속도·고도 추정 오차 수렴 및 드리프트 기준 통과 |
+| **3C-3** | [GUIDE_3C3_FULL_BODY_INTEGRATION_TEST.md](GUIDE_3C3_FULL_BODY_INTEGRATION_TEST.md) | 12-DOF 본체 통합 체크리스트 | 기본 본체 총중량 **`≤ 5.65 kg`** 계측, 다리 데이지체인 `220 µF` 전해캡·`R17` 종단 검수, 스탠드 위 12축 호밍 & 실차 **E-Stop 차단 시험** | E-Stop 작동 시 회생 스파이크 **`VBUS < 30.5 V`** 및 `RPi 5` 전원·통신 무중단 유지 |
 
 ---
 
