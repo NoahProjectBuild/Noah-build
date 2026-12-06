@@ -14,7 +14,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from cad.cadpilot.build_all_recipes import TRACK_MODULES  # noqa: E402
+from cad.cadpilot.build_all_recipes import (  # noqa: E402
+    EMBEDDED_CADLEARNING_DIR,
+    TRACK_MODULES,
+    _resolve_default_cadlearning_dir,
+)
 from cad.cadpilot.common import LEGACY_V23_PATTERNS, validate_recipe  # noqa: E402
 
 ALL_RECIPES = [
@@ -85,3 +89,17 @@ def test_fusion_scripts_use_cm_scale_not_raw_mm() -> None:
                         assert val <= 80.0, f"{path.name} script[{idx}] suspicious large cm literal {val}"
                     except ValueError:
                         pass
+
+
+def test_embedded_cadlearning_submodule_wired(monkeypatch: pytest.MonkeyPatch) -> None:
+    gitmodules = REPO_ROOT / ".gitmodules"
+    assert gitmodules.exists(), ".gitmodules must exist for embedded tools/cadlearning"
+    gitmodules_text = gitmodules.read_text(encoding="utf-8")
+    assert "tools/cadlearning" in gitmodules_text
+    assert "https://github.com/srain0626/cadpilot-overlay.git" in gitmodules_text
+
+    assert (EMBEDDED_CADLEARNING_DIR / "package.json").exists()
+    assert (EMBEDDED_CADLEARNING_DIR / "scripts/push-guide.mjs").exists()
+
+    monkeypatch.delenv("CADLEARNING_DIR", raising=False)
+    assert _resolve_default_cadlearning_dir() == EMBEDDED_CADLEARNING_DIR

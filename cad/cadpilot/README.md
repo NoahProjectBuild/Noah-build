@@ -17,19 +17,22 @@ Fusion 360에 익숙하지 않은 입문자도 복잡한 조립체를 한 번에
 
 ---
 
-## 초기 설치 (최초 1회)
+## 초기 설치 & 자동 부트스트랩 (`tools/cadlearning` 내장)
 
-* **요구 환경**: Windows 10 / 11 x64, Node.js 20+, Autodesk Fusion 360
+* **요구 환경**: Windows 10 / 11 x64, Node.js 20+, Python 3.10+, Autodesk Fusion 360
+* **`CadLearning` 앱 본체는 `Noah` 저장소의 `tools/cadlearning` 서브모듈로 내장**되어 있어 별도로 외부 폴더를 클론할 필요가 없습니다.
 
 ```powershell
-# Noah 저장소와 나란한 상위 폴더에 CadLearning(CadPilot Overlay) 클론 및 빌드
-git clone https://github.com/srain0626/cadpilot-overlay.git ../CadLearning
-cd ../CadLearning
-npm install
-npm run build
+# 권장: 처음부터 서브모듈 포함 클론
+git clone --recurse-submodules https://github.com/srain0626/Noah.git
+cd Noah
+
+# (선택) 사전 빌드 + Fusion 360 무누수(0-leak) Add-In 1회 설치
+python cad/cadpilot/build_all_recipes.py --setup --install-addin
 ```
 
-* `build_all_recipes.py`는 기본적으로 상위 폴더의 `../CadLearning` 또는 `../cadpilot-overlay`를 자동 탐색합니다. 다른 경로에 설치했다면 `CADLEARNING_DIR` 환경변수나 `--cadlearning-dir <경로>` 인자를 넘기세요.
+* 일반 `git clone`으로 받았더라도 아래 `--setup` 또는 `--launch` 명령을 실행하면 `tools/cadlearning` 서브모듈 초기화, `npm ci`, Electron 번들 빌드가 **자동으로** 수행됩니다.
+* 다른 경로의 `CadLearning` 체크아웃을 쓰고 싶다면 `CADLEARNING_DIR` 환경변수나 `--cadlearning-dir <경로>` 인자로 재정의할 수 있습니다.
 
 ---
 
@@ -60,10 +63,14 @@ npm run build
 2. 원하는 트랙의 첫 모듈을 아래 한 줄로 실행하면 `CadPilot Overlay`가 자동으로 켜지고 해당 트랙의 모든 모듈이 `최근 레시피`에 등록됩니다:
 
 ```powershell
-# 전체 14개 레시피 빌드 + 검증 + CadLearning/guides/ 동기화
+# 전체 14개 레시피 빌드 + 검증 + 내장 tools/cadlearning/guides/ 동기화
 python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning
 
-* 기본 `../CadLearning` 외 다른 경로를 쓸 경우: `python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --cadlearning-dir <경로> --launch env1`
+# 바로 첫 모듈(env1) 실행 (미빌드 시 자동 설치/빌드 후 오버레이 실행)
+python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --launch env1
+```
+
+* 기본 내장 경로(`tools/cadlearning`) 외 다른 경로를 쓸 경우: `python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --cadlearning-dir <경로> --launch env1`
 
 ---
 

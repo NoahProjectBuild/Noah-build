@@ -1,0 +1,3 @@
+[submodule "tools/cadlearning"]
+	path = tools/cadlearning
+	url = https://github.com/srain0626/cadpilot-overlay.git
