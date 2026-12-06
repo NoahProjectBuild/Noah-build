@@ -1,41 +1,50 @@
 # Noah — Modular 12-DOF QDD Quadruped & Mobile Manipulation Platform
 
-MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase 1A~1C) → 3-DOF 다리·수직 지그(Phase 2) → 12-DOF 본체(Phase 3) → ROS 2 Jazzy / MuJoCo 보행(Phase 4) → 비전 자율주행(Phase 5) → 상판 모듈형 로봇팔(Phase 6)** 로 확장되는 오픈소스 로보틱스 프로젝트입니다.
+![Noah v2.3 Modular 12-DOF QDD Quadruped & Mobile Manipulation Platform](docs/assets/noah_hero_banner.png)
 
-선행 하드웨어가 완성될 때까지 다음 단계 작업자가 기다리지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))** 과 **트랙별 격리 디렉터리·가상 스텁(`vcan`, 파라메트릭 MJCF, 더미 엔벨로프)** 을 제공해 여러 사람이 각 Phase를 동시에 개발할 수 있습니다.
+MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase 1A~1C) → 3-DOF 다리·수직 지그(Phase 2) → 12-DOF 본체·안전 배전(Phase 3) → ROS 2 Jazzy / MuJoCo 3.x 보행(Phase 4) → 스테레오 비전 자율주행(Phase 5) → 상판 모듈형 로봇팔(Phase 6)** 로 확장되는 오픈소스 로보틱스 플랫폼입니다.
+
+선행 하드웨어가 완성될 때까지 다음 단계 담당자가 대기하지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))** 과 **트랙별 격리 디렉터리·독립 검증 스텁(`vcan0~4`, 파라메트릭 MJCF, 외곽 더미 STEP, 2계층 실습 가이드)** 을 갖추어 여러 작업자가 전 Phase를 동시에 병렬 개발할 수 있습니다.
 
 ## 목표 형상 (Concept Renders — `v2.3` 확정 사양 기준)
 
 | 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
 | :---: | :---: | :---: |
 | ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](docs/assets/noah_modular_arm_concept.png) |
-| MIT Mini Cheetah식 전·후방 `Ab/Ad` 롤 → `[내측 Hip \| 중앙 T-허브 \| 외측 Knee]` 전방 돌출 샌드위치(`3×4=12축`) + 중공 벨트 내장 상부 링크, 상판 `ModPort` | `Ø54 mm` 4층 FOC PCB → 측면 피그테일 커버 → `5010 360KV` → `7.0:1` 헤링본 & 링(`PCD Ø76`) → `6708-2RS ×2` 복열 베어링 → `PCD Ø32` 출력 허브 | 동일 12-DOF 본체의 상판 `Noah-ModPort` 그리드에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 장착(`AUX_XT30`·`USB-C` 직결) |
+| 상판 전방 브로우 `OAK-D Lite`(시야·롤 무간섭) + 전·후방 `Ab/Ad` 드럼 & 중앙 롤 샤프트 → `[내측 Hip \| 은색 T-허브 \| 외측 Knee]` 좌우 대칭(`3×4=12축`) + 중공 벨트 상부 링크 | `rear_pcb_cover`(`XT30` 90° 포켓) + `Ø54 mm` FOC PCB → `motor_housing` + `5010 360KV` → `7.0:1` 헤링본 & 축방향 2분할 링(`PCD Ø76`) → 더블시어 캐리어 + `6708-2RS ×2` → `PCD Ø32` 출력 허브 | 동일 12-DOF 본체 상판 `Noah-ModPort`(`40×40 M4` 그리드)에 `Noah-Arm` 5-DOF 하이브리드 매니퓰레이터 볼트온 장착(`AUX_XT30`·`USB-C` 직결) |
 
 ---
 
 ## 빠른 시작 (Quick Start)
 
-> **전 Phase 통합 가이드 허브 (Phase 0~6)**: 전체 2계층 가이드 목차와 트랙별 `레고 설명서` 시작점은 **[docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md)** 를 참고하세요. 새 가이드를 작성할 때는 [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md) 표준을 따릅니다.
+> **전 Phase 통합 가이드 허브 (Phase 0~6)**: Tier 1 기술 레퍼런스와 전 트랙 Tier 2 `레고 설명서` 전체 목차는 **[docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md)** 에 정리되어 있습니다. 새 가이드를 작성·보완할 때는 [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md) 표준을 따릅니다.
 
-### 1. 전체 사양 · 경계 계약 · BOM 확인 (Phase 0)
-* [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) — 체급(`≤ 5.65 kg`), `7.0:1`/`10.5:1` 토크 예산, 안전 배전, 상판 `Noah-ModPort`, `ROS 2 Jazzy` 설계 기준
-* [contracts/README.md](contracts/README.md) & [contracts/system_params.yaml](contracts/system_params.yaml) — 다인 병렬 개발용 기구·전장/CAN·ROS 2 인터페이스 계약서(ICD)
-* [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md) — 액추에이터 1호기 및 3-DOF 다리·수직 지그 부품 목록
-* [docs/guides_phase0/README.md](docs/guides_phase0/README.md) — Phase 0 2-레포 세팅 · ICD 검증 · 개발환경 구축 레고 설명서
+### 1. 사양 · 경계 계약(ICD) · 개발환경 확인 (Phase 0 — 완료)
+* [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) — 체급(`≤ 5.65 kg` + 페이로드 `1.15 kg`), `7.0:1`/`10.5:1` 토크 예산, 회생 클램프 배전, `Noah-ModPort`, `ROS 2 Jazzy` 설계 기준
+* [contracts/README.md](contracts/README.md) & [contracts/system_params.yaml](contracts/system_params.yaml) — 다인 병렬 개발용 기구·전장/CAN·ROS 2 인터페이스 단일 수치 기준선
+* [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md) & [docs/guides_phase0/README.md](docs/guides_phase0/README.md) — 부품 목록 및 2-레포 워크플로우·ICD 검증·환경 구축 가이드(`GUIDE_0A~0C`)
 
 ### 2. Ø54 mm 4층 FOC 드라이버 PCB (Phase 1A — 완료)
-* **직접 설계하기**: [hardware/easyeda/README.md](hardware/easyeda/README.md) 목차를 따라 [GUIDE_1A1_POWER.md](hardware/easyeda/GUIDE_1A1_POWER.md) ~ [GUIDE_1A5_PCB_LAYOUT.md](hardware/easyeda/GUIDE_1A5_PCB_LAYOUT.md) 순서로 EasyEDA Pro에서 회로도·4층 레이아웃을 실습합니다.
-* **바로 발주하기**: 검증 완료된 Gerber/BOM/CPL 패키지는 [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)와 [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)를 참고하세요.
-* **AI 자동화 연동**: `easyeda-mcp-pro` 및 커스텀 `.eext` 확장(`Direct Bridge`) 설정은 [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)에 정리되어 있습니다.
+* **직접 설계하기**: [hardware/easyeda/README.md](hardware/easyeda/README.md) 목차를 따라 [GUIDE_1A1_POWER.md](hardware/easyeda/GUIDE_1A1_POWER.md) ~ [GUIDE_1A5_PCB_LAYOUT.md](hardware/easyeda/GUIDE_1A5_PCB_LAYOUT.md) 순서로 EasyEDA Pro에서 회로도·4층 레이아웃을 수행합니다.
+* **바로 발주하기**: DRC `0건` 검증 완료 Gerber/BOM/CPL 제조 패키지는 [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)와 [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)를 참고하세요.
+* **AI 연동 자동화**: `easyeda-mcp-pro` 및 MCP 독립형 `.eext` 확장(`Direct Bridge`) 사용법은 [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)에 수록되어 있습니다.
 
-### 3. ESP32-S3 SimpleFOC + MIT-CAN 펌웨어 스타터 키트 (Phase 1C)
-하드웨어 드라이버(`drivers/`)와 호스트 테스트 하네스(`grade.ps1`)가 기본 제공되며, 핵심 로직(`include/core/*.h` 및 `software/leg_controller/*.py`)은 직접 구현하며 배울 수 있도록 `TODO` 빈칸으로 비워져 있습니다.
+### 3. `7.0:1` 전위 헤링본 QDD 액추에이터 기구 CAD (Phase 1B — 가이드 · CadPilot 완료)
+* **CadPilot Overlay 인터랙티브 설계 (초보자 권장)**: [cad/phase1b_actuator/cadpilot/README.md](cad/phase1b_actuator/cadpilot/README.md)를 실행하면 Fusion 360 화면 위에 투명 코치 오버레이, `Alt+G` 반투명 3D 실루엣, 막혔을 때 1클릭으로 생성되는 `[시범]` 스크립트가 뜨며 4개 모듈(`1B-1` 공차 쿠폰/모터 → `1B-2` 헤링본 기어 → `1B-3` 더블시어 캐리어/출력 허브 → `1B-4` 후방 PCB 커버/어셈블리)을 단계별로 완성할 수 있습니다.
+* **문서형 가이드 & 기구 레퍼런스**: [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md) (`GUIDE_1B1~1B4`) 및 [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) (`Z = 0..+70 mm` 스택업·ISO 21771 전위 수식·베어링 예압)
+* **기어 치형 수식·벽두께 검증**:
+  ```powershell
+  python cad/phase1b_actuator/scripts/generate_noah_herringbone_gears.py --verify
+  ```
 
-1. 핀맵 불변식 테스트 (`Stage 0` — Windows MSVC `vcvars64.bat` 필요, 전체 펌웨어 컴파일은 `grade.ps1 pio`):
+### 4. ESP32-S3 SimpleFOC + MIT-CAN 펌웨어 & 단품 벤치 (Phase 1C — `1C-0` 패치 · 가이드 완료)
+공용 인프라(`1C-0`: `7.0:1 / 25A / 6.0Nm`, `twai_can_esp32` RX ISR 저지터 수신, CLI `id 1..15`, `DRV8323` SPI 자동 재초기화, `max_phase_abs_a` SW OCP)와 하드웨어 드라이버(`drivers/`), 호스트 채점기(`grade.ps1`)가 준비되어 있으며, 학습용 코어(`include/core/*.h`, `software/leg_controller/*.py`)는 직접 채울 수 있도록 `TODO` 빈칸 상태로 유지됩니다.
+
+1. 핀맵 불변식 테스트 (`Stage 0` — Windows MSVC `vcvars64.bat` 필요, 전체 펌웨어 크로스 컴파일은 `grade.ps1 pio`):
    ```powershell
    .\firmware\actuator_esp32s3\grade.ps1 0
    ```
-2. [firmware/actuator_esp32s3/guides/README.md](firmware/actuator_esp32s3/guides/README.md)의 **1C-0 ~ 1C-7** 가이드를 따라 학습·구현 후 채점합니다(`1C-0` 공용 인프라 해설, `1C-7` 실물 5단계 브링업 포함):
+2. [firmware/actuator_esp32s3/guides/README.md](firmware/actuator_esp32s3/guides/README.md)의 **1C-0 ~ 1C-7** 가이드를 따라 구현·채점 후 실물 5단계 브링업(`1C-7`)을 진행합니다:
    * `1C-1` 아날로그 센서(`VBUS`, `NTC`, 션트 전류): `.\firmware\actuator_esp32s3\grade.ps1 1`
    * `1C-2` SPI 프로토콜(`DRV8323RS`, `MT6701` CRC-6): `.\firmware\actuator_esp32s3\grade.ps1 2`
    * `1C-3` MIT-CAN 8바이트 코덱: `.\firmware\actuator_esp32s3\grade.ps1 3`
@@ -43,43 +52,55 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
    * `1C-5` 안전 상태머신(FSM) & 워치독: `.\firmware\actuator_esp32s3\grade.ps1 5`
    * `1C-6` PC 호스트 MIT-CAN 코덱 & 가상 QDD 벤치: `python -m pytest software/leg_controller/tests -v`
 
-### 4. 병렬 트랙 참여하기 (Phase 1B ~ Phase 6 동시 진행)
-* 기구 CAD([phase1b_actuator](cad/phase1b_actuator/guides/README.md) ~ [modules](cad/modules/guides/README.md)), 안전 배전 보드([pdb_estop_3](hardware/pdb_estop_3/guides/README.md)), `ROS 2 Jazzy` 제어·시뮬레이션·비전·매니퓰레이션([ros2_ws](software/ros2_ws/README.md), [sim/mujoco](sim/mujoco/guides/README.md))은 [docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md)와 [docs/ROADMAP.md](docs/ROADMAP.md)의 트랙별 스텁·레고 설명서 목차를 따라 독립적으로 착수할 수 있습니다.
+### 5. 병렬 트랙 동시 착수 (Phase 2 ~ Phase 6 — 전 트랙 가이드 완비)
+실물 보드나 선행 CAD가 아직 없더라도 각 트랙의 독립 스텁(`vcan0~4` 멀티노드 데몬, 파라메트릭 Xacro/MJCF, 외곽 더미 `STEP`)만으로 즉시 개발·단독 검증할 수 있습니다:
+* **Phase 2 (3-DOF 다리 · 수직 지그 · SocketCAN · 호밍/점프)**: [다리/지그 CAD](cad/phase2_leg_jig/guides/README.md) · [`noah_hardware`](software/ros2_ws/src/noah_hardware/guides/README.md) · [`noah_leg_controllers`](software/ros2_ws/src/noah_leg_controllers/guides/README.md)
+* **Phase 3 (6S 안전 PDB · 12-DOF 섀시 · RPi 5 RT · 상태추정)**: [안전 PDB 레퍼런스](docs/HARDWARE_3_SAFETY_PDB.md) · [`pdb_estop_3`](hardware/pdb_estop_3/guides/README.md) · [몸통/ModPort CAD](cad/phase3_chassis/guides/README.md) · [`noah_state_estimator`](software/ros2_ws/src/noah_state_estimator/guides/README.md)
+* **Phase 4 (MuJoCo 3.x 트윈 · 자세/VMC Trot/ONNX RL)**: [MuJoCo 트윈 레퍼런스](docs/SIM_4_MUJOCO_TWIN.md) · [`sim/mujoco`](sim/mujoco/guides/README.md) · [`noah_locomotion`](software/ros2_ws/src/noah_locomotion/guides/README.md)
+* **Phase 5 (스테레오 뎁스 지형맵 · 실내 자율주행)**: [`noah_perception_nav`](software/ros2_ws/src/noah_perception_nav/guides/README.md)
+* **Phase 6 (`Noah-Arm` / `SO-101` 어댑터 · `MoveIt 2` 전신 협조)**: [확장 모듈 CAD](cad/modules/guides/README.md) · [`noah_manipulation`](software/ros2_ws/src/noah_manipulation/guides/README.md)
 
-### 5. 2-레포 협업 구조 (가이드 레포 vs 팀 실물 제작 레포)
-* **`Noah` (`main`, GitHub Template)**: 누구나 처음부터 따라 만들 수 있는 공개 스타터 키트·가이드·스켈레톤·검증된 하드웨어 설계를 유지합니다. 새 단계(Phase/Stage)를 시작할 때는 공용 문서를 먼저 `main`에 푸시합니다.
-* **팀 실물 제작 레포 (권장: Org Fork / Template)**: 다른 사람과 함께 실제 로봇을 제작할 때는 팀 **GitHub Organization**으로 이 레포를 **Fork**하거나 상단의 **`Use this template`** 버튼으로 별도 제작 레포(예: `<org>/Noah-build`)를 만들어 전 Phase(Phase 1~6)의 실물 구현·개체별 캘리브레이션·팀 실험을 협업합니다.
-* **개인 단독 학습**: 별도 제작 레포 없이 로컬 작업 브랜치(`my-progress` 등)에서 빈칸을 채우며 `git merge main`으로 최신 기준선을 반영할 수도 있습니다.
-* **가이드 업스트림 PR 기여 의무 (전 Phase 필수)**: `Phase 0 ~ Phase 6` 모든 Phase에서 개발을 진행하며 새로 생성·수정한 모든 가이드·트러블슈팅·공용 개선 사항은 **반드시 메인 레포(`srain0626/Noah`)로 자동/필수 PR 기여**해야 합니다. (AI 에이전트 자동 준수 규칙은 [AGENTS.md](AGENTS.md) 및 [CONTRIBUTING.md](CONTRIBUTING.md) 참고.)
+### 6. 2-레포 협업 모델 & 업스트림 가이드 PR 규칙
+* **가이드 기준 레포 (`Noah` `main`)**: 공개 스타터 키트·경계 계약(`contracts/`)·가이드·검증 완료 하드웨어만 유지하며, 새 단계 시작 시 공용 산출물을 `main`에 먼저 반영합니다.
+* **팀 실물 제작 레포 (`Org Fork` / `Use this template`)**: 다인 실물 제작·학습 빈칸 풀이·개체별 캘리브레이션은 별도 제작 레포(또는 개인 로컬 `my-progress` 브랜치)에서 진행하고 `main`을 주기적으로 머지합니다.
+* **전 Phase 가이드 역기여 의무**: Phase 0~6 개발 중 새로 작성·보완한 가이드·트러블슈팅·공용 스켈레톤/드라이버 개선분은 개인 답안을 분리해 메인 레포(`srain0626/Noah`)로 PR 기여합니다 ([AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) 참고).
 
 ---
 
-## 확정 시스템 기준 (`v2.3`)
+## 마일스톤 및 확정 시스템 사양 (`v2.3`)
 
-| 항목 | 사양 |
+| Phase | 핵심 목표 | 현재 상태 |
+| :---: | :--- | :---: |
+| **Phase 0** | 체급(`≤ 5.65 kg`) · `contracts/` 4종 ICD · BOM · 개발환경 가이드(`0A~0C`) | **완료 (`v2.3`)** |
+| **Phase 1A** | `Ø54 mm` 4층 FOC 드라이버 PCB (`Board1 v1.0`, DRC `0건`, JLCPCB 패키지) | **완료** |
+| **Phase 1B** | `7.0:1` 전위 헤링본 QDD 기구 레퍼런스 · 기어 스크립트 · `CadPilot` 4모듈(`1B-1~4`) | **가이드·레시피 완료 / 출력 대기** |
+| **Phase 1C** | `ESP32-S3` SimpleFOC + MIT-CAN 스타터 키트 · `1C-0` 패치 · `1C-0~7` 가이드 | **인프라·가이드 완료 / 실물 대기** |
+| **Phase 2 ~ 6** | 3-DOF 다리/지그 · 12-DOF 본체/`pdb_estop_3` · MuJoCo/RL 보행 · 비전 · `Noah-Arm` | **전 트랙 가이드 완비 · 병렬 착수 가능** |
+
+| 시스템 항목 | 확정 제원 ([contracts/system_params.yaml](contracts/system_params.yaml)) |
 | :--- | :--- |
-| **체급 / 탑재량** | 기본 본체 공차중량 **`≤ 5.65 kg`** (`L1=L2=160 mm`, `350×140 mm` 바디) + 상판 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.80 kg`) |
-| **QDD 액추에이터** | 후방 샤프트 `5010 360KV` + **`7.0:1` 전위 헤링본 1단 유성감속기**($m_t=0.90\text{ mm}, x_{n,s}=+0.28$, 2분할 링, `MR105ZZ ×2`, `6708-2RS ×2`, 외곽 `Ø85×68 mm`, `≤ 305 g`, 피크 `3.85 Nm`) |
-| **무릎 벨트 구동** | 고관절 동축 배치 + **`HTD-3M 9 mm` (`405-3M`) + 알루미늄 풀리(`20T:30T`)** + 텐셔너 (`총 10.5:1`, 피크 `5.49 Nm`) |
-| **드라이버 PCB** | `Ø54.0 mm` 4층 `Board1 v1.0`: `ESP32-S3-WROOM-1-N8` + `DRV8323RSRGZR` + `AON6262E ×6` + `5 mΩ ×3` + `MT6701CT-ACD-R` + `SN65HVD230DR` |
+| **체급 / 탑재량** | 기본 본체 공차중량 **`≤ 5.65 kg`** (`L1=L2=160 mm`, `350×140 mm` 바디, 내전 트림 스탠스 `250 mm`) + 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.80 kg`) |
+| **QDD 액추에이터** | 후방 샤프트 `5010 360KV` + **`7.0:1` 전위 헤링본 1단 유성**($m_t=0.90\text{ mm}, x_{n,s}=+0.28$, `Z=+46` 상/하 2분할 링, 더블시어 캐리어, `MR105ZZ ×2`, `6708-2RS ×2`, 밀폐 외곽 `Ø85×68 mm`, `≤ 305 g`, 피크 `3.85 Nm`) |
+| **무릎 벨트 구동** | 고관절 전방 돌출 `[Hip \| 은색 T-허브 \| Knee]` 동축 배치 + **`HTD-3M 9 mm` (`405-3M`) + 알루미늄 풀리(`20T:30T`)** + 텐셔너 (`총 10.5:1`, 피크 `5.49 Nm`) |
+| **드라이버 PCB** | `Ø54.0 mm` 4층 `Board1 v1.0`: `ESP32-S3-WROOM-1-N8` + `DRV8323RSRGZR` (`0x0243`) + `AON6262E ×6` + `5 mΩ ×3` + `MT6701CT-ACD-R` + `SN65HVD230DR` |
 | **온보드 연산 / CAN** | **Raspberry Pi 5** (`Ubuntu 24.04` + 커스텀 `PREEMPT_RT`, **ROS 2 Jazzy `ros2_control`**) + **`4+1` 채널 `1 Mbps` CAN** (`can0~can3` 다리 `1 kHz` + `can4` 상판 확장) |
-| **전원 / 안전 배전** | `6S` 배터리(`XT60`) + `45A Slow-Blow` 퓨즈 + **E-Stop 연동 `> 28.5 V` 회생 브레이크 초퍼** + 듀얼 `5.1V/5A + 5.0V/3A` 동기식 벅 |
-| **모듈러 확장 (`ModPort`)** | 상판 `mount_top_front` `40×40 mm M4` 그리드 + `AUX_XT30`(`24V 15A` + `can4`, Cold-Swap) + 차폐 `AUX_USB` (`Noah-Arm` / `SO-101` 등 장착) |
+| **전원 / 안전 배전** | `6S` 배터리(`XT60`, `±45 mm` 슬라이딩 레일) + `45A Slow-Blow` 퓨즈 + **E-Stop 연동 `> 28.5 V` 능동 회생 브레이크 초퍼(`VBUS < 30.5 V`)** + 듀얼 `5.1V/5A + 5.0V/3A` 동기식 벅 |
+| **상판 `Noah-ModPort`** | `mount_top_front (+95, 0, +52 mm)` `80×80 mm` 도킹면 (`40×40 mm M4` 깊이 `≤ 6 mm` + `2× Ø5` 핀) + `AUX_XT30`(`24V 15A` + `can4` + `PESD1CAN`, Cold-Swap) + 차폐 `AUX_USB` |
 
 ---
 
 ## 저장소 구조
 
-| 경로 | 내용 |
+| 경로 | 설명 |
 | :--- | :--- |
 | [contracts/](contracts/README.md) | **병렬 개발 경계 계약 (ICD)**: `system_params.yaml`, 기구 플랜지(`PCD Ø76/Ø32`), 안전 전장/CAN, ROS 2 5-파라미터 규격 |
-| [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | 에이전트 공동 개발 헌장, 병렬 트랙별 PR 가이드, 고전압·회생제동 안전 수칙 |
-| [docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md) · [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md) | **전 Phase (0~6) 2계층 통합 가이드 허브** 및 Tier 1/2 가이드 집필 표준 템플릿 |
+| [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | 공동 개발 및 업스트림 PR 헌장, 병렬 트랙별 기여 절차, 고전압·회생제동 안전 정책 |
+| [docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md) · [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md) | **전 Phase (0~6) 2계층 통합 가이드 허브(44편)** 및 Tier 1/2 집필 표준 템플릿 |
 | [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) · [docs/ROADMAP.md](docs/ROADMAP.md) | 전체 시스템 사양서(`v2.3`), Phase 0~6 정량 합격 게이트(DoD) 및 오픈 기여 트랙 |
-| [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) · [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md) | Stage 1A FOC 보드 확정 사양·핀맵 및 Stage 1C 펌웨어 아키텍처·5단계 브링업 |
-| [hardware/easyeda/](hardware/easyeda/README.md) · [hardware/jlcpcb/](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | `Board1 v1.0` 설계 가이드 목차(`GUIDE_1A1~1A5`), Direct Bridge 확장, JLCPCB 발주 패키지 |
-| [hardware/pdb_estop_3/](hardware/pdb_estop_3/README.md) | `[Track 3-HW]` 6S `5-Branch` 회생 브레이크 클램프 안전 배전·듀얼 5V 보드 |
-| [cad/envelopes/](cad/envelopes/README.md) ~ [cad/modules/](cad/modules/README.md) | `[Track 1B / 2 / 3 / 6-CAD]` 액추에이터, 다리·수직 지그, 몸통(`ModPort`), 상판 로봇팔 모듈 CAD |
-| [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C0~1C7` |
-| [software/leg_controller/](software/leg_controller/bench_cli.py) | `[Track 1C-6]` 단품 액추에이터 MIT-CAN 벤치 CLI 및 학습용 스타터 키트 |
+| [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) · [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) · [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md) | 액추에이터 단품 3대 Tier 1 레퍼런스 (1A FOC PCB · 1B 헤링본 기구 · 1C ESP32-S3 펌웨어) |
+| [docs/HARDWARE_3_SAFETY_PDB.md](docs/HARDWARE_3_SAFETY_PDB.md) · [docs/SIM_4_MUJOCO_TWIN.md](docs/SIM_4_MUJOCO_TWIN.md) | Phase 3 6S 회생 브레이크 안전 PDB 및 Phase 4 MuJoCo 3.x 5-파라미터 디지털 트윈 레퍼런스 |
+| [hardware/easyeda/](hardware/easyeda/README.md) · [hardware/jlcpcb/](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) · [hardware/pdb_estop_3/](hardware/pdb_estop_3/README.md) | `Board1 v1.0` 회로/레이아웃 가이드, Direct Bridge 확장, JLCPCB 발주 패키지, `5-Branch` 안전 PDB |
+| [cad/phase1b_actuator/](cad/phase1b_actuator/README.md) ([cadpilot/](cad/phase1b_actuator/cadpilot/README.md)) | `[Track 1B]` `7.0:1` 헤링본 액추에이터 가이드, 파라메트릭 기어 스크립트, **CadPilot 인터랙티브 레시피** |
+| [cad/envelopes/](cad/envelopes/README.md) · [cad/phase2_leg_jig/](cad/phase2_leg_jig/README.md) · [cad/phase3_chassis/](cad/phase3_chassis/README.md) · [cad/modules/](cad/modules/README.md) | `[Track 2 / 3 / 6-CAD]` 외곽 더미 엔벨로프, 3-DOF 다리·수직 지그, 몸통(`ModPort`), 상판 로봇팔 모듈 CAD |
+| [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) · [software/leg_controller/](software/leg_controller/bench_cli.py) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C0~1C7`, PC 단품 벤치 CLI |
 | [software/ros2_ws/](software/ros2_ws/README.md) · [sim/mujoco/](sim/mujoco/README.md) | `[Track 2B ~ 6-SW]` **ROS 2 Jazzy (`ros2_control`)** 8개 표준 패키지 및 MuJoCo 3.x 디지털 트윈 |
