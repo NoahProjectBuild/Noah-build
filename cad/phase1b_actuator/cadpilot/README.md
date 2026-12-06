@@ -25,10 +25,11 @@
 2. 터미널(PowerShell)에서 아래 명령을 실행하면 **CadPilot Overlay** 앱이 자동으로 켜지면서 4개 모듈이 모두 `최근 레시피` 목록에 등록되고, 첫 번째 **`1B-1` 가이드 1단계**가 화면에 바로 표시됩니다:
 
 ```powershell
-node <path-to-CadLearning>/scripts/push-guide.mjs cad/phase1b_actuator/cadpilot/noah-1b4-pcb-cover-assembly.json
-node <path-to-CadLearning>/scripts/push-guide.mjs cad/phase1b_actuator/cadpilot/noah-1b3-carrier-hub.json
-node <path-to-CadLearning>/scripts/push-guide.mjs cad/phase1b_actuator/cadpilot/noah-1b2-herringbone-gears.json
-node <path-to-CadLearning>/scripts/push-guide.mjs cad/phase1b_actuator/cadpilot/noah-1b1-coupon-motor.json
+# Phase 1B 4개 레시피 동기화 + 1B-1 실행 (내장 tools/cadlearning 자동 빌드 포함)
+python cad/cadpilot/build_all_recipes.py --track 1b --sync-cadlearning --launch 1b1
+
+# 또는 단일 레시피만 직접 푸시할 때
+node tools/cadlearning/scripts/push-guide.mjs cad/phase1b_actuator/cadpilot/noah-1b1-coupon-motor.json
 ```
 
 *(이후에는 오버레이 코치 창 상단의 **최근 레시피** 목록에서 `1B-1` ~ `1B-4`를 클릭 한 번으로 전환할 수 있습니다.)*

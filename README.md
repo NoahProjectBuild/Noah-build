@@ -30,7 +30,8 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 * **AI 연동 자동화**: `easyeda-mcp-pro` 및 MCP 독립형 `.eext` 확장(`Direct Bridge`) 사용법은 [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)에 수록되어 있습니다.
 
 ### 3. `CadLearning` (`CadPilot Overlay`)로 전 트랙 CAD 쉽고 빠르게 배우기 (`ENV` · `1B` · `2A` · `3B` · `6A`, 14모듈)
-긴 CAD 매뉴얼을 번갈아 읽지 않고도, 오픈소스 **[CadLearning (`CadPilot Overlay`)](https://github.com/srain0626/cadpilot-overlay)** 을 Fusion 360 위에 띄워 **14개 모듈(각 8스텝, 16~22분 단위 · 총 112스텝)** 을 한 줄씩 따라 그리며 기구 설계를 빠르게 익힐 수 있습니다:
+긴 CAD 매뉴얼을 번갈아 읽지 않고도, **`Noah` 내부(`tools/cadlearning/`)에 내장된 [CadLearning (`CadPilot Overlay`)](https://github.com/srain0626/cadpilot-overlay)** 을 Fusion 360 위에 띄워 **14개 모듈(각 8스텝, 16~22분 단위 · 총 112스텝)** 을 한 줄씩 따라 그리며 기구 설계를 빠르게 익힐 수 있습니다:
+* **별도 앱 클론 불필요 (1줄 자동 부트스트랩)**: `--setup` 또는 `--launch` 실행 시 내장 `tools/cadlearning` 서브모듈 초기화·의존성 설치·Electron 빌드가 자동으로 처리됩니다.
 * **화면 위 1문장 코칭 & 툴바·3D 마커**: `≤ 55자` 핵심 지시, 클릭할 툴바 영역 하이라이트, 뷰포트 3D 작업점 마커가 실시간으로 표시됩니다.
 * **`Alt + G` 반투명 3D 실루엣 & 단계 자동 검증**: 완성 목표 형상을 작업 공간에 겹쳐 보며 방향·치수 실수를 예방하고, 완료 조건을 자동 확인합니다.
 * **막혔을 때 1클릭 `[시범]` 생성**: 전위 헤링본 치형(`1B-2`) 등 까다로운 피처는 `[시범]` 버튼 한 번으로 솔리드를 즉시 생성한 뒤 `Ctrl + Z`로 되돌리며 반복 연습할 수 있습니다.
@@ -109,7 +110,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 | [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) · [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) · [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md) | 액추에이터 단품 3대 Tier 1 레퍼런스 (1A FOC PCB · 1B 헤링본 기구 · 1C ESP32-S3 펌웨어) |
 | [docs/HARDWARE_3_SAFETY_PDB.md](docs/HARDWARE_3_SAFETY_PDB.md) · [docs/SIM_4_MUJOCO_TWIN.md](docs/SIM_4_MUJOCO_TWIN.md) | Phase 3 6S 회생 브레이크 안전 PDB 및 Phase 4 MuJoCo 3.x 5-파라미터 디지털 트윈 레퍼런스 |
 | [hardware/easyeda/](hardware/easyeda/README.md) · [hardware/jlcpcb/](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) · [hardware/pdb_estop_3/](hardware/pdb_estop_3/README.md) | `Board1 v1.0` 회로/레이아웃 가이드, Direct Bridge 확장, JLCPCB 발주 패키지, `5-Branch` 안전 PDB |
-| [cad/cadpilot/](cad/cadpilot/README.md) | **`CadLearning` (`CadPilot Overlay`) 마스터 허브**: 전 트랙 14모듈(112스텝) 인터랙티브 CAD 학습 빌더·동기화·실행 |
+| [cad/cadpilot/](cad/cadpilot/README.md) · `tools/cadlearning/` | **`CadLearning` (`CadPilot Overlay`) 내장 허브**: 전 트랙 14모듈(112스텝) 인터랙티브 CAD 학습 빌더·서브모듈·자동 실행 |
 | [cad/phase1b_actuator/](cad/phase1b_actuator/README.md) ([cadpilot/](cad/phase1b_actuator/cadpilot/README.md)) | `[Track 1B]` `7.0:1` 헤링본 액추에이터 가이드, 파라메트릭 기어 스크립트, `1B-1~4` CadPilot 레시피 |
 | [cad/envelopes/](cad/envelopes/README.md) · [cad/phase2_leg_jig/](cad/phase2_leg_jig/README.md) · [cad/phase3_chassis/](cad/phase3_chassis/README.md) · [cad/modules/](cad/modules/README.md) | `[Track 2 / 3 / 6-CAD]` 외곽 더미 엔벨로프, 3-DOF 다리·수직 지그, 몸통(`ModPort`), 상판 로봇팔 모듈 CAD |
 | [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) · [software/leg_controller/](software/leg_controller/bench_cli.py) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C0~1C7`, PC 단품 벤치 CLI |
