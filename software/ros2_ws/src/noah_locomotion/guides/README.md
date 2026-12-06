@@ -19,9 +19,9 @@
 
 | 단계 | 가이드 | 대상 모듈 (`noah_locomotion`) | 이번 단계에서 익히는 핵심 제어 기술 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **4A** | `GUIDE_4A_STAND_AND_POSE_CONTROL.md` *(작성 예정)* | `src/stand_pose_controller.cpp` | 크라우치→표준(`226.3 mm`)/`High-Stance`(`262.1 mm`) 전환 궤적, `/body_pose_cmd` 추종 6-DOF 자세 제어, 상부 페이로드 질량·피치 피드포워드 | `1.15 kg` 상판 탑재 정적 기립·스쿼트 시 발산/진동 없음 |
-| **4B** | `GUIDE_4B_RAIBERT_VMC_TROT.md` *(작성 예정)* | `src/vmc_trot_controller.cpp` | 내전 트림(`250 mm`) `Hip_AA` 피크 토크 `27%` 저감, 스윙 궤적 + Raibert 발착지 + VMC(Virtual Model Control) 대각 2발 지지력 분배 | MuJoCo 및 실차 무부하 평지 속도 **`≥ 0.6 m/s`**, 발끝 슬립 억제 |
-| **4C** | `GUIDE_4C_ONNX_RL_SIM2REAL.md` *(작성 예정)* | `src/rl_policy_controller.cpp` · `policy/` | `0 ~ 1.15 kg` 상판 페이로드·지면 마찰·통신 지연 도메인 랜덤화 학습, `ONNX Runtime C++`(`50~100 Hz` 추론 → `1 kHz` 5-파라미터 임피던스 출력) | 상판 **`1.0 kg` 탑재 보행(`≥ 0.35 m/s`)**, 측면 푸시 복원, `21700 4500 mAh` 연속 **15분 열 디레이팅 미진입** |
+| **4A** | [GUIDE_4A_STAND_AND_POSE_CONTROL.md](GUIDE_4A_STAND_AND_POSE_CONTROL.md) | `src/stand_pose_controller.cpp` | 크라우치→표준(`226.3 mm`)/`High-Stance`(`262.1 mm`) 전환 궤적, `/body_pose_cmd` 추종 6-DOF 자세 제어, 상부 페이로드 질량·피치 피드포워드 | `1.15 kg` 상판 탑재 정적 기립·스쿼트 시 발산/진동 없음 |
+| **4B** | [GUIDE_4B_RAIBERT_VMC_TROT.md](GUIDE_4B_RAIBERT_VMC_TROT.md) | `src/vmc_trot_controller.cpp` | 내전 트림(`250 mm`) `Hip_AA` 피크 토크 `27%` 저감, 스윙 궤적 + Raibert 발착지 + VMC(Virtual Model Control) 대각 2발 지지력 분배 | MuJoCo 및 실차 무부하 평지 속도 **`≥ 0.6 m/s`**, 발끝 슬립 억제 |
+| **4C** | [GUIDE_4C_ONNX_RL_SIM2REAL.md](GUIDE_4C_ONNX_RL_SIM2REAL.md) | `src/rl_policy_controller.cpp` · `policy/` | `0 ~ 1.15 kg` 상판 페이로드·지면 마찰·통신 지연 도메인 랜덤화 학습, `ONNX Runtime C++`(`50~100 Hz` 추론 → `1 kHz` 5-파라미터 임피던스 출력) | 상판 **`1.0 kg` 탑재 보행(`≥ 0.35 m/s`)**, 측면 푸시 복원, `21700 4500 mAh` 연속 **15분 열 디레이팅 미진입** |
 
 ---
 

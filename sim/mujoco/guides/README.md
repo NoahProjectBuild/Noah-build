@@ -3,7 +3,7 @@
 목표: CAD 메쉬가 완성되기 전에도 `contracts/system_params.yaml` 수치로 **모듈형 Xacro/URDF(`noah_description`)** 와 **MuJoCo 3.x MJCF(`sim/mujoco/`)** 를 자동 동기화하고, 실물(`noah_hardware`)과 100% 호환되는 **5-파라미터 `noah_mujoco_sim` 플러그인**을 구축합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_ros2_interfaces.md](../../../contracts/icd_ros2_interfaces.md) (`§1~3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 단일 소유 패키지: [noah_description](../../../software/ros2_ws/src/noah_description/README.md) · [noah_mujoco_sim](../../../software/ros2_ws/src/noah_mujoco_sim/README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
-> *(Tier 1 상세 레퍼런스 `docs/SIM_4_MUJOCO_TWIN.md` 작성 예정)*
+> Tier 1 상세 레퍼런스: [../../../docs/SIM_4_MUJOCO_TWIN.md](../../../docs/SIM_4_MUJOCO_TWIN.md) *(완료)*
 
 ---
 
@@ -19,9 +19,9 @@
 
 | 단계 | 가이드 | 대상 패키지 / 경로 | 이번 단계에서 익히는 핵심 기술 / 수식 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **4S-1** | `GUIDE_4S1_PARAMETRIC_XACRO.md` *(작성 예정)* | [../../../software/ros2_ws/src/noah_description/](../../../software/ros2_ws/src/noah_description/README.md) | `system_params.yaml` 연동 Xacro(`L1=L2=0.160`, `d1=0.075`, `R_foot=0.014`, `mount_top_front`), `payload:=none \| arm_5dof \| turret` 동적 조립, `REP-103` 부호 일치 | `check_urdf` 및 `RViz2` 전 `payload` 변형 검증 오류 `0건`, 총질량 `≤ 5.65 kg` (`none`) 일치 |
-| **4S-2** | `GUIDE_4S2_URDF_TO_MJCF_SYNC.md` *(작성 예정)* | `sim/mujoco/` 변환 스크립트 & MJCF | `URDF → MJCF` 자동 변환, 반사 관성(`armature="0.00137 / 0.00309"`), 구형 발 접촉/마찰 파라미터, CAD 메쉬 드롭인 파이프라인 | MuJoCo XML 로드 에러 `0건`, 자유낙하/정적 지지 질량·CoM URDF와 일치 |
-| **4S-3** | `GUIDE_4S3_MUJOCO_5PARAM_PLUGIN.md` *(작성 예정)* | [../../../software/ros2_ws/src/noah_mujoco_sim/](../../../software/ros2_ws/src/noah_mujoco_sim/README.md) | 커스텀 `mujoco_ros2_control` 5-파라미터(`position, velocity, effort, stiffness, damping`) 노출 및 $\tau = \text{clamp}(K_p(q_d-q)+K_d(\dot{q}_d-\dot{q})+\tau_{\text{ff}}, \pm\tau_{\max})$ 연산 | `noah_hardware`와 토픽/인터페이스 100% 동일, 12축 정적 기립 테스트 PASS |
+| **4S-1** | [GUIDE_4S1_PARAMETRIC_XACRO.md](GUIDE_4S1_PARAMETRIC_XACRO.md) | [../../../software/ros2_ws/src/noah_description/](../../../software/ros2_ws/src/noah_description/README.md) | `system_params.yaml` 연동 Xacro(`L1=L2=0.160`, `d1=0.075`, `R_foot=0.014`, `mount_top_front`), `payload:=none \| arm_5dof \| turret` 동적 조립, `REP-103` 부호 일치 | `check_urdf` 및 `RViz2` 전 `payload` 변형 검증 오류 `0건`, 총질량 `≤ 5.65 kg` (`none`) 일치 |
+| **4S-2** | [GUIDE_4S2_URDF_TO_MJCF_SYNC.md](GUIDE_4S2_URDF_TO_MJCF_SYNC.md) | `sim/mujoco/` 변환 스크립트 & MJCF | `URDF → MJCF` 자동 변환, 반사 관성(`armature="0.00137 / 0.00309"`), 구형 발 접촉/마찰 파라미터, CAD 메쉬 드롭인 파이프라인 | MuJoCo XML 로드 에러 `0건`, 자유낙하/정적 지지 질량·CoM URDF와 일치 |
+| **4S-3** | [GUIDE_4S3_MUJOCO_5PARAM_PLUGIN.md](GUIDE_4S3_MUJOCO_5PARAM_PLUGIN.md) | [../../../software/ros2_ws/src/noah_mujoco_sim/](../../../software/ros2_ws/src/noah_mujoco_sim/README.md) | 커스텀 `mujoco_ros2_control` 5-파라미터(`position, velocity, effort, stiffness, damping`) 노출 및 $\tau = \text{clamp}(K_p(q_d-q)+K_d(\dot{q}_d-\dot{q})+\tau_{\text{ff}}, \pm\tau_{\max})$ 연산 | `noah_hardware`와 토픽/인터페이스 100% 동일, 12축 정적 기립 테스트 PASS |
 
 ---
 
