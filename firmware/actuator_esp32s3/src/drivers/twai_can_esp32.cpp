@@ -37,9 +37,73 @@ void NoahCanBus::stop() {
     if (!running_) {
         return;
     }
+    detachRxNotify();
     twai_stop();
     twai_driver_uninstall();
     running_ = false;
+}
+
+bool NoahCanBus::attachRxNotify(TaskHandle_t task) {
+    detachRxNotify();
+    if (!running_ || task == nullptr) {
+        return false;
+    }
+    rx_notify_task_ = task;
+    rx_head_ = 0;
+    rx_tail_ = 0;
+    rx_task_running_ = true;
+    if (xTaskCreate(rx_task_trampoline, "noah_canrx", 2048, this, 5, &rx_task_) != pdPASS) {
+        rx_task_ = nullptr;
+        rx_task_running_ = false;
+        rx_notify_task_ = nullptr;
+        return false;
+    }
+    return true;
+}
+
+void NoahCanBus::detachRxNotify() {
+    rx_task_running_ = false;
+    TaskHandle_t task = rx_task_;
+    rx_task_ = nullptr;
+    rx_notify_task_ = nullptr;
+    if (task != nullptr) {
+        // The RX task exits within one 100 ms blocking-receive timeout window.
+        vTaskDelay(pdMS_TO_TICKS(110));
+    }
+}
+
+bool NoahCanBus::waitForRx(uint32_t timeout_ms) {
+    return ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(timeout_ms)) > 0;
+}
+
+// Dedicated RX task: blocks on the TWAI hardware RX queue (the TWAI ISR wakes it
+// the instant a frame lands), forwards frames into the SPSC ring, and notifies the
+// comms task. The 100 ms timeout is only a shutdown check, not a polling cadence.
+void NoahCanBus::rx_task_trampoline(void* arg) {
+    auto* self = static_cast<NoahCanBus*>(arg);
+    while (self->rx_task_running_ && self->running_) {
+        twai_message_t msg = {};
+        if (twai_receive(&msg, pdMS_TO_TICKS(100)) != ESP_OK) {
+            continue;
+        }
+        const uint32_t head = self->rx_head_;
+        if (head - self->rx_tail_ < kRxRingSize) {
+            CanFrame& slot = self->rx_ring_[head & (kRxRingSize - 1)];
+            slot.id = msg.identifier;
+            slot.dlc = msg.data_length_code;
+            slot.self_reception = (msg.self != 0);
+            for (uint8_t i = 0; i < 8; ++i) {
+                slot.data[i] = (i < msg.data_length_code) ? msg.data[i] : 0;
+            }
+        }
+        // Ring full: drop the new frame (comms task is expected to drain at >= 1 kHz).
+        self->rx_head_ = head + 1;
+        TaskHandle_t notify = self->rx_notify_task_;
+        if (notify != nullptr) {
+            xTaskNotifyGive(notify);
+        }
+    }
+    vTaskDelete(nullptr);
 }
 
 bool NoahCanBus::send(uint32_t id, const uint8_t data[8], uint8_t dlc, bool self_reception) {
@@ -63,9 +127,17 @@ bool NoahCanBus::send(uint32_t id, const uint8_t data[8], uint8_t dlc, bool self
 }
 
 bool NoahCanBus::receive(CanFrame& out_frame) {
+    // 1C-0: prefer the interrupt-driven SPSC ring filled by the dedicated RX task.
+    if (rx_tail_ != rx_head_) {
+        out_frame = rx_ring_[rx_tail_ & (kRxRingSize - 1)];
+        rx_tail_ = (rx_tail_ + 1) & (kRxRingSize - 1);
+        ++rx_count_;
+        return true;
+    }
     if (!running_) {
         return false;
     }
+    // Fallback: drain the hardware queue directly (RX task not attached, e.g. stage1~5 builds).
     twai_message_t msg = {};
     if (twai_receive(&msg, 0) != ESP_OK) {
         return false;

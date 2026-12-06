@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 산출물 (`cad/phase3_chassis/`) | 이번 단계에서 익히는 핵심 치수 / 기술 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **3B-1** | `GUIDE_3B1_CHASSIS_BULKHEADS.md` *(작성 예정)* | `chassis_main_frame.step` · `corner_bulkheads.step` | 고관절 `Hip_AA` 중심 **`(±175.0, ±70.0, 0.0) mm`**, 코너 격벽 `PCD Ø76.0 mm (6× M3)` 직결, 상/하 쉘 결합 및 `PA6-CF` 리브 보강 | 4다리 `Hip_AA (±45°)` & 내부 보스 간섭 `0건`, 프레임 질량 `~320 g` 이내 |
-| **3B-2** | `GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md` *(작성 예정)* | `battery_slide_cradle.step` · `avionics_tray.step` | `6S LiPo` / `21700 6S1P` 공용 크래들 전후 **`±45.0 mm`** 슬라이딩 레일, `RPi 5`+쿨러·`pdb_estop_3`·전원형 USB 3.0 허브·E-Stop 스위치·IMU 마운트 | 전방 팔 장착 시 배터리 후방 `45 mm` 이동으로 정적 피치 모멘트 `~20%` 상쇄 확인 |
-| **3B-3** | `GUIDE_3B3_MODPORT_AND_CAMERA_MOUNT.md` *(작성 예정)* | `top_deck_modport.step` · `nose_oakd_mount.step` | `mount_top_front (+95.0, 0.0, +52.0 mm)`, `80×80 mm` 도킹면, **`40×40 mm M4` 인서트(깊이 `≤ 6.0 mm`)** + **`2× Ø5.0 mm` 핀 `(0, ±25 mm)`**, `AUX_XT30`·`AUX_USB` 매립 & `+175 mm` `OAK-D Lite` 마운트 | 전방 `Hip_AA`(`Z ≤ +42.5 mm`) 및 `OAK-D` `±38°` FOV 가림 `0건`, 배선 간섭 `0건` |
+| **3B-1** | [GUIDE_3B1_CHASSIS_BULKHEADS.md](GUIDE_3B1_CHASSIS_BULKHEADS.md) | `chassis_main_frame.step` · `corner_bulkheads.step` | 고관절 `Hip_AA` 중심 **`(±175.0, ±70.0, 0.0) mm`**, 코너 격벽 `PCD Ø76.0 mm (6× M3)` 직결, 상/하 쉘 결합 및 `PA6-CF` 리브 보강 | 4다리 `Hip_AA (±45°)` & 내부 보스 간섭 `0건`, 프레임 질량 `~320 g` 이내 |
+| **3B-2** | [GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md](GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md) | `battery_slide_cradle.step` · `avionics_tray.step` | `6S LiPo` / `21700 6S1P` 공용 크래들 전후 **`±45.0 mm`** 슬라이딩 레일, `RPi 5`+쿨러·`pdb_estop_3`·전원형 USB 3.0 허브·E-Stop 스위치·IMU 마운트 | 전방 팔 장착 시 배터리 후방 `45 mm` 이동으로 정적 피치 모멘트 `~20%` 상쇄 확인 |
+| **3B-3** | [GUIDE_3B3_MODPORT_AND_CAMERA_MOUNT.md](GUIDE_3B3_MODPORT_AND_CAMERA_MOUNT.md) | `top_deck_modport.step` · `nose_oakd_mount.step` | `mount_top_front (+95.0, 0.0, +52.0 mm)`, `80×80 mm` 도킹면, **`40×40 mm M4` 인서트(깊이 `≤ 6.0 mm`)** + **`2× Ø5.0 mm` 핀 `(0, ±25 mm)`**, `AUX_XT30`·`AUX_USB` 매립 & `+175 mm` `OAK-D Lite` 마운트 | 전방 `Hip_AA`(`Z ≤ +42.5 mm`) 및 `OAK-D` `±38°` FOV 가림 `0건`, 배선 간섭 `0건` |
 
 ---
 

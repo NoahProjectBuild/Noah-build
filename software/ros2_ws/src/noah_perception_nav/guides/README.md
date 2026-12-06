@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 모듈 (`noah_perception_nav`) | 이번 단계에서 익히는 핵심 기술 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **5A** | `GUIDE_5A_DEPTH_CAMERA_AND_CALIB.md` *(작성 예정)* | `launch/camera.launch.py` · `config/` | 전원형 USB 3.0 허브 연결(`OAK-D Lite` / `D435i`), `front_camera_link` 정적/동적 TF 캘리브레이션, MuJoCo 가상 카메라 전환 | 포인트클라우드 `≥ 15 FPS` 안정 수신, `RPi 5` USB 과전류 경고 `0건` |
-| **5B** | `GUIDE_5B_ELEVATION_AND_COSTMAP.md` *(작성 예정)* | `src/elevation_map_node.cpp` | 다운샘플링·지면 법선 분리, 로컬 2.5D 지형 높이맵(계단/단차) 및 동적 장애물 2D 코스트맵 생성 | `≥ 15 FPS` 실시간 갱신, 정적 장애물 거리 오차 허용 범위 내 수렴 |
-| **5C** | `GUIDE_5C_OBSTACLE_AVOIDANCE_AND_NAV.md` *(작성 예정)* | `src/local_planner_node.cpp` | 장애물 정지/우회·웨이포인트·사람 추종(`/cmd_vel` `50 Hz` `RELIABLE`), `taskset`/RT 코어 분리 | 전방 장애물 **`≥ 0.4 m` 전 정지/우회**, 온보드 **`≥ 15 FPS` + `1 kHz` 제어** 스로틀링 `0회`, 실내 **`20 m` 무충돌 완주** |
+| **5A** | [GUIDE_5A_DEPTH_CAMERA_AND_CALIB.md](GUIDE_5A_DEPTH_CAMERA_AND_CALIB.md) | `launch/camera.launch.py` · `config/` | 전원형 USB 3.0 허브 연결(`OAK-D Lite` / `D435i`), `front_camera_link` 정적/동적 TF 캘리브레이션, MuJoCo 가상 카메라 전환 | 포인트클라우드 `≥ 15 FPS` 안정 수신, `RPi 5` USB 과전류 경고 `0건` |
+| **5B** | [GUIDE_5B_ELEVATION_AND_COSTMAP.md](GUIDE_5B_ELEVATION_AND_COSTMAP.md) | `src/elevation_map_node.cpp` | 다운샘플링·지면 법선 분리, 로컬 2.5D 지형 높이맵(계단/단차) 및 동적 장애물 2D 코스트맵 생성 | `≥ 15 FPS` 실시간 갱신, 정적 장애물 거리 오차 허용 범위 내 수렴 |
+| **5C** | [GUIDE_5C_OBSTACLE_AVOIDANCE_AND_NAV.md](GUIDE_5C_OBSTACLE_AVOIDANCE_AND_NAV.md) | `src/local_planner_node.cpp` | 장애물 정지/우회·웨이포인트·사람 추종(`/cmd_vel` `50 Hz` `RELIABLE`), `taskset`/RT 코어 분리 | 전방 장애물 **`≥ 0.4 m` 전 정지/우회**, 온보드 **`≥ 15 FPS` + `1 kHz` 제어** 스로틀링 `0회`, 실내 **`20 m` 무충돌 완주** |
 
 ---
 

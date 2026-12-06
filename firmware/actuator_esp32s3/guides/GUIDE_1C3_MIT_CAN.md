@@ -2,6 +2,9 @@
 
 목표: 1 Mbps CAN 2.0A 프레임 **8바이트(64비트)** 안에 5개의 실수(`p_des`, `v_des`, `kp`, `kd`, `t_ff`)와 액추에이터 응답을 오차 없이 비트 패킹합니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) (`§3`) · [../../../contracts/icd_electrical_can.md](../../../contracts/icd_electrical_can.md) (`§4`) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 보드 없이 호스트 자가 채점기(`grade.ps1 3`)로 즉시 검증할 수 있습니다.
+
 ---
 
 ## 0단계: 파일 열기
@@ -164,3 +167,15 @@ inline void decode_mit_reply(const uint8_t in[8], MITState& st, const MITLimits&
    .\firmware\actuator_esp32s3\grade.ps1 3
    ```
    *(합격 기준: `[PASS] Stage 1C-3 (20/20)`)*
+
+---
+
+## 4단계: 자주 겪는 실수 & 안전/트러블슈팅
+
+> [!WARNING]
+>
+> | 증상 | 원인 | 해결 |
+> | :--- | :--- | :--- |
+> | `kp`, `kd`, `t_ff` 디코딩 값이 12비트 경계에서 깨짐 | 빅엔디안 니블 분할(`>> 4`, `<< 4`, `& 0x0F`) 마스킹 오류 | `Byte 3` (`v[3:0] \| kp[11:8]`) 및 `Byte 6` (`kd[3:0] \| t_ff[11:8]`) 시프트 재확인 |
+> | 특수 프레임(`0xFC~0xFB`)을 일반 MIT 명령으로 오인 | `Byte 0..6 == 0xFF` 선행 검사 누락 | `detect_mit_special_frame`에서 7바이트 모두 `0xFF`인지 먼저 확인 |
+> | `VBUS`/`NTC` 헬스 바이트가 `0`으로만 수신됨 | 응답 프레임 `Byte 6 = 0.2 V/LSB`, `Byte 7 = 1 °C/LSB` 미패킹 | `encode_mit_reply` 끝 2바이트 인코딩 추가 |

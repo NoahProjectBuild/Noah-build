@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 산출물 (`cad/modules/`) | 이번 단계에서 익히는 핵심 기술 / 규칙 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **6A-1** | `GUIDE_6A1_NOAH_ARM_5DOF_CAD.md` *(작성 예정)* | `arm_5dof/` (`STEP` 어셈블리) | `Noah-Arm` 자중 **`≤ 1.05 kg`**, 가반하중 **`≥ 300 g`**, `J1~J3`(`can4` QDD) + `J4~J5+Gripper`(서보) 링크 배치 및 수납 자세 설계 | `ModPort` 체결부 호환, 수납 시 `OAK-D` `±38°` FOV & 다리 가동 간섭 `0건` |
-| **6A-2** | `GUIDE_6A2_LOCAL_BUCK_AND_COLDSWAP.md` *(작성 예정)* | `arm_5dof/base_power_tray.step` | 베이스 내부 **`AUX_XT30 (24V 15A)` → `7.4 V / 12 V` 로컬 벅 컨버터** 배치, **`PESD1CAN`** ESD & `can4` 끝단 `120 Ω` 종단, **Cold-Swap** 절연 하니스 | **`AUX_USB ≤ 500 mA` 서보 전력 미사용 확인**, `15 A` 퓨즈 여유·발열 안정 |
-| **6A-3** | `GUIDE_6A3_SO101_MODPORT_ADAPTER.md` *(작성 예정)* | `adapter_so101/` · `sensor_turret/` | 오픈소스 `SO-101` 로봇팔 및 LiDAR/짐벌 터렛용 `80×80 mm` `Noah-ModPort` 볼트온 어댑터 플레이트 & 책상 클램프 지그 | `M4` 볼트 상판 관통 깊이 **`≤ 6.0 mm`** 준수, 반복 탈부착 정밀도 `≤ ±0.1 mm` |
+| **6A-1** | [GUIDE_6A1_NOAH_ARM_5DOF_CAD.md](GUIDE_6A1_NOAH_ARM_5DOF_CAD.md) | `arm_5dof/` (`STEP` 어셈블리) | `Noah-Arm` 자중 **`≤ 1.05 kg`**, 가반하중 **`≥ 300 g`**, `J1~J3`(`can4` QDD) + `J4~J5+Gripper`(서보) 링크 배치 및 수납 자세 설계 | `ModPort` 체결부 호환, 수납 시 `OAK-D` `±38°` FOV & 다리 가동 간섭 `0건` |
+| **6A-2** | [GUIDE_6A2_LOCAL_BUCK_AND_COLDSWAP.md](GUIDE_6A2_LOCAL_BUCK_AND_COLDSWAP.md) | `arm_5dof/base_power_tray.step` | 베이스 내부 **`AUX_XT30 (24V 15A)` → `7.4 V / 12 V` 로컬 벅 컨버터** 배치, **`PESD1CAN`** ESD & `can4` 끝단 `120 Ω` 종단, **Cold-Swap** 절연 하니스 | **`AUX_USB ≤ 500 mA` 서보 전력 미사용 확인**, `15 A` 퓨즈 여유·발열 안정 |
+| **6A-3** | [GUIDE_6A3_SO101_MODPORT_ADAPTER.md](GUIDE_6A3_SO101_MODPORT_ADAPTER.md) | `adapter_so101/` · `sensor_turret/` | 오픈소스 `SO-101` 로봇팔 및 LiDAR/짐벌 터렛용 `80×80 mm` `Noah-ModPort` 볼트온 어댑터 플레이트 & 책상 클램프 지그 | `M4` 볼트 상판 관통 깊이 **`≤ 6.0 mm`** 준수, 반복 탈부착 정밀도 `≤ ±0.1 mm` |
 
 ---
 

@@ -2,7 +2,7 @@
 
 목표: 유성기어 3기를 양단 지지(Double-Shear)하는 **유성 캐리어**(`3× ISO 2338 Ø5 × 16 mm` 평행핀 @ `PCD Ø38.24 mm`)와 **`6708-2RS ×2` 예압 스택** 기반 **출력 베어링 하우징 캡·출력 허브**(`6× M3 @ PCD Ø32.0 mm`, `30° + 60°·k` 위상 + `Ø20.0 × 2.0 mm` 파일럿 보스)를 모델링해 출력축 축방향 유격 `0`을 달성합니다.
 
-> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) (`§3.5` 베어링 스택) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1.2`, `§1.3`, `§4`) · 트랙 목차: [README.md](README.md)
+> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) (`§3.5` 베어링 스택) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1.2`, `§1.3`, `§4`) · 트랙 목차: [README.md](README.md) · **인터랙티브 오버레이**: [../cadpilot/README.md](../cadpilot/README.md) ([noah-1b3-carrier-hub.json](../cadpilot/noah-1b3-carrier-hub.json))
 > **선행 산출물**: [GUIDE_1B1_MOTOR_AND_COUPON.md](GUIDE_1B1_MOTOR_AND_COUPON.md)의 공차 쿠폰 보정값(`d_pin5_socket`, `d_6708_pocket`) + [GUIDE_1B2_HERRINGBONE_GEAR.md](GUIDE_1B2_HERRINGBONE_GEAR.md)의 `planet_30t.step` (`MR105ZZ` 포켓 포함)
 
 ---

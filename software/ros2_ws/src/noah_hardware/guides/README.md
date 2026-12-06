@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 모듈 (`noah_hardware`) | 이번 단계에서 익히는 핵심 기술 / 계약 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **2B-1** | `GUIDE_2B1_VCAN_MOCK_DAEMON.md` *(작성 예정)* | `test/vcan_multi_node_daemon` | Linux SocketCAN `vcan0~vcan4` 셋업, MIT 8-Byte CAN 프레임 응답 시뮬레이션(`0x001~0x00C` ↔ `0x101~0x10C`) | 실물 보드 없이 `vcan0~4` 동시 12+축 왕복 테스트 가능 |
-| **2B-2** | `GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md` *(작성 예정)* | `src/noah_can_hardware.cpp` | `NoahCanHardware` `SystemInterface`, Command 5종(`position, velocity, effort, stiffness, damping`), State + 헬스(`vbus_voltage, mosfet_temp, fault_code`), 무릎 `1.5:1` 스케일링(`kp/2.25`, `kd/2.25`) | 기본 안전 초기화(`kd=0.35`, `kp=0`, `Bumpless` `q_des=q_meas`) 및 단위 변환 단위 테스트 PASS |
-| **2B-3** | `GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md` *(작성 예정)* | `src/socketcan_bus.cpp` | 3축 TX 연속 파이프라인 전송 후 RX 수거(`0.68~0.83 ms`), `0xFC/0xFD/0xFE/0xFB` 상태 전환, `200 ms` 워치독·폴트 핸들링 | `1 kHz` 루프 지터 `< 0.25 ms`, 프레임 손실 `< 0.05%`, 폴트 전파 테스트 통과 |
+| **2B-1** | [GUIDE_2B1_VCAN_MOCK_DAEMON.md](GUIDE_2B1_VCAN_MOCK_DAEMON.md) | `test/vcan_multi_node_daemon` | Linux SocketCAN `vcan0~vcan4` 셋업, MIT 8-Byte CAN 프레임 응답 시뮬레이션(`0x001~0x00C` ↔ `0x101~0x10C`) | 실물 보드 없이 `vcan0~4` 동시 12+축 왕복 테스트 가능 |
+| **2B-2** | [GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md](GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md) | `src/noah_can_hardware.cpp` | `NoahCanHardware` `SystemInterface`, Command 5종(`position, velocity, effort, stiffness, damping`), State + 헬스(`vbus_voltage, mosfet_temp, fault_code`), 무릎 `1.5:1` 스케일링(`kp/2.25`, `kd/2.25`) | 기본 안전 초기화(`kd=0.35`, `kp=0`, `Bumpless` `q_des=q_meas`) 및 단위 변환 단위 테스트 PASS |
+| **2B-3** | [GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md](GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md) | `src/socketcan_bus.cpp` | 3축 TX 연속 파이프라인 전송 후 RX 수거(`0.68~0.83 ms`), `0xFC/0xFD/0xFE/0xFB` 상태 전환, `200 ms` 워치독·폴트 핸들링 | `1 kHz` 루프 지터 `< 0.25 ms`, 프레임 손실 `< 0.05%`, 폴트 전파 테스트 통과 |
 
 ---
 

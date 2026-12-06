@@ -12,18 +12,18 @@ inline constexpr long  kPwmFrequencyHz      = 25000L;   // 25 kHz center-aligned
 inline constexpr float kPwmDeadZone         = 0.02f;    // 2% dead-time in 6-PWM
 inline constexpr float kMaxDutyVoltageRatio = 0.92f;    // Preserves low-side shunt sampling window
 
-// Motor & QDD Reducer Defaults (5010 360KV + 6:1 Planetary)
+// Motor & QDD Reducer Defaults (5010 360KV + 7.0:1 Herringbone Planetary 12/30/72)
 inline constexpr uint8_t kDefaultNodeId      = 1;
 inline constexpr int     kDefaultPolePairs   = 7;       // 12N14P 5010 360KV
 inline constexpr float   kDefaultPhaseROhm   = 0.12f;
 inline constexpr float   kDefaultKtNmPerA    = 0.025f;
-inline constexpr float   kDefaultGearRatio   = 6.0f;    // 6.0:1 (or 7.5:1)
+inline constexpr float   kDefaultGearRatio   = 7.0f;    // 7.0:1 (Phase 1B herringbone, ICD-ACT-1B)
 inline constexpr float   kDefaultGearEff     = 0.88f;
 
 // Safe Bench & Operational Limits
-inline constexpr float kDefaultCurrentLimitA = 12.0f;
+inline constexpr float kDefaultCurrentLimitA = 25.0f;   // 1C-0: ICD spec 25 A continuous
 inline constexpr float kMaxCurrentLimitA     = 25.0f;
-inline constexpr float kDefaultTorqueLimitNm = 5.0f;
+inline constexpr float kDefaultTorqueLimitNm = 6.0f;    // 1C-0: ICD spec 6.0 Nm joint
 inline constexpr float kCalibVoltageAlignV   = 2.5f;
 inline constexpr float kOpenLoopDefaultV     = 1.5f;
 

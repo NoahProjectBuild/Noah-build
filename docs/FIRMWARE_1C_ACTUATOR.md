@@ -14,7 +14,7 @@
 | 코어 / 주변장치 | 담당 기능 | 핀 / 파라미터 |
 | :--- | :--- | :--- |
 | **Core 1** (`loop`) | `SimpleFOC` 6-PWM + `2 kHz` MIT 임피던스 루프 | `MCPWM Group 0`, `25 kHz` 센터 정렬 PWM, `voltage_limit = 0.92 * VBUS` |
-| **Core 0** (`commsTask`) | `1 kHz` TWAI CAN RX/TX, `100 Hz` ADC1, `SafetySupervisor`, USB CLI | 우선순위 `4`, `4096 B` 스택 |
+| **Core 0** (`commsTask`) | TWAI CAN RX/TX (**인터럽트 기반 RX 알림 블로킹 수신**, `1C-0`), `100 Hz` ADC1, `SafetySupervisor` (소프트웨어 OCP `max_phase_abs_a` 연결), USB CLI | 우선순위 `4`, `4096 B` 스택 |
 | **`SPI2_HOST`** | `MT6701CT-ACD-R` 24-bit SSI 엔코더 (`4 MHz`, Mode 1) | `CLK=12`, `MISO=13`, **`ENC_CS=21`** *(실물 Board1 핀)*, CRC-6 검증 |
 | **`SPI3_HOST`** | `DRV8323RSRGZR` 게이트 드라이버 설정 및 폴트 진단 (`1 MHz`, Mode 1) | `MOSI=38`, `MISO=39`, `SCLK=40`, `CS=41`, `EN=42`, `nFAULT=16` |
 | **`ADC1`** | `SOA/SOB/SOC` 로우사이드 전류 + `VBUS_SENSE` + `NTC_TEMP` | `GPIO 1, 2, 4` (`5 mΩ`, `10 V/V`), `GPIO 5` (`1/11`), `GPIO 6` (`10k/10k B3380`) |
@@ -39,7 +39,7 @@
 
 ## 3. MIT Mini Cheetah 8-Byte CAN 프로토콜 (`1 Mbps`)
 
-* **CAN ID 규칙**: Host → Actuator `0x000 + node_id` (`0x001..0x00C`), Actuator → Host `0x100 + node_id` (`0x101..0x10C`).
+* **CAN ID 규칙**: Host → Actuator `0x000 + node_id` (`0x001..0x00C` 다리 12축, `AUX` 상판 확장 시 `0x001..0x00F`), Actuator → Host `0x100 + node_id` (`0x101..0x10C` / 확장 `0x10F`). USB CLI `id <1..15>`로 노드 주소를 설정합니다 (`1C-0`).
 * **특수 모드 프레임** (`Byte 0..6 = 0xFF`):
   * `0xFC`: **Enter Motor Mode** (현재 관절 위치로 `p_des`를 초기화하여 **Bumpless Arm**, `VBUS < 6 V` USB 단독 전원 시 차단)
   * `0xFD`: **Exit Motor Mode** (PWM 차단 / `DISARMED`)
@@ -60,7 +60,7 @@
 
 | 단계 | `PlatformIO` 환경 | 전원 조건 | 합격 기준 (Pass Criteria) |
 | :---: | :--- | :--- | :--- |
-| **Stage 1** | `stage1_board_check` | **USB-C 단독** (24V 미연결) | `MT6701` CRC `OK` 및 자석 세기 `NORMAL`, `DRV8323` `drv on` 후 `R6 = 0x243` 리드백, `NTC` 상온(`~25°C`), `VBUS` 24V 인가 시 `24.0 V` 일치 |
+| **Stage 1** | `stage1_board_check` | **1-A: USB-C 단독** → **1-B: `24V` PSU (`0.3~0.5 A` 리밋)** | 1-A: `MT6701` CRC `OK` 및 자석 세기 `NORM`, `NTC` 상온(`~25°C`), `VBUS ≈ 0V` / 1-B(`24V` + 전해캡): `VBUS ≈ 24.0 V`, `drv on` 후 `DRV8323 R6 = 0x243` 리드백, `nFAULT=1` |
 | **Stage 2** | `stage2_openloop` | `24 V` PSU (`0.5 A` 리밋) | `1.5 V` 오픈루프 회전 시 `MT6701` 각도 변화 및 `ratio ≈ 1.0` (`pole_pairs = 7`) 확인 |
 | **Stage 3** | `stage3_current_sense` | `24 V` PSU (`1.0 A` 리밋) | `CSA_CAL` 및 `LowsideCurrentSense` 초기화 성공, 무부하 `Ia/Ib/Ic` 오프셋 `≈ 0 A`, `save`로 NVS 저장 |
 | **Stage 4** | `stage4_torque_foc` | `24 V` PSU (`2~3 A` 리밋) | `free` 명령 시 손으로 부드러운 백드라이브, `spring 5 0.2 0` 시 탄성 복원력 및 부호 일치 확인 |

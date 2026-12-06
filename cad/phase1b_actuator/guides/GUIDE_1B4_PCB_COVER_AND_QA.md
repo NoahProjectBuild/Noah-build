@@ -2,7 +2,7 @@
 
 목표: `Board1 v1.0`(`Ø54.0 mm`)을 후방 PCB 커버(`rear_pcb_cover.step`)의 **`4× M3` 스탠드오프(`(±16.263, ±16.263) mm`)** 에 실장하고 **`CN1/CN2` 90° 피그테일 측면 포켓**과 **`USB-C` 슬롯(`12.0 × 7.0 mm`)** 을 확보한 뒤, 최종 어셈블리(`actuator_asm_v23.step`)로 외곽·질량·역구동 마찰·백래시·`MT6701` 에어갭 5개 정량 게이트를 검수합니다.
 
-> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1`) · PCB 사양: [../../../docs/HARDWARE_1A_ACTUATOR_PCB.md](../../../docs/HARDWARE_1A_ACTUATOR_PCB.md) (`§3~4`) · 트랙 목차: [README.md](README.md)
+> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1`) · PCB 사양: [../../../docs/HARDWARE_1A_ACTUATOR_PCB.md](../../../docs/HARDWARE_1A_ACTUATOR_PCB.md) (`§3~4`) · 트랙 목차: [README.md](README.md) · **인터랙티브 오버레이**: [../cadpilot/README.md](../cadpilot/README.md) ([noah-1b4-pcb-cover-assembly.json](../cadpilot/noah-1b4-pcb-cover-assembly.json))
 > **선행 산출물**: [GUIDE_1B2_HERRINGBONE_GEAR.md](GUIDE_1B2_HERRINGBONE_GEAR.md) 기어 3종 + [GUIDE_1B3_CARRIER_AND_HUB.md](GUIDE_1B3_CARRIER_AND_HUB.md) 캐리어·허브 + `Board1 v1.0` 3D 메쉬(`../../../hardware/jlcpcb/Noah_QDD_FOC_v1.0.obj`)
 
 ---

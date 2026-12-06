@@ -3,6 +3,7 @@
 목표: `5010 360KV` 후방 샤프트 모터와 `Board1 v1.0` PCB를 수용하는 **`Ø85.0 × 68.0 mm`, `≤ 305 g`, `7.0:1` 전위 헤링본 1단 유성감속기(`ICD-ACT-1B`)** 를 Fusion 360/FreeCAD로 모델링하고 Bambu Lab H2D(`PA6-CF`)로 출력·검수합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · Tier 1 상세 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 트랙 개요: [../README.md](../README.md) · 통합 허브: [../../../docs/GUIDES_INDEX.md](../../../docs/GUIDES_INDEX.md)
+> **초보자 추천 — `CadPilot Overlay` 인터랙티브 가이드**: 긴 문서 대신 Fusion 360 화면 위에 1줄씩 떠서 코치해 주는 4개 모듈(`1B-1`~`1B-4`)은 [../cadpilot/README.md](../cadpilot/README.md)에서 바로 실행할 수 있습니다.
 > **Fusion 360 자동 치형 스크립트**: [../scripts/generate_noah_herringbone_gears.py](../scripts/generate_noah_herringbone_gears.py) (`Shift+S` 실행 / `--verify` CLI 검산)
 
 ---

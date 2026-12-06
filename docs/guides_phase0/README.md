@@ -19,9 +19,9 @@
 
 | 단계 | 가이드 | 대상 파일 / 산출물 | 이번 단계에서 익히는 핵심 내용 | 자가 검증 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **0A** | `GUIDE_0A_REPO_WORKFLOW.md` *(작성 예정)* | [../../AGENTS.md](../../AGENTS.md) · [../../CONTRIBUTING.md](../../CONTRIBUTING.md) | Template / Org Fork 2-레포 운영, `Public-First` 브랜치 전환, **전 Phase 업스트림 가이드 PR 기여 규칙** | `upstream` 등록 확인 및 `main` 스타터 키트 빈칸 무수정 검증 |
-| **0B** | `GUIDE_0B_ICD_CONTRACTS.md` *(작성 예정)* | [../../contracts/README.md](../../contracts/README.md) · [../../contracts/system_params.yaml](../../contracts/system_params.yaml) | 체급(`≤ 5.65 kg`)·질량 예산, `ICD-ACT-1B`(`Ø85×68`, `PCD Ø76/Ø32`), `XT30(2+2)` 핀배열, `REP-103` 및 5-파라미터 `ros2_control` 계약 | 4개 트랙 ICD 간 볼트원·CAN ID·TF 좌표 충돌 `0건` 검산 |
-| **0C** | `GUIDE_0C_DEV_ENV_AND_BOM.md` *(작성 예정)* | [../BOM_PHASE1_LEG.md](../BOM_PHASE1_LEG.md) · [../../firmware/actuator_esp32s3/platformio.ini](../../firmware/actuator_esp32s3/platformio.ini) | PlatformIO · Python `pytest` · EasyEDA Pro Direct Bridge · ROS 2 Jazzy + MuJoCo 3.x 설치 및 Phase 1/2 부품 발주 점검 | `.\firmware\actuator_esp32s3\grade.ps1 0` (`3/3 PASS`) 및 `pytest` 실행 확인 |
+| **0A** | [GUIDE_0A_REPO_WORKFLOW.md](GUIDE_0A_REPO_WORKFLOW.md) | [../../AGENTS.md](../../AGENTS.md) · [../../CONTRIBUTING.md](../../CONTRIBUTING.md) | Template / Org Fork 2-레포 운영, `Public-First` 브랜치 전환, **전 Phase 업스트림 가이드 PR 기여 규칙** | `upstream` 등록 확인 및 `main` 스타터 키트 빈칸 무수정 검증 |
+| **0B** | [GUIDE_0B_ICD_CONTRACTS.md](GUIDE_0B_ICD_CONTRACTS.md) | [../../contracts/README.md](../../contracts/README.md) · [../../contracts/system_params.yaml](../../contracts/system_params.yaml) | 체급(`≤ 5.65 kg`)·질량 예산, `ICD-ACT-1B`(`Ø85×68`, `PCD Ø76/Ø32`), `XT30(2+2)` 핀배열, `REP-103` 및 5-파라미터 `ros2_control` 계약 | 4개 트랙 ICD 간 볼트원·CAN ID·TF 좌표 충돌 `0건` 검산 |
+| **0C** | [GUIDE_0C_DEV_ENV_AND_BOM.md](GUIDE_0C_DEV_ENV_AND_BOM.md) | [../BOM_PHASE1_LEG.md](../BOM_PHASE1_LEG.md) · [../../firmware/actuator_esp32s3/platformio.ini](../../firmware/actuator_esp32s3/platformio.ini) | PlatformIO · Python `pytest` · EasyEDA Pro Direct Bridge · ROS 2 Jazzy + MuJoCo 3.x 설치 및 Phase 1/2 부품 발주 점검 | `.\firmware\actuator_esp32s3\grade.ps1 0` (`3/3 PASS`) 및 `pytest` 실행 확인 |
 
 ---
 

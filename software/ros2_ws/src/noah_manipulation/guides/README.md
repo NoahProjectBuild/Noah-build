@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 모듈 (`noah_manipulation`) | 이번 단계에서 익히는 핵심 기술 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **6B-1** | `GUIDE_6B1_WRIST_SERVO_HARDWARE.md` *(작성 예정)* | `src/noah_wrist_servo_hardware.cpp` | `STS3215` / `Dynamixel` 시리얼 패킷용 `NoahWristServoHardware` `ros2_control` `SystemInterface`, 통신 타임아웃 및 토크 제한 | 실물/시리얼 목(Mock) 서보 조인트 상태 읽기 & 그리퍼 개폐 테스트 PASS |
-| **6B-2** | `GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md` *(작성 예정)* | `config/moveit2/` · `launch/` | `can4`(`NoahCanHardware`) + `AUX_USB`(`NoahWristServoHardware`) 결합 SRDF/OMPL `MoveIt 2` 플래닝, 수납(`stow`) ↔ 작업(`ready`) 자세 전환 | 수납 보행 총중량 **`≤ 6.80 kg`**, 자기 충돌 검사(`ACM`) 통과 |
-| **6B-3** | `GUIDE_6B3_WHOLE_BODY_PITCH_SYNC.md` *(작성 예정)* | `src/whole_body_pitch_compensator.cpp` | 팔 링크 자중·`300 g` 파지 모멘트를 실시간 FK로 계산해 `/body_pose_cmd`(`50 Hz`)로 몸통 CoM·피치 역보상 오프셋 발행 | 정적 4발 지지 팔 최대 신전 + **`300 g` 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 |
+| **6B-1** | [GUIDE_6B1_WRIST_SERVO_HARDWARE.md](GUIDE_6B1_WRIST_SERVO_HARDWARE.md) | `src/noah_wrist_servo_hardware.cpp` | `STS3215` / `Dynamixel` 시리얼 패킷용 `NoahWristServoHardware` `ros2_control` `SystemInterface`, 통신 타임아웃 및 토크 제한 | 실물/시리얼 목(Mock) 서보 조인트 상태 읽기 & 그리퍼 개폐 테스트 PASS |
+| **6B-2** | [GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md](GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md) | `config/moveit2/` · `launch/` | `can4`(`NoahCanHardware`) + `AUX_USB`(`NoahWristServoHardware`) 결합 SRDF/OMPL `MoveIt 2` 플래닝, 수납(`stow`) ↔ 작업(`ready`) 자세 전환 | 수납 보행 총중량 **`≤ 6.80 kg`**, 자기 충돌 검사(`ACM`) 통과 |
+| **6B-3** | [GUIDE_6B3_WHOLE_BODY_PITCH_SYNC.md](GUIDE_6B3_WHOLE_BODY_PITCH_SYNC.md) | `src/whole_body_pitch_compensator.cpp` | 팔 링크 자중·`300 g` 파지 모멘트를 실시간 FK로 계산해 `/body_pose_cmd`(`50 Hz`)로 몸통 CoM·피치 역보상 오프셋 발행 | 정적 4발 지지 팔 최대 신전 + **`300 g` 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 |
 
 ---
 

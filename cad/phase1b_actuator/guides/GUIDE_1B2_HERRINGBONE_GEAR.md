@@ -2,7 +2,7 @@
 
 목표: 축직각 모듈 $m_t = 0.90\text{ mm}$, 헤링본 $\beta = 22^\circ$의 **`7.0:1` 1단 유성감속기**(`썬 12T / 유성 30T ×3 / 상·하 2분할 링기어 72T`)를 생성하고, 각 기어의 클램핑 칼라·베어링 포켓·볼트원·정렬 핀 소켓을 완성한 뒤 살두께(`2.54 mm`) 및 3유성 동시 물림 간섭(`0.00 mm³`)을 검증합니다.
 
-> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) (`§3` 기어 수식) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1.3`) · 트랙 목차: [README.md](README.md)
+> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) (`§3` 기어 수식) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1.3`) · 트랙 목차: [README.md](README.md) · **인터랙티브 오버레이**: [../cadpilot/README.md](../cadpilot/README.md) ([noah-1b2-herringbone-gears.json](../cadpilot/noah-1b2-herringbone-gears.json))
 
 > [!NOTE]
 > **왜 Fusion 360 기본 `SpurGear` 애드인만으로는 이 기어를 만들 수 없나요?**

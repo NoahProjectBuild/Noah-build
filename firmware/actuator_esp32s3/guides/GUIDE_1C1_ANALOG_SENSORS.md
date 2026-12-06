@@ -2,6 +2,9 @@
 
 목표: ESP32-S3의 `ADC1`에서 읽은 **밀리볼트(`mV`)** 값을 `Board1 v1.0`의 실제 저항 분압·서미스터·션트 회로에 맞춰 물리량(`V`, `°C`, `A`)으로 변환합니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) (`§1`) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 보드 없이 호스트 자가 채점기(`grade.ps1 1`)로 즉시 검증할 수 있습니다.
+
 ---
 
 ## 0단계: 파일 열기
@@ -92,3 +95,15 @@ inline float ntc_celsius_from_adc_mv(float adc_mv, float vcc_mv = 3300.0f) {
    .\firmware\actuator_esp32s3\grade.ps1 1
    ```
    *(합격 기준: `[PASS] Stage 1C-1 (11/11)`)*
+
+---
+
+## 4단계: 자주 겪는 실수 & 안전/트러블슈팅
+
+> [!WARNING]
+>
+> | 증상 | 원인 | 해결 |
+> | :--- | :--- | :--- |
+> | `VBUS` 전압이 실제의 1/11이 아닌 엉뚱한 값으로 출력 | 분압비 `(R1+R2)/R2 = 11.0` 대신 `10.0` 또는 역수 적용 | `100 kΩ / 10 kΩ` 분압식 `v_adc * 11.0f` 확인 |
+> | 상전류 `SOA/SOB/SOC` 부호가 반대로 나오거나 0 A 오프셋 틀어짐 | `1.65 V` 중점 오프셋 미차감 또는 `50 mV/A` 감도 오기 | `(mv - 1650.0f) / 50.0f` (`5 mΩ × 10 V/V`, `VREF_DIV=1`) 확인 |
+> | `NTC` 온도가 `NaN` 또는 `-273 °C`로 튐 | `mv <= 0` 또는 `>= 3300` 경계값 분모 `0` 나눗셈 | `adc_mv` 범위 클램프 및 `std::log` 전 `0` 방어 조건 추가 |
