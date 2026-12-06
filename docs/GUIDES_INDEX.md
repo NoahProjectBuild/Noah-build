@@ -58,10 +58,10 @@
 * **Phase 1B**: Tier 1 [MECHANICAL_1B_ACTUATOR.md](MECHANICAL_1B_ACTUATOR.md) · Tier 2 [GUIDE_1B1_MOTOR_AND_COUPON.md](../cad/phase1b_actuator/guides/GUIDE_1B1_MOTOR_AND_COUPON.md), [GUIDE_1B2_HERRINGBONE_GEAR.md](../cad/phase1b_actuator/guides/GUIDE_1B2_HERRINGBONE_GEAR.md), [GUIDE_1B3_CARRIER_AND_HUB.md](../cad/phase1b_actuator/guides/GUIDE_1B3_CARRIER_AND_HUB.md), [GUIDE_1B4_PCB_COVER_AND_QA.md](../cad/phase1b_actuator/guides/GUIDE_1B4_PCB_COVER_AND_QA.md) · [Fusion 360 기어 스크립트](../cad/phase1b_actuator/scripts/generate_noah_herringbone_gears.py)
 * **Phase 1C 확장**: [GUIDE_1C0_INFRA_PATCH.md](../firmware/actuator_esp32s3/guides/GUIDE_1C0_INFRA_PATCH.md), [GUIDE_1C7_HARDWARE_BRINGUP.md](../firmware/actuator_esp32s3/guides/GUIDE_1C7_HARDWARE_BRINGUP.md)
 
-### Wave 2 — Phase 2 (3-DOF 다리 · 수직 지그 · SocketCAN · 호밍/점프)
-* **Track 2-CAD**: `GUIDE_2A1_HIP_AND_LINKS.md`, `GUIDE_2A2_KNEE_BELT_AND_STOPS.md`, `GUIDE_2A3_VERTICAL_JIG.md`
-* **Track 2B/3C-SW**: `GUIDE_2B1_VCAN_MOCK_DAEMON.md`, `GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md`, `GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md`
-* **Track 2C**: `GUIDE_2C1_HARDSTOP_HOMING.md`, `GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md`, `GUIDE_2C3_SQUAT_DROP_AND_JUMP.md`
+### Wave 2 — Phase 2 (3-DOF 다리 · 수직 지그 · SocketCAN · 호밍/점프) *(완료)*
+* **Track 2-CAD**: [GUIDE_2A1_HIP_AND_LINKS.md](../cad/phase2_leg_jig/guides/GUIDE_2A1_HIP_AND_LINKS.md), [GUIDE_2A2_KNEE_BELT_AND_STOPS.md](../cad/phase2_leg_jig/guides/GUIDE_2A2_KNEE_BELT_AND_STOPS.md), [GUIDE_2A3_VERTICAL_JIG.md](../cad/phase2_leg_jig/guides/GUIDE_2A3_VERTICAL_JIG.md)
+* **Track 2B/3C-SW**: [GUIDE_2B1_VCAN_MOCK_DAEMON.md](../software/ros2_ws/src/noah_hardware/guides/GUIDE_2B1_VCAN_MOCK_DAEMON.md), [GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md](../software/ros2_ws/src/noah_hardware/guides/GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md), [GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md](../software/ros2_ws/src/noah_hardware/guides/GUIDE_2B3_1KHZ_PIPELINE_AND_SAFETY.md)
+* **Track 2C**: [GUIDE_2C1_HARDSTOP_HOMING.md](../software/ros2_ws/src/noah_leg_controllers/guides/GUIDE_2C1_HARDSTOP_HOMING.md), [GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md](../software/ros2_ws/src/noah_leg_controllers/guides/GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md), [GUIDE_2C3_SQUAT_DROP_AND_JUMP.md](../software/ros2_ws/src/noah_leg_controllers/guides/GUIDE_2C3_SQUAT_DROP_AND_JUMP.md)
 
 ### Wave 3 — Phase 3 (안전 PDB · 12-DOF 섀시 · RPi 5 `PREEMPT_RT` · 상태추정)
 * **Track 3-HW**: Tier 1 `docs/HARDWARE_3_SAFETY_PDB.md` *(작성 예정)* · Tier 2 `GUIDE_3A1_INPUT_PRECHARGE_FUSE.md`, `GUIDE_3A2_ESTOP_BRAKE_CHOPPER.md`, `GUIDE_3A3_DUAL_5V_BUCK.md`, `GUIDE_3A4_BRANCHES_MODPORT_AND_TEST.md`

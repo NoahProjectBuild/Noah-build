@@ -18,9 +18,9 @@
 
 | 단계 | 가이드 | 대상 모듈 (`noah_leg_controllers`) | 이번 단계에서 익히는 핵심 기술 / 수식 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
-| **2C-1** | `GUIDE_2C1_HARDSTOP_HOMING.md` *(작성 예정)* | `src/hardstop_homing_controller.cpp` | 무부하 순차 호밍(`Knee_FE → Hip_FE → Hip_AA`), 토크 제한 `\|τ\| ≤ 0.80 Nm`, `0.50 rad/s` 크리프, `20 Hz` LPF 속도 `\|dq_filt\| < 0.05 rad/s` `300 ms` 유지 시 원점(`-155° / -60° / L +45°·R -45°`) 확정 | 호밍 반복 정밀도 **`≤ ±0.5°`**, 충돌 시 과전류 트립 `0건` |
-| **2C-2** | `GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md` *(작성 예정)* | `include/noah_leg_kinematics.hpp` | `d1=75 mm`, `L1=L2=160 mm`, `R_foot=14 mm` 반영 3-DOF 해석적 FK/IK, 발끝 가상 스프링-댐퍼 임피던스 $\tau = J^T(K_{\text{cart}}(p_d - p) + D_{\text{cart}}(\dot{p}_d - \dot{p})) + \tau_{\text{ff}}$ | FK↔IK 왕복 오차 `< 1e-5 m`, 특이점 클램핑 `gtest` PASS |
-| **2C-3** | `GUIDE_2C3_SQUAT_DROP_AND_JUMP.md` *(작성 예정)* | `src/jig_jump_controller.cpp` | 지그 스쿼트 피로 제어, 낙하 감지 → 충격 흡수 임피던스 착지(`10 cm`), 3단계 점프 이륙(`Preload → Push → Tuck`) 상태머신 | **`2.5 kg` 스쿼트 50회** 벨트/기어 무손상, **`10 cm` 자유낙하 안정 착지** 및 지그 점프 이륙 성공 |
+| **2C-1** | [GUIDE_2C1_HARDSTOP_HOMING.md](GUIDE_2C1_HARDSTOP_HOMING.md) | `src/hardstop_homing_controller.cpp` | 무부하 순차 호밍(`Knee_FE → Hip_FE → Hip_AA`), 토크 제한 `\|τ\| ≤ 0.80 Nm`, `0.50 rad/s` 크리프, `20 Hz` LPF 속도 `\|dq_filt\| < 0.05 rad/s` `300 ms` 유지 시 원점(`-155° / -60° / L +45°·R -45°`) 확정 | 호밍 반복 정밀도 **`≤ ±0.5°`**, 충돌 시 과전류 트립 `0건` |
+| **2C-2** | [GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md](GUIDE_2C2_ANALYTICAL_FK_IK_JACOBIAN.md) | `include/noah_leg_kinematics.hpp` | `d1=75 mm`, `L1=L2=160 mm`, `R_foot=14 mm` 반영 3-DOF 해석적 FK/IK, 발끝 가상 스프링-댐퍼 임피던스 $\tau = J^T(K_{\text{cart}}(p_d - p) + D_{\text{cart}}(\dot{p}_d - \dot{p})) + \tau_{\text{ff}}$ | FK↔IK 왕복 오차 `< 1e-5 m`, 특이점 클램핑 `gtest` PASS |
+| **2C-3** | [GUIDE_2C3_SQUAT_DROP_AND_JUMP.md](GUIDE_2C3_SQUAT_DROP_AND_JUMP.md) | `src/jig_jump_controller.cpp` | 지그 스쿼트 피로 제어, 낙하 감지 → 충격 흡수 임피던스 착지(`10 cm`), 3단계 점프 이륙(`Preload → Push → Tuck`) 상태머신 | **`2.5 kg` 스쿼트 50회** 벨트/기어 무손상, **`10 cm` 자유낙하 안정 착지** 및 지그 점프 이륙 성공 |
 
 ---
 
