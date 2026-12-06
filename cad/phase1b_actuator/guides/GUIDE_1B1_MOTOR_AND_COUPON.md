@@ -2,7 +2,7 @@
 
 목표: 후방 돌출 샤프트형 `5010 360KV` 모터를 캘리퍼스로 실측해 참조 모델(`motor_5010_ref.step`)을 만들고, 본체 출력 전에 H2D `PA6-CF` 공차 쿠폰(`h2d_tolerance_coupon.step`)을 출력해 베어링 포켓·`M3` 열압 인서트·`Ø5` 평행핀의 실측 보정값을 Fusion 360 매개변수로 확정합니다.
 
-> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1`, `§4`) · 트랙 목차: [README.md](README.md)
+> 상위 기술 레퍼런스: [../../../docs/MECHANICAL_1B_ACTUATOR.md](../../../docs/MECHANICAL_1B_ACTUATOR.md) · 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1`, `§4`) · 트랙 목차: [README.md](README.md) · **인터랙티브 오버레이**: [../cadpilot/README.md](../cadpilot/README.md) ([noah-1b1-coupon-motor.json](../cadpilot/noah-1b1-coupon-motor.json))
 > **선행 하드웨어 없이 진행하기 (Zero-Wait Stub)**: 모터 실측 전이라도 [../../envelopes/README.md](../../envelopes/README.md)의 `actuator_qdd_envelope_v23.step`(`Ø85.0×68.0 mm`, `PCD Ø76.0/Ø32.0 mm`) 더미로 하우징 외곽을 먼저 고정할 수 있습니다.
 
 ---

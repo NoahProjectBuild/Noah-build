@@ -339,14 +339,15 @@ def _create_offset_plane(comp, z_mm: float):
 
 
 def _find_ring_profile(sketch):
-    """Select the annular profile (area between OD Ø85 and internal 72T teeth)."""
+    """Select the outer annular profile using boundingBox span (safe when ID > OD/sqrt(2))."""
     best_prof = None
-    best_area = -1.0
+    best_span = -1.0
     for idx in range(sketch.profiles.count):
         prof = sketch.profiles.item(idx)
-        area = prof.areaProperties().area
-        if area > best_area:
-            best_area = area
+        bb = prof.boundingBox
+        span = bb.maxPoint.x - bb.minPoint.x
+        if span > best_span:
+            best_span = span
             best_prof = prof
     return best_prof
 
