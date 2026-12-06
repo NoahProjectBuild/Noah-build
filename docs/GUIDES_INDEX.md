@@ -14,6 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | **Tier 1 (기술 레퍼런스 · ICD)** | [docs/](ROADMAP.md) · [contracts/](../contracts/README.md) | 시스템 사양, 물리 수식, 핀맵/볼트원 불변식, 안전 정책, 전체 아키텍처 | 설계 리뷰어, 트랙 간 인터페이스 조율자 |
 | **Tier 2 (`레고 설명서` · 트랙 허브)** | `<track>/guides/README.md` + `GUIDE_*.md` | 준비물/스텁 → 핵심 수식·원리 → 단계별 실습(`___` 빈칸 / CAD / PCB / ROS 2) → 정량 자가 검증(DoD) | 직접 설계·제작·코딩에 참여하는 공동 개발자 및 기여자 |
+| **Tier 2 Interactive (`CadLearning` 오버레이)** | [cad/cadpilot/README.md](../cad/cadpilot/README.md) + `<track>/cadpilot/*.json` | Fusion 360 화면 위 `≤ 55자` 코칭·툴바/3D 마커·`Alt+G` 실루엣·`[시범]` 1클릭 생성(14모듈 112스텝, 16~22분/모듈) | Fusion 360 입문자 및 빠르게 기구 파트를 완주하려는 작업자 |
 
 ### 선행 하드웨어 대기 없는 병렬 착수 (`Zero-Wait` 스텁)
 

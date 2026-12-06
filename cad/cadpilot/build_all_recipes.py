@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -16,7 +17,17 @@ if str(REPO_ROOT) not in sys.path:
 
 from cad.cadpilot.common import validate_recipe  # noqa: E402
 
-DEFAULT_CADLEARNING_DIR = Path(r"C:\Users\srain0626\Desktop\CadLearning")
+def _resolve_default_cadlearning_dir() -> Path:
+    env_dir = os.environ.get("CADLEARNING_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    for candidate in (REPO_ROOT.parent / "CadLearning", REPO_ROOT.parent / "cadpilot-overlay"):
+        if candidate.exists():
+            return candidate
+    return REPO_ROOT.parent / "CadLearning"
+
+
+DEFAULT_CADLEARNING_DIR = _resolve_default_cadlearning_dir()
 
 TRACK_MODULES: dict[str, list[tuple[str, str, Path]]] = {
     "env": [

@@ -4,7 +4,7 @@
 
 MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase 1A~1C) → 3-DOF 다리·수직 지그(Phase 2) → 12-DOF 본체·안전 배전(Phase 3) → ROS 2 Jazzy / MuJoCo 3.x 보행(Phase 4) → 스테레오 비전 자율주행(Phase 5) → 상판 모듈형 로봇팔(Phase 6)** 로 확장되는 오픈소스 로보틱스 플랫폼입니다.
 
-선행 하드웨어가 완성될 때까지 다음 단계 담당자가 대기하지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))** 과 **트랙별 격리 디렉터리·독립 검증 스텁(`vcan0~4`, 파라메트릭 MJCF, 외곽 더미 STEP, 2계층 실습 가이드)** 을 갖추어 여러 작업자가 전 Phase를 동시에 병렬 개발할 수 있습니다.
+선행 하드웨어가 완성될 때까지 다음 단계 담당자가 대기하지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))**, **트랙별 격리 디렉터리·독립 검증 스텁(`vcan0~4`, 파라메트릭 MJCF, 외곽 더미 STEP, 2계층 실습 가이드)**, 그리고 Fusion 360 초보자도 화면 위 코칭으로 전 부품을 따라 그릴 수 있는 **[`CadLearning` (`CadPilot Overlay`, 14모듈 112스텝)](cad/cadpilot/README.md)** 을 갖추어 여러 작업자가 전 Phase를 동시에 병렬 개발할 수 있습니다.
 
 ## 목표 형상 (Concept Renders — `v2.4` NOMAD 기반 확정 사양)
 
@@ -29,9 +29,18 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 * **바로 발주하기**: DRC `0건` 검증 완료 Gerber/BOM/CPL 제조 패키지는 [hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)와 [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md)를 참고하세요.
 * **AI 연동 자동화**: `easyeda-mcp-pro` 및 MCP 독립형 `.eext` 확장(`Direct Bridge`) 사용법은 [docs/EASYEDA_AI_AUTOMATION.md](docs/EASYEDA_AI_AUTOMATION.md)에 수록되어 있습니다.
 
-### 3. `7.0:1` 전위 헤링본 QDD 액추에이터 기구 CAD (Phase 1B — 가이드 · CadPilot 완료)
-* **CadPilot Overlay 인터랙티브 설계 (초보자 권장)**: [cad/phase1b_actuator/cadpilot/README.md](cad/phase1b_actuator/cadpilot/README.md)를 실행하면 Fusion 360 화면 위에 투명 코치 오버레이, `Alt+G` 반투명 3D 실루엣, 막혔을 때 1클릭으로 생성되는 `[시범]` 스크립트가 뜨며 4개 모듈(`1B-1` 공차 쿠폰/모터 → `1B-2` 헤링본 기어 → `1B-3` 더블시어 캐리어/출력 허브 → `1B-4` 후방 PCB 커버/어셈블리)을 단계별로 완성할 수 있습니다.
-* **문서형 가이드 & 기구 레퍼런스**: [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md) (`GUIDE_1B1~1B4`) 및 [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) (`Z = 0..+52 mm` `Act-B` 스택업·ISO 21771 전위 수식·동심 `6810-2RS`)
+### 3. `CadLearning` (`CadPilot Overlay`)로 전 트랙 CAD 쉽고 빠르게 배우기 (`ENV` · `1B` · `2A` · `3B` · `6A`, 14모듈)
+긴 CAD 매뉴얼을 번갈아 읽지 않고도, 오픈소스 **[CadLearning (`CadPilot Overlay`)](https://github.com/srain0626/cadpilot-overlay)** 을 Fusion 360 위에 띄워 **14개 모듈(각 8스텝, 16~22분 단위 · 총 112스텝)** 을 한 줄씩 따라 그리며 기구 설계를 빠르게 익힐 수 있습니다:
+* **화면 위 1문장 코칭 & 툴바·3D 마커**: `≤ 55자` 핵심 지시, 클릭할 툴바 영역 하이라이트, 뷰포트 3D 작업점 마커가 실시간으로 표시됩니다.
+* **`Alt + G` 반투명 3D 실루엣 & 단계 자동 검증**: 완성 목표 형상을 작업 공간에 겹쳐 보며 방향·치수 실수를 예방하고, 완료 조건을 자동 확인합니다.
+* **막혔을 때 1클릭 `[시범]` 생성**: 전위 헤링본 치형(`1B-2`) 등 까다로운 피처는 `[시범]` 버튼 한 번으로 솔리드를 즉시 생성한 뒤 `Ctrl + Z`로 되돌리며 반복 연습할 수 있습니다.
+* **전체 카탈로그·설치·실행 허브**: [cad/cadpilot/README.md](cad/cadpilot/README.md) (`ENV`, `1B-1~4`, `2A-1~3`, `3B-1~3`, `6A-1~3`)
+  ```powershell
+  python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --launch env1
+  ```
+
+#### Phase 1B 단품 QDD 액추에이터 문서형 가이드 & 기어 수식 검증
+* **문서형 가이드 & 기구 레퍼런스**: [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md) (`GUIDE_1B1~1B4`), [cad/phase1b_actuator/cadpilot/README.md](cad/phase1b_actuator/cadpilot/README.md), [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) (`Z = 0..+52 mm` `Act-B` 스택업·ISO 21771 전위 수식·동심 `6810-2RS`)
 * **기어 치형 수식·벽두께 검증**:
   ```powershell
   python cad/phase1b_actuator/scripts/generate_noah_herringbone_gears.py --verify
@@ -100,7 +109,8 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 | [docs/HARDWARE_1A_ACTUATOR_PCB.md](docs/HARDWARE_1A_ACTUATOR_PCB.md) · [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) · [docs/FIRMWARE_1C_ACTUATOR.md](docs/FIRMWARE_1C_ACTUATOR.md) | 액추에이터 단품 3대 Tier 1 레퍼런스 (1A FOC PCB · 1B 헤링본 기구 · 1C ESP32-S3 펌웨어) |
 | [docs/HARDWARE_3_SAFETY_PDB.md](docs/HARDWARE_3_SAFETY_PDB.md) · [docs/SIM_4_MUJOCO_TWIN.md](docs/SIM_4_MUJOCO_TWIN.md) | Phase 3 6S 회생 브레이크 안전 PDB 및 Phase 4 MuJoCo 3.x 5-파라미터 디지털 트윈 레퍼런스 |
 | [hardware/easyeda/](hardware/easyeda/README.md) · [hardware/jlcpcb/](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) · [hardware/pdb_estop_3/](hardware/pdb_estop_3/README.md) | `Board1 v1.0` 회로/레이아웃 가이드, Direct Bridge 확장, JLCPCB 발주 패키지, `5-Branch` 안전 PDB |
-| [cad/phase1b_actuator/](cad/phase1b_actuator/README.md) ([cadpilot/](cad/phase1b_actuator/cadpilot/README.md)) | `[Track 1B]` `7.0:1` 헤링본 액추에이터 가이드, 파라메트릭 기어 스크립트, **CadPilot 인터랙티브 레시피** |
+| [cad/cadpilot/](cad/cadpilot/README.md) | **`CadLearning` (`CadPilot Overlay`) 마스터 허브**: 전 트랙 14모듈(112스텝) 인터랙티브 CAD 학습 빌더·동기화·실행 |
+| [cad/phase1b_actuator/](cad/phase1b_actuator/README.md) ([cadpilot/](cad/phase1b_actuator/cadpilot/README.md)) | `[Track 1B]` `7.0:1` 헤링본 액추에이터 가이드, 파라메트릭 기어 스크립트, `1B-1~4` CadPilot 레시피 |
 | [cad/envelopes/](cad/envelopes/README.md) · [cad/phase2_leg_jig/](cad/phase2_leg_jig/README.md) · [cad/phase3_chassis/](cad/phase3_chassis/README.md) · [cad/modules/](cad/modules/README.md) | `[Track 2 / 3 / 6-CAD]` 외곽 더미 엔벨로프, 3-DOF 다리·수직 지그, 몸통(`ModPort`), 상판 로봇팔 모듈 CAD |
 | [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) · [software/leg_controller/](software/leg_controller/bench_cli.py) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C0~1C7`, PC 단품 벤치 CLI |
 | [software/ros2_ws/](software/ros2_ws/README.md) · [sim/mujoco/](sim/mujoco/README.md) | `[Track 2B ~ 6-SW]` **ROS 2 Jazzy (`ros2_control`)** 8개 표준 패키지 및 MuJoCo 3.x 디지털 트윈 |

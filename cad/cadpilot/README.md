@@ -6,6 +6,33 @@
 
 ---
 
+## 왜 `CadLearning`으로 배우면 쉽고 빠른가?
+
+Fusion 360에 익숙하지 않은 입문자도 복잡한 조립체를 한 번에 다루지 않고 바로 따라 만들 수 있도록 설계했습니다.
+
+* **8스텝 · 16~22분 마이크로 모듈(총 14모듈 112스텝)**: 공차 쿠폰·외곽 더미(`ENV`, `1B-1`)부터 헤링본 기어(`1B-2`), 다리(`2A`), `1515` 섀시(`3B`), 5-DOF 로봇팔(`6A`)까지 부담 없는 작업 단위로 나누어 진행합니다.
+* **화면 위 1문장 지시(`≤ 55자`) + 툴바·3D 좌표 마커**: 긴 문서를 번갈아 읽거나 메뉴 위치를 찾을 필요 없이 Fusion 360 창 위에 뜬 툴바 강조와 3D 작업점 마커를 따라 바로 입력합니다.
+* **`Alt + G` 반투명 3D 실루엣 & 실시간 단계 검증**: 목표 형상을 뷰포트에 겹쳐 보며 돌출 방향·위상 실수를 미리 막고, 각 단계의 완료 여부를 실시간으로 확인합니다.
+* **막혔을 때 1클릭 `[시범]` 생성(`showMeScript`)**: 전위 헤링본 치형(`1B-2`)처럼 수동 스케치가 까다로운 구간은 `[시범]` 버튼 한 번으로 정밀 솔리드를 생성하고, `Ctrl + Z`로 되돌려 다시 연습할 수 있습니다.
+
+---
+
+## 초기 설치 (최초 1회)
+
+* **요구 환경**: Windows 10 / 11 x64, Node.js 20+, Autodesk Fusion 360
+
+```powershell
+# Noah 저장소와 나란한 상위 폴더에 CadLearning(CadPilot Overlay) 클론 및 빌드
+git clone https://github.com/srain0626/cadpilot-overlay.git ../CadLearning
+cd ../CadLearning
+npm install
+npm run build
+```
+
+* `build_all_recipes.py`는 기본적으로 상위 폴더의 `../CadLearning` 또는 `../cadpilot-overlay`를 자동 탐색합니다. 다른 경로에 설치했다면 `CADLEARNING_DIR` 환경변수나 `--cadlearning-dir <경로>` 인자를 넘기세요.
+
+---
+
 ## 1. 전체 14모듈 카탈로그 (`production` 실물 출력 모드)
 
 | 트랙 | 모듈 ID | 레시피 JSON | 난이도 / 시간 | 핵심 모델링 내용 & `STEP` 산출물 |
@@ -36,9 +63,7 @@
 # 전체 14개 레시피 빌드 + 검증 + CadLearning/guides/ 동기화
 python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning
 
-# 원하는 트랙 바로 실행 (예: env1 / 1b1 / 2a1 / 3b1 / 6a1)
-python cad/cadpilot/build_all_recipes.py --track 2a --sync-cadlearning --launch 2a1
-```
+* 기본 `../CadLearning` 외 다른 경로를 쓸 경우: `python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --cadlearning-dir <경로> --launch env1`
 
 ---
 

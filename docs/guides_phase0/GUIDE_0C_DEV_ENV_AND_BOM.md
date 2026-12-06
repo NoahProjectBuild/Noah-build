@@ -23,6 +23,7 @@
 | C++ 툴체인 (호스트 채점) | Windows: VS 2022 BuildTools (`cl /std:c++17`) | `grade.ps1`의 호스트 테스트 컴파일 |
 | Python | 3.10+ (`pytest`) | `software/leg_controller/` 호스트 코덱·가상 액추에이터 테스트 |
 | EasyEDA Pro (선택) | Direct Bridge 확장 ([../EASYEDA_AI_AUTOMATION.md](../EASYEDA_AI_AUTOMATION.md)) | `Board1` PCB 설계·DRC 자동화 |
+| `CadLearning` (`CadPilot Overlay`, 선택/CAD 입문 권장) | Windows 10/11 + Node.js 20+ + Fusion 360 (`../CadLearning` 클론) | 전 트랙 14모듈(112스텝) 화면 위 CAD 코칭 ([../../cad/cadpilot/README.md](../../cad/cadpilot/README.md)) |
 | ROS 2 Jazzy + MuJoCo 3.x (Phase 2+ 선행 설치) | `colcon`, `mujoco` Python bindings | `software/ros2_ws/`, `sim/mujoco/` 트윈 |
 | 벤치 PSU | `24 V`, 전류 제한 `0.5~3 A` 가능 실험실 PSU | 1C 브링업 5단계 전류 제한 ([GUIDE_1C7_HARDWARE_BRINGUP.md](../../firmware/actuator_esp32s3/guides/GUIDE_1C7_HARDWARE_BRINGUP.md)) |
 
@@ -52,6 +53,12 @@ python -m pytest software/leg_controller/tests -v --collect-only
 ```
 
 * `grade.ps1 0`은 `3/3 PASS`면 OK. `pytest`는 **`TODO(1C-6)` 빈칸 3건이 FAIL로 수집되는 것이 정상 상태**입니다(학습용 빈칸 — [GUIDE_1C6_HOST_BENCH.md](../../firmware/actuator_esp32s3/guides/GUIDE_1C6_HOST_BENCH.md) 따라 채우면 PASS).
+
+* **CAD 입문자 빠른 시작 (`CadLearning` 오버레이)**: `https://github.com/srain0626/cadpilot-overlay`를 `../CadLearning`에 클론·빌드(`npm install && npm run build`)한 뒤 아래 명령으로 14모듈(112스텝) 레시피 검증 및 첫 모듈(`env1`)을 바로 띄워 16~22분 단위로 CAD를 익힐 수 있습니다:
+  ```powershell
+  pytest cad/cadpilot/test_recipes_icd.py -v
+  python cad/cadpilot/build_all_recipes.py --track all --sync-cadlearning --launch env1
+  ```
 
 ### ③ BOM 발주 최종 점검 (Phase 1)
 

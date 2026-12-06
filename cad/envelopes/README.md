@@ -1,7 +1,7 @@
 # Dummy Mechanical Envelopes (`cad/envelopes/`)
 
 * **용도**: `Track 1B`(액추에이터 내부 기어) 또는 `Track 3-CAD`(몸통)가 완성되기 전에 `Track 2-CAD`(다리·지그), `Track 3-CAD`, `Track 6-CAD`(상판 모듈) 작업자가 참조하는 **경계 외곽 더미 모델(`STEP`)** 보관소입니다.
-* **기준 규격**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md), [../../contracts/system_params.yaml](../../contracts/system_params.yaml) · **CadPilot Overlay 레시피**: [cadpilot/README.md](cadpilot/README.md) (`env1`)
+* **기준 규격**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md), [../../contracts/system_params.yaml](../../contracts/system_params.yaml) · **CadLearning (`CadPilot Overlay`) 입문 레시피**: [cadpilot/README.md](cadpilot/README.md) (`env1` · 16분) / [전 트랙 14모듈 허브](../cadpilot/README.md)
 
 ## 표준 더미 모델 목록
 

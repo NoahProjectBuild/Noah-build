@@ -4,6 +4,7 @@
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§1 ICD-ACT-1B`, `§2 ICD-LEG-2`), [../../contracts/system_params.yaml](../../contracts/system_params.yaml)
 * **선행 단계 대체 스텁**: `1B` 내부 기어 완성 전에도 [../envelopes/README.md](../envelopes/README.md)의 외곽 더미(`Ø85×50 mm`, `PCD Ø76 / Ø32 mm`)만으로 즉시 설계·출력 가능
 * **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
+* **초보자용 `CadLearning` 인터랙티브 레시피 (`2A-1~3`)**: [cadpilot/README.md](cadpilot/README.md) · [전 트랙 14모듈 허브](../cadpilot/README.md) (Fusion 360 화면 위 코칭·`[시범]`으로 쉽고 빠르게 학습)
 
 ## 핵심 설계 사양
 

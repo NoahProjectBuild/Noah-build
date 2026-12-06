@@ -4,6 +4,7 @@
 * **참조 경계 계약**: [../../contracts/icd_mechanical.md](../../contracts/icd_mechanical.md) (`§2 ICD-LEG-2`, `§3 ICD-MODPORT`), [../../contracts/icd_electrical_can.md](../../contracts/icd_electrical_can.md)
 * **선행 단계 대체 스텁**: 액추에이터 더미 실린더(`Ø85×50 mm`, `PCD Ø76 mm`) ×4 + `RPi 5`·6S 배터리·`OAK-D Lite` 치수 블록만으로 독립 설계 가능
 * **단계별 구현 가이드 (레고 설명서)**: [guides/README.md](guides/README.md)
+* **초보자용 `CadLearning` 인터랙티브 레시피 (`3B-1~3`)**: [cadpilot/README.md](cadpilot/README.md) · [전 트랙 14모듈 허브](../cadpilot/README.md) (Fusion 360 화면 위 코칭·`[시범]`으로 쉽고 빠르게 학습)
 
 ## 핵심 설계 사양
 
