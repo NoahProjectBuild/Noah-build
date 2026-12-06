@@ -10,7 +10,7 @@
 
 1. **단독 시뮬레이션 & 벤치 테스트**: 본체 없이도 `noah_description` (`payload:=arm_5dof`) + `noah_mujoco_sim` 또는 책상 위 `Noah-ModPort` 테스트 플레이트에 `can4` + `AUX_USB`만 연결해 `MoveIt 2` 궤적과 그리퍼 동작을 검증할 수 있습니다.
 2. **드라이버 소유권 분리**: `can4` QDD 관절(`J1~J3`)은 `noah_hardware`가, `AUX_USB` 시리얼 서보(`J4~J5 + Gripper`)는 본 패키지 **`NoahWristServoHardware`** 가 독립 `SystemInterface`로 소유합니다.
-3. **운용 모드 구분**: 동적 보행 시에는 팔을 **수납 자세(`Gross ≤ 6.80 kg`)** 로 잠그고, 대상물 파지·최대 신전은 **정적 4발 지지 모드(`Gross ≤ 7.25 kg`)** 에서 실행합니다.
+3. **운용 모드 구분**: 동적 보행 시에는 팔을 **수납 자세(`Gross ≤ 6.90 kg`)** 로 잠그고, 대상물 파지·최대 신전은 **정적 4발 지지 모드(`Gross ≤ 7.35 kg`)** 에서 실행합니다.
 
 ---
 
@@ -19,7 +19,7 @@
 | 단계 | 가이드 | 대상 모듈 (`noah_manipulation`) | 이번 단계에서 익히는 핵심 기술 | 합격 기준 (DoD) |
 | :-: | :--- | :--- | :--- | :--- |
 | **6B-1** | [GUIDE_6B1_WRIST_SERVO_HARDWARE.md](GUIDE_6B1_WRIST_SERVO_HARDWARE.md) | `src/noah_wrist_servo_hardware.cpp` | `STS3215` / `Dynamixel` 시리얼 패킷용 `NoahWristServoHardware` `ros2_control` `SystemInterface`, 통신 타임아웃 및 토크 제한 | 실물/시리얼 목(Mock) 서보 조인트 상태 읽기 & 그리퍼 개폐 테스트 PASS |
-| **6B-2** | [GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md](GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md) | `config/moveit2/` · `launch/` | `can4`(`NoahCanHardware`) + `AUX_USB`(`NoahWristServoHardware`) 결합 SRDF/OMPL `MoveIt 2` 플래닝, 수납(`stow`) ↔ 작업(`ready`) 자세 전환 | 수납 보행 총중량 **`≤ 6.80 kg`**, 자기 충돌 검사(`ACM`) 통과 |
+| **6B-2** | [GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md](GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md) | `config/moveit2/` · `launch/` | `can4`(`NoahCanHardware`) + `AUX_USB`(`NoahWristServoHardware`) 결합 SRDF/OMPL `MoveIt 2` 플래닝, 수납(`stow`) ↔ 작업(`ready`) 자세 전환 | 수납 보행 총중량 **`≤ 6.90 kg`**, 자기 충돌 검사(`ACM`) 통과 |
 | **6B-3** | [GUIDE_6B3_WHOLE_BODY_PITCH_SYNC.md](GUIDE_6B3_WHOLE_BODY_PITCH_SYNC.md) | `src/whole_body_pitch_compensator.cpp` | 팔 링크 자중·`300 g` 파지 모멘트를 실시간 FK로 계산해 `/body_pose_cmd`(`50 Hz`)로 몸통 CoM·피치 역보상 오프셋 발행 | 정적 4발 지지 팔 최대 신전 + **`300 g` 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 |
 
 ---

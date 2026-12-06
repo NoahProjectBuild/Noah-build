@@ -21,14 +21,14 @@ flowchart TB
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 기하 | `L1 = L2 = 0.160 m`, `d1 = 0.075 m`, `R_foot = 0.014 m` | `system_params.yaml` |
-| 상부 루트 | `mount_top_front @ (+0.095, 0, +0.052) m` | `icd_ros2_interfaces.md` |
+| 기하 | `L1 = L2 = 0.160 m`, `d1 = 0.039 m`, `R_foot = 0.014 m` | `system_params.yaml` |
+| 상부 루트 | `mount_top_front @ (+0.030, 0, +0.052) m` | `icd_ros2_interfaces.md` |
 | 페이로드 옵션 | `payload:=none \| arm_5dof \| turret` | Xacro 동적 조립 |
 | 반사 관성 | `armature = 0.00137 kg·m²` (Hip) / `0.00309 kg·m²` (Knee) | 물리 등가성 |
 | 물리 스텝 | `dt = 0.0005 ~ 0.001 s` | 임피던스 직접 연산 주기 |
 | 임피던스 법칙 | $\tau = \text{clamp}(K_p(q_d-q) + K_d(\dot{q}_d-\dot{q}) + \tau_{ff}, \pm\tau_{max})$ | 5-파라미터 인터페이스 |
 | 관절명·영점 | `fl_hip_aa_joint ~ rr_knee_fe_joint`, `0 rad` = 수직 하향 | ICD §2 |
-| 총질량 한도 | `payload:=none` 상태에서 `≤ 5.65 kg` | `curb_weight` |
+| 총질량 한도 | `payload:=none` 상태에서 `≤ 5.75 kg` | `curb_weight` |
 
 ## 3. 불변 정합 규칙 (Non-Negotiable)
 
@@ -44,6 +44,6 @@ flowchart TB
 
 1. `check_urdf` + RViz2 — 전 `payload` 변형 오류 `0건`
 2. MuJoCo XML 로드 에러 `0건` — 변환 스크립트 회귀 테스트
-3. 정적 지지: 발바닥 반력 합 = 중력 (`g × 5.65 kg`), CoM 위치 URDF와 일치
+3. 정적 지지: 발바닥 반력 합 = 중력 (`g × 5.75 kg`), CoM 위치 URDF와 일치
 4. 자유낙하: `dt`절반으로 축소 시 낙하 거리 수렴 확인
 5. 12축 정적 기립 테스트 (`noah_mujoco_sim` 5-파라미터)

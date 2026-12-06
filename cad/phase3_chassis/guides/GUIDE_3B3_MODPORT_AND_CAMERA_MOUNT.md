@@ -1,6 +1,6 @@
-# 레고 설명서 3B-3: `Noah-ModPort v1.0` 도킹면 · `OAK-D Lite` 카메라 마운트
+# 레고 설명서 3B-3: `ModPort-B v1.0` 도킹면 · 전방 `150 mm` `1515` `Cam-B` 붐
 
-목표: 상판 **`mount_top_front (+95.0, 0.0, +52.0) mm`** 의 `Noah-ModPort v1.0` 도킹면(`80×80 mm`, `40×40 mm M4` 인서트 깊이 `≤ 6.0 mm`, 핀 `2× Ø5.0 mm @ (0, ±25 mm)`)과 전방 `OAK-D Lite` 마운트(`+175 mm`)를 설계해 `Hip_AA`·FOV 시야 간섭 `0건`을 달성합니다.
+목표: 상부 `X = +10/+50 mm` `1515` 알루미늄 크로스바 위에 직접 볼팅되는 **`mount_top_front (+30.0, 0.0, +52.0) mm`** `ModPort-B v1.0` 도킹면(`80×80 mm`, `40×40 mm M4` 인서트 깊이 `≤ 6.0 mm`, 핀 `2× Ø5.0 mm @ (0, ±25 mm)`) + 후방 서비스 브리지(`Ø22 E-Stop`, `AUX_XT30`, `AUX_USB`)와 절단 없는 **`150.0 mm` `1515` `Cam-B` 붐**(`front_camera_link @ +270.0, 0.0, +18.0 mm`, `TPU 95A` 범퍼)을 설계해 `Hip_AA ±45°` 롤(`12.5 mm` 여유)·FOV 시야 간섭 `0건`을 달성합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`modport_v1`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_3B1](GUIDE_3B1_CHASSIS_BULKHEADS.md) · [GUIDE_3B2](GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md)
 > **Zero-Wait**: 상부 확장 모듈 완성 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 `modport_top_deck_v10.step` 및 `OAK-D Lite` 외곽 더미로 FOV·간섭을 단독 검증할 수 있습니다.
@@ -9,7 +9,7 @@
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport_v1.xyz_m: [0.095, 0.0, 0.052]`, `bolt_spec: "M4_heat_set_max_depth_6mm"`, `dowel_pins: "2x_D5_H7"`
+1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport_v1.xyz_m: [0.030, 0.0, 0.052]`, `front_camera_x: 0.270`, `bolt_spec: "M4_heat_set_max_depth_6mm"`, `dowel_pins: "2x_D5_H7"`
 2. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§3` — 도킹면 치수·M4 깊이 규칙·FOV 계약
 3. 대상: `top_deck_modport.step` · `nose_oakd_mount.step`
 
@@ -19,14 +19,14 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 도킹면 위치 | `mount_top_front (+95.0, 0.0, +52.0) mm` (본체 좌표계) | `system_params.yaml` |
+| 도킹면 위치 | `mount_top_front (+30.0, 0.0, +52.0) mm` (`X=+10/+50 mm` `1515` 크로스바 위) | `system_params.yaml` (`ModPort-B`) |
 | 도킹면 규격 | `80×80 mm` + **`40×40 mm M4` 인서트** + **핀 `2× Ø5.0 mm @ (0, ±25 mm)`** | REP-103 호환·전신 모듈 표준 |
-| M4 볼트 깊이 | **관통 ≤ `6.0 mm`** (상판 하부 차폐벽과 함께 물리 보장) | 하부 전장 단락 방지 (불변 규칙) |
-| 카메라 | `OAK-D Lite` `+175 mm` 전방, **상하(수직) FOV `±38°`** 가림 `0건` | Phase 5 비전 선행 조건 |
+| M4 볼트 깊이 | **관통 ≤ `6.0 mm`** (`1515` 크로스바 볼팅으로 하부 `RPi 5` 단락 100% 차단) | 하부 전장 단락 방지 (불변 규칙) |
+| 전방 `Cam-B` 붐 | `150 mm 1515` 동축 붐 + `PA6-CF` 틸트 크래들 + `3 mm TPU 95A` (`+270, 0, +18 mm`) | `Hip_AA ±45°` 롤 무간섭 (`12.5 mm` 여유), FOV `±38°` 가림 `0%` |
 
-1. **M4 깊이 규칙 원리**: 상판 하부에는 `RPi 5`·PDB·배선이 있습니다. 도킹 볼트가 너무 깊이 들어가면 하부 전장을 관통해 단락을 일으킴 — 인서트 깊이 + 상판 하부 차폐벽으로 `≤ 6.0 mm`를 구조적으로 강제합니다.
+1. **M4 깊이 규칙 원리**: 상판 하부에는 `RPi 5`·PDB·배선이 있습니다. `ModPort-B`가 `X = +10/+50 mm` `1515` 알루미늄 크로스바 위에 직접 볼팅되고 인서트 깊이 `≤ 6.0 mm`를 강제하므로 하부 전장 관통 단락을 100% 차단합니다.
 2. **핀 정렬 원리**: `40×40 M4` 볼트는 체결만 담당, `2× Ø5.0` 핀이 전단 하중(전신 모듈 무게·충격)을 받습니다 — 핀 위치 `(0, ±25)` 오차는 조립 각도 오류로 직결되므로 치수 공차 `≤ ±0.05 mm` 관리.
-3. **FOV 간섭 원리**: `OAK-D` 시야는 전방 `Hip_AA ±45°` 스윕과 겹치지 않아야 합니다 — 마운트 X 위치(`+175 mm`)와 렌즈 하단 높이로 `±38°` 수평·수직 FOV 원뿔을 모델링해 간섭 `0건`을 확인합니다.
+3. **FOV · 롤 무간섭 원리**: 절단 없는 `150.0 mm` 기성 `1515` 붐(`Z=+38 mm`) 끝단에 `PA6-CF` 틸트 크래들과 `3 mm` `TPU 95A` 범퍼로 **`front_camera_link @ (+270.0, 0.0, +18.0) mm`** 를 배치하면 전방 `Hip_AA ±45°` 대비 `12.5 mm` 여유와 `±38°` FOV 무가림이 동시에 확보됩니다.
 
 ---
 
@@ -38,10 +38,10 @@
 2. 핀 홀 `2× Ø5.0 @ (0, ±25 mm)` — 리브 없이 평판 직접 천이
 3. `AUX_XT30`·`AUX_USB` 매립 자리 (패널 키잉 + 라벨 각인 영역)
 
-### ② 카메라 마운트
+### ② 전방 `Cam-B` (`150 mm 1515` 붐) 마운트
 
-1. `+175 mm` 전방 노즈 마운트 — `OAK-D Lite` 외곽 블록 스텁 장착
-2. FOV 원뿔(`±38°`) 모델 → 전방 `Hip_AA (Z ≤ +42.5 mm)` 스윕·본체 구조 가림 확인
+1. `Z = +38.0 mm` `150.0 mm` 기성 `1515` 전방 붐 + `PA6-CF` 틸트 크래들 + `3 mm` `TPU 95A` 충격 범퍼 (`front_camera_link @ +270.0, 0.0, +18.0 mm`)
+2. FOV 원뿔(`±38°`) 및 전방 `Hip_AA ±45°` 스윕(`12.5 mm` 여유) 간섭 `0건` 확인
 
 ### ③ 간섭 체크
 

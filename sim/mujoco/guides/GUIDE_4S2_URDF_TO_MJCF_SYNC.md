@@ -95,7 +95,7 @@ PY
 1. **합격 기준** (`SIM_4_MUJOCO_TWIN.md` §4):
    * `URDF → MJCF` 변환 스크립트 실행 시 **MuJoCo XML 로드 에러 `0건`**
    * 12축 `armature` (`0.00137` / `0.00309`) 및 토크 한계(`±3.85` / `±5.49 Nm`) 자동 주입 확인
-   * 정적 지지 반력 합 $= m \cdot g$, `payload:=none` 총질량 **`≤ 5.65 kg`** 및 자유낙하 `dt` 수렴 통과
+   * 정적 지지 반력 합 $= m \cdot g$, `payload:=none` 총질량 **`≤ 5.75 kg`** 및 자유낙하 `dt` 수렴 통과
 2. 검산 문제: `Knee_FE`의 감속비가 `10.5:1`이고 로터 관성이 `0.000028 kg·m²`일 때 MJCF `armature` 값은? → $0.000028 \times 10.5^2 = 0.003087 \approx \mathbf{0.00309\text{ kg}\cdot\text{m}^2}$.
 
 ---

@@ -1,34 +1,39 @@
-# Noah System Parameters — Single Source of Truth (v2.3)
+# Noah System Parameters — Single Source of Truth (v2.4 — NOMAD-Based)
 # Coordinate Convention: REP-103 (+X forward, +Y left, +Z up, right-hand rule)
 
-version: "2.3.0"
+version: "2.4.0"
 
 mass_budget_kg:
-  curb_weight_max: 5.65
-  curb_weight_nominal_lipo: 5.49
-  curb_weight_nominal_21700: 5.56
-  actuator_unit_max: 0.305
-  actuator_12x_max: 3.660
-  chassis_and_4legs_max: 0.980
+  curb_weight_max: 5.75
+  curb_weight_nominal_lipo: 5.595
+  curb_weight_nominal_21700: 5.665
+  actuator_unit_max: 0.275            # Act-B nominal ~268 g
+  actuator_12x_max: 3.300
+  chassis_and_4legs_max: 1.520        # COTS-A 1515 cage + 5-mod trays + S-A/Core-A/Bridge-B2/Shape-2/Calf-2
   battery_6s_max: 0.460
-  avionics_and_harness_max: 0.550
+  avionics_and_harness_max: 0.500
   payload_dynamic_walk_max: 1.15
-  gross_weight_dynamic_walk_max: 6.80
+  gross_weight_dynamic_walk_max: 6.90
   payload_static_manip_max: 1.60
-  gross_weight_static_manip_max: 7.25
+  gross_weight_static_manip_max: 7.35
 
 geometry_m:
-  body_length_hip_to_hip: 0.350       # FL/FR X = +0.175, RL/RR X = -0.175
+  body_length_hip_to_hip: 0.408       # FL/FR X = +0.204, RL/RR X = -0.204
   body_width_hip_aa: 0.140            # Left Y = +0.070, Right Y = -0.070
-  hip_aa_to_thigh_offset_d1: 0.075    # Lateral offset from Hip_AA axis to thigh sagittal plane
-  stance_width_neutral: 0.290         # 0.140 + 2 * 0.075
-  stance_width_walk_trim: 0.250       # Effective lateral lever d_eff = 0.055 m (-27% Hip_AA torque)
+  chassis_cage_spec: "COTS-A_1515_200mm_BlackAnodized"
+  chassis_center_bay_length: 0.200    # X in [-0.100, +0.100] m COTS-A 1515 skeleton cage
+  chassis_drop_belly_z_min: -0.0575   # P1-Int-B -12 mm universal drop-belly (fits 6S LiPo 45mm & 21700 24mm)
+  front_camera_x: 0.270               # Cam-B pre-cut 150 mm 1515 boom (front_camera_link @ +0.270, 0.0, +0.018 m)
+  hip_aa_to_thigh_offset_d1: 0.039    # Core-A integrated 28mm shoulder slot -> d1 = 39.0 mm
+  stance_width_neutral: 0.218         # 0.140 + 2 * 0.039
+  stance_width_walk_trim: 0.190       # Effective lateral lever d_eff = 0.025 m
+  total_width_outer: 0.346            # W_total = 346.0 mm (Act-B 50mm + Core-A 28mm)
   thigh_length_l1: 0.160
-  calf_length_l2: 0.160               # Measured from Knee_FE axis to spherical foot center
-  foot_sphere_radius: 0.014           # TPU 95A pad radius
-  stand_height_nominal_kinematic: 0.2263  # Knee = -90 deg (ground clearance = 0.2403 m)
-  stand_height_high_kinematic: 0.2621     # Knee = -70 deg (ground clearance = 0.2761 m, +23.3% Fz)
-  battery_slide_rail_travel: 0.045    # +-45 mm fore/aft trim
+  calf_length_l2: 0.160               # Calf-2: 46mm PA6-CF dogleg fork (+22mm) + OD14x12x100mm 3K CF tube
+  foot_sphere_radius: 0.014           # Foot-A: quick-swap spherical TPU 95A pad radius
+  stand_height_nominal_kinematic: 0.2263  # Knee = -90 deg (foot bottom -0.2403 m, P1-Int-B gnd clr 0.1828 m)
+  stand_height_high_kinematic: 0.2621     # Knee = -70 deg (foot bottom -0.2761 m, P1-Int-B gnd clr 0.2186 m)
+  battery_slide_rail_travel: 0.032    # +-32 mm fore/aft trim (44.6% static arm moment offset)
 
 actuator_qdd:
   motor_model: "5010_360KV_rear_shaft"
@@ -71,7 +76,8 @@ actuator_qdd:
     efficiency: 0.95
   envelope_icd_mm:
     outer_diameter: 85.0
-    axial_length_body: 68.0
+    axial_length_body: 50.0           # Act-B pancake envelope (Z_max = +52.0 mm w/ +2.0 mm pilot)
+    output_bearing: "6810-2RS_50x65x7_concentric"
     stator_bolt_pcd: 76.0
     stator_bolts: "6x_M3"
     output_bolt_pcd: 32.0
@@ -154,9 +160,9 @@ can_topology:
 modport_v1:
   frame_id: "mount_top_front"
   parent_frame: "base_link"
-  xyz_m: [0.095, 0.0, 0.052]
+  xyz_m: [0.030, 0.0, 0.052]          # ModPort-B bolted directly to X=+10/+50 mm 1515 crossbars
   rpy_rad: [0.0, 0.0, 0.0]
-  flange_footprint_mm: [80.0, 80.0]   # X in [+55, +135] mm, Y in [-40, +40] mm
+  flange_footprint_mm: [80.0, 80.0]   # X in [-10, +70] mm, Y in [-40, +40] mm over 1515 crossbars
   bolt_grid_pitch_mm: 40.0
   bolt_spec: "M4_heat_set_max_depth_6mm"
   dowel_pins: "2x_D5_H7"

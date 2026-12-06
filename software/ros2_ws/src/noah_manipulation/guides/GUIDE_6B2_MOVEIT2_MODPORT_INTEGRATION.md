@@ -1,6 +1,6 @@
 # 레고 설명서 6B-2: `MoveIt 2` × `ModPort` 통합 — `can4` + `AUX_USB` 결합 플래닝
 
-목표: `can4` QDD(`NoahCanHardware`) + `AUX_USB` 서보(`NoahWristServoHardware`)를 결합한 SRDF/OMPL `MoveIt 2` 플래닝을 구성해 수납(`stow`) ↔ 작업(`ready`) 자세 전환을 구현하고, 수납 보행 총중량 **`≤ 6.80 kg`**과 자기 충돌 검사(`ACM`) 통과를 달성합니다.
+목표: `can4` QDD(`NoahCanHardware`) + `AUX_USB` 서보(`NoahWristServoHardware`)를 결합한 SRDF/OMPL `MoveIt 2` 플래닝을 구성해 수납(`stow`) ↔ 작업(`ready`) 자세 전환을 구현하고, 수납 보행 총중량 **`≤ 6.90 kg`**과 자기 충돌 검사(`ACM`) 통과를 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§3.2`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_6B1_WRIST_SERVO_HARDWARE.md](GUIDE_6B1_WRIST_SERVO_HARDWARE.md)
 > **Zero-Wait**: 실물 로봇 없이도 `noah_description (payload:=arm_5dof)` + `MoveIt 2` Mock 하드웨어(또는 MuJoCo 트윈)로 `stow ↔ ready` 플래닝과 자기 충돌(`ACM`)을 검증할 수 있습니다.
@@ -21,7 +21,7 @@
 | :--- | :--- | :--- |
 | 하드웨어 체인 | `can4` QDD `J1~J3` (`noah_hardware`) + `AUX_USB` 서보 `J4~J5+G` (본 패키지) | 소유권 분리 |
 | 플래너 | SRDF (+self collision) + OMPL | 궤적 생성 |
-| 운용 모드 | 동적 보행 = 수납 (`Gross ≤ 6.80 kg`) / 파지·최대 신전 = 정적 4발 지지 (`Gross ≤ 7.25 kg`) | 안전 규칙 |
+| 운용 모드 | 동적 보행 = 수납 (`Gross ≤ 6.90 kg`) / 파지·최대 신전 = 정적 4발 지지 (`Gross ≤ 7.35 kg`) | 안전 규칙 |
 | 인터록 | 보행(`Trot`) 중 팔 신전 금지 — 정적 지지 확인 후 허용 | README §3 |
 
 1. **결합 원리**: `ros2_control`은 두 `SystemInterface`를 하나의 컨트롤러 체인으로 묶습니다 — `MoveIt 2`는 6개 조인트(팔 5-DOF `J1~J5` + 그리퍼 1축)를 하나의 플래닝 그룹으로 다룹니다.
@@ -49,7 +49,7 @@
 | 시나리오 | 방법 | 합격 기준 |
 | :--- | :--- | :--- |
 | 궤적 플래닝 | 책상 클램프 지그 + Mock | 성공률 안정 |
-| 수납 보행 중량 | 총중량 계측 | `≤ 6.80 kg` |
+| 수납 보행 중량 | 총중량 계측 | `≤ 6.90 kg` |
 | ACM | 수납/작업 자세 전 검사 | 자기 충돌 `0건` |
 | 인터록 | Trot 중 신전 시도 | 거부 동작 |
 
@@ -57,7 +57,7 @@
 
 ## 3단계: 자가 검증 (DoD)
 
-1. **합격 기준** (트랙 DoD와 동일): 수납 보행 총중량 **`≤ 6.80 kg`**, 자기 충돌 검사(`ACM`) 통과.
+1. **합격 기준** (트랙 DoD와 동일): 수납 보행 총중량 **`≤ 6.90 kg`**, 자기 충돌 검사(`ACM`) 통과.
 2. 검산 문제: 보행 중 `ready` 자세로 팔을 신전시키면 어떤 리스크가 있는가? → 팔 자중이 CoM를 앞으로 이동시켜 정적 안정 마진을 잃음 — 정적 4발 지지 인터록으로 차단.
 
 ---

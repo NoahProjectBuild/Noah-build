@@ -1,6 +1,6 @@
 # 레고 설명서 5 (`Track 5`): 스테레오 뎁스 지형 높이맵 & 실내 자율주행 가이드
 
-목표: 전방 노즈(`front_camera_link`, `X = +0.175 m`)의 **`OAK-D Lite` / `RealSense D435i`** 로부터 `≥ 15 FPS` 지형 높이맵·장애물 코스트맵을 생성하고, RPi 5 온보드 `1 kHz` 보행 제어와 공존하면서 **전방 `≥ 0.4 m` 정지/우회 및 실내 `20 m` 무충돌 자율주행**을 구현합니다.
+목표: 전방 `Cam-B` `150 mm 1515` 붐(`front_camera_link`, `(+0.270, 0.0, +0.018) m`)의 **`OAK-D Lite` / `RealSense D435i`** 로부터 `≥ 15 FPS` 지형 높이맵·장애물 코스트맵을 생성하고, RPi 5 온보드 `1 kHz` 보행 제어와 공존하면서 **전방 `≥ 0.4 m` 정지/우회 및 실내 `20 m` 무충돌 자율주행**을 구현합니다.
 
 > 상위 경계 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§2.3`) · 패키지 개요: [../README.md](../README.md) · 통합 허브: [../../../../../docs/GUIDES_INDEX.md](../../../../../docs/GUIDES_INDEX.md)
 

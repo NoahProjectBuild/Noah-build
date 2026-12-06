@@ -3,7 +3,7 @@
 이 스크립트는 두 가지 환경에서 모두 동작하도록 설계되었습니다:
 1. Fusion 360 내부 (Scripts & Add-Ins -> Run):
    `run(context)` 진입점을 통해 `Noah_1B_Herringbone_7to1` 컴포넌트를 생성하고,
-   `Sun_12T`, `Planet_30T_1`, `Ring_72T_Lower` / `Ring_72T_Upper` (Z=+46.0 mm 분할)
+   `Sun_12T`, `Planet_30T_1`, `Ring_72T_Lower` / `Ring_72T_Upper` (Z=+37.5 mm 분할)
    솔리드 바디를 모델링합니다. (모든 길이 mm -> cm, 각도 deg -> rad 변환 준수)
 2. 독립 Python 3 CLI (`python generate_noah_herringbone_gears.py --verify`):
    외부 라이브러리 의존성 없이 ISO 21771 기어 제원표, 중심거리, 인접 유성 간섭 여유,
@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from typing import List, Tuple
 
 # ---------------------------------------------------------------------------
-# Single Source of Truth (contracts/system_params.yaml v2.3 & icd_mechanical.md)
+# Single Source of Truth (contracts/system_params.yaml v2.4 & icd_mechanical.md)
 # ---------------------------------------------------------------------------
 MT_MM: float = 0.90
 ALPHA_N_DEG: float = 20.0
@@ -38,12 +38,12 @@ XN_RING: float = 0.28
 
 DEFAULT_RADIAL_CLEARANCE_MM: float = 0.06  # 3D 프린팅(PA6-CF/PETG-CF) 내치 반경 클리어런스
 
-# Z-Axis Stackup Coordinates (mm, Z=0.0 at rear cover mounting datum)
-Z_MESH_START_MM: float = 41.0
-Z_APEX_SPLIT_MM: float = 46.0
-Z_MESH_END_MM: float = 51.0
-Z_RING_HOUSING_START_MM: float = 38.0
-Z_RING_HOUSING_END_MM: float = 54.0
+# Z-Axis Stackup Coordinates (mm, Z=0.0 at rear cover mounting datum — Act-B 50mm)
+Z_MESH_START_MM: float = 32.5
+Z_APEX_SPLIT_MM: float = 37.5
+Z_MESH_END_MM: float = 42.5
+Z_RING_HOUSING_START_MM: float = 30.5
+Z_RING_HOUSING_END_MM: float = 42.5
 
 RING_OUTER_DIAMETER_MM: float = 85.0
 STATOR_BOLT_PCD_MM: float = 76.0

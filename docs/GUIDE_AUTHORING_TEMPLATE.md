@@ -2,7 +2,7 @@
 
 이 문서는 **Noah** 프로젝트의 모든 Phase(0~6)에서 새 **Tier 1 기술 레퍼런스(`docs/`)** 또는 **Tier 2 '레고 설명서'(`<track>/guides/GUIDE_*.md`)**를 작성할 때 일관된 품질, 안전 경고, 스타터 키트 보호, 상대 경로 무결성을 유지하기 위한 공식 집필 템플릿입니다.
 
-> 전 Phase 통합 목차: [GUIDES_INDEX.md](GUIDES_INDEX.md) · 단일 기준 파라미터: [../contracts/system_params.yaml](../contracts/system_params.yaml) (`v2.3.0`)
+> 전 Phase 통합 목차: [GUIDES_INDEX.md](GUIDES_INDEX.md) · 단일 기준 파라미터: [../contracts/system_params.yaml](../contracts/system_params.yaml) (`v2.4.0`)
 
 ---
 
@@ -35,7 +35,7 @@
 ## 1. 시스템 개요 및 확정 제원
 | 항목 | 확정 사양 | 비고 / ICD 근거 |
 | :--- | :--- | :--- |
-| ... | ... | `system_params.yaml` (`v2.3.0`) |
+| ... | ... | `system_params.yaml` (`v2.4.0`) |
 
 ## 2. 아키텍처 및 신호/동력 흐름
 *(Mermaid `flowchart`로 전원·통신·기구·제어 루프 흐름을 시각화)*
@@ -109,7 +109,7 @@
    ```bash
    # 예: pytest / colcon test / grade.ps1 / python 검증 스크립트
    ```
-   *(합격 기준: 구체적인 정량 수치 — 예: 오차 `≤ ±0.5°`, 지터 `< 0.25 ms`, 중량 `≤ 305 g`, DRC `0건`)*
+   *(합격 기준: 구체적인 정량 수치 — 예: 오차 `≤ ±0.5°`, 지터 `< 0.25 ms`, 중량 `≤ 275 g`, DRC `0건`)*
 
 ---
 
@@ -125,7 +125,7 @@
 
 새 가이드를 작성하거나 수정한 뒤 `srain0626/Noah`에 PR을 올리기 전에 아래 5가지를 반드시 확인하세요.
 
-1. **단일 기준선 정합성 (`contracts/system_params.yaml`)**: 질량, 치수, 기어비, 전류/전압 한계, CAN ID, 관절명/부호, `ModPort` 좌표가 `v2.3.0`과 100% 일치하는가?
+1. **단일 기준선 정합성 (`contracts/system_params.yaml`)**: 질량, 치수, 기어비, 전류/전압 한계, CAN ID, 관절명/부호, `ModPort` 좌표가 `v2.4.0`과 100% 일치하는가?
 2. **안전 불변식 보존**: `Board1 v1.0` 실물 핀맵(`ENC_CS=21`, `STAT_LED=14`), `DRV8323RS` `VREF_DIV=1` (`0x0243`), `XT30APB(2+2)` 핀배열, `> 28.5 V` 회생 클램프(`VBUS < 30.5 V`), `AUX_XT30` Cold-Swap 및 `AUX_USB ≤ 500 mA` 전력 분리 원칙을 위반하거나 생략하지 않았는가?
 3. **죽은 링크 0건**: 아직 작성되지 않은 향후 가이드는 `[이름](파일.md)` 링크 대신 인라인 코드 `` `파일.md` *(작성 예정)* ``로 적었는가?
 4. **스타터 키트 미침범**: `firmware/actuator_esp32s3/include/core/*.h` 및 `software/leg_controller/*.py`의 빈칸을 수정하지 않았는가?

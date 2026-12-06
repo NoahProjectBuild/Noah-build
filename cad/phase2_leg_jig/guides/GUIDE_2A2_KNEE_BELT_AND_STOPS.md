@@ -3,7 +3,7 @@
 목표: 고관절(`Hip_FE` 축) 외측에 동축 배치된 `Knee_FE` 액추에이터 동력을 무릎으로 전달하는 **`HTD-3M 9 mm`(`405-3M`, `135T`) 벨트 + 알루미늄 `20T:30T` 풀리(`1.5:1` → 총 `10.5:1`)** 구동계를 설계하고, 편심 텐셔너·`TPU 95A` 발·기계적 하드스톱을 `ICD-LEG-2` 규격 그대로 구현합니다.
 
 > 상위 레퍼런스: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`knee_belt`) · 트랙 목차: [README.md](README.md)
-> **Zero-Wait**: `Track 1B` 기어 완성 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 68.0 mm`)와 `2A-1` 링크 스켈레톤으로 즉시 진행할 수 있습니다.
+> **Zero-Wait**: `Track 1B` 기어 완성 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 50.0 mm`)와 `2A-1` 링크 스켈레톤으로 즉시 진행할 수 있습니다.
 
 ---
 

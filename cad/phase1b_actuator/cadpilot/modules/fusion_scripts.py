@@ -1,4 +1,4 @@
-"""Pre-verified cm-unit Fusion 360 ghostScript and showMeScript strings for Phase 1B."""
+"""Pre-verified cm-unit Fusion 360 ghostScript and showMeScript strings for Phase 1B (Act-B v2.4)."""
 
 from __future__ import annotations
 
@@ -26,16 +26,16 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    coupon = _box(tb, 0.0, 0.0, 0.0, 0.8, 8.0, 8.0)
-    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, -0.05), 2.35, adsk.core.Point3D.create(0, 0, 0.85), 2.35)
+    coupon = _box(tb, 0.0, 0.0, 0.0, 0.8, 9.0, 9.0)
+    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, -0.05), 3.10, adsk.core.Point3D.create(0, 0, 0.85), 3.10)
     tb.booleanOperation(coupon, hole, adsk.fusion.BooleanTypes.DifferenceBooleanType)
     c1 = adsk.core.Color.create(110, 165, 225, 42)
     e1 = cg.addBRepBody(coupon)
     e1.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c1, c1, c1, c1, 0.2, 0.2)
     e1.isSelectable = False
 
-    stator = tb.createCylinderOrCone(adsk.core.Point3D.create(9.5, 0, 0.0), 2.5, adsk.core.Point3D.create(9.5, 0, 2.0), 2.5)
-    shaft = tb.createCylinderOrCone(adsk.core.Point3D.create(9.5, 0, -0.6), 0.25, adsk.core.Point3D.create(9.5, 0, 3.6), 0.25)
+    stator = tb.createCylinderOrCone(adsk.core.Point3D.create(10.5, 0, 0.0), 2.5, adsk.core.Point3D.create(10.5, 0, 2.0), 2.5)
+    shaft = tb.createCylinderOrCone(adsk.core.Point3D.create(10.5, 0, -0.6), 0.25, adsk.core.Point3D.create(10.5, 0, 3.6), 0.25)
     c2 = adsk.core.Color.create(210, 145, 95, 50)
     eff2 = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c2, c2, c2, c2, 0.2, 0.22)
     for b in (stator, shaft):
@@ -60,15 +60,15 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    ring = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.8), 4.25, adsk.core.Point3D.create(0, 0, 5.4), 4.25)
-    bore = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.75), 3.24, adsk.core.Point3D.create(0, 0, 5.45), 3.24)
+    ring = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.05), 4.25, adsk.core.Point3D.create(0, 0, 4.25), 4.25)
+    bore = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.00), 3.24, adsk.core.Point3D.create(0, 0, 4.30), 3.24)
     tb.booleanOperation(ring, bore, adsk.fusion.BooleanTypes.DifferenceBooleanType)
     c_ring = adsk.core.Color.create(100, 160, 220, 38)
     er = cg.addBRepBody(ring)
     er.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_ring, c_ring, c_ring, c_ring, 0.2, 0.2)
     er.isSelectable = False
 
-    sun = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.7), 0.65, adsk.core.Point3D.create(0, 0, 5.1), 0.65)
+    sun = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.05), 0.65, adsk.core.Point3D.create(0, 0, 4.25), 0.65)
     c_sun = adsk.core.Color.create(230, 140, 70, 58)
     es = cg.addBRepBody(sun)
     es.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_sun, c_sun, c_sun, c_sun, 0.2, 0.25)
@@ -91,16 +91,16 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.4), 4.25, adsk.core.Point3D.create(0, 0, 6.8), 4.25)
-    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.35), 2.35, adsk.core.Point3D.create(0, 0, 6.85), 2.35)
+    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 4.25, adsk.core.Point3D.create(0, 0, 5.0), 4.25)
+    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.20), 3.10, adsk.core.Point3D.create(0, 0, 5.05), 3.10)
     tb.booleanOperation(cap, hole, adsk.fusion.BooleanTypes.DifferenceBooleanType)
     c_cap = adsk.core.Color.create(105, 165, 225, 38)
     ec = cg.addBRepBody(cap)
     ec.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_cap, c_cap, c_cap, c_cap, 0.2, 0.2)
     ec.isSelectable = False
 
-    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.55), 1.999, adsk.core.Point3D.create(0, 0, 6.8), 1.999)
-    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 6.8), 0.9975, adsk.core.Point3D.create(0, 0, 7.0), 0.9975)
+    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 2.499, adsk.core.Point3D.create(0, 0, 5.0), 2.499)
+    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.0), 0.9975, adsk.core.Point3D.create(0, 0, 5.2), 0.9975)
     c_hub = adsk.core.Color.create(120, 200, 155, 52)
     eff = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_hub, c_hub, c_hub, c_hub, 0.2, 0.24)
     for b in (hub, pilot):
@@ -125,13 +125,13 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    cover = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 0.0), 4.25, adsk.core.Point3D.create(0, 0, 1.8), 4.25)
+    cover = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 0.0), 4.25, adsk.core.Point3D.create(0, 0, 1.15), 4.25)
     c_cov = adsk.core.Color.create(95, 160, 225, 38)
     e1 = cg.addBRepBody(cover)
     e1.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_cov, c_cov, c_cov, c_cov, 0.2, 0.2)
     e1.isSelectable = False
 
-    housing = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 1.8), 4.25, adsk.core.Point3D.create(0, 0, 3.8), 4.25)
+    housing = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 1.15), 4.25, adsk.core.Point3D.create(0, 0, 3.05), 4.25)
     c_hs = adsk.core.Color.create(160, 165, 175, 28)
     e2 = cg.addBRepBody(housing)
     e2.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_hs, c_hs, c_hs, c_hs, 0.2, 0.16)
@@ -174,7 +174,7 @@ def run(_context: str):
     app, _d, root = _init()
     sk = root.sketches.add(root.xYConstructionPlane)
     sk.name = 'Coupon_Base_Sk'
-    sk.sketchCurves.sketchLines.addCenterPointRectangle(adsk.core.Point3D.create(0, 0, 0), adsk.core.Point3D.create(4.0, 4.0, 0))
+    sk.sketchCurves.sketchLines.addCenterPointRectangle(adsk.core.Point3D.create(0, 0, 0), adsk.core.Point3D.create(4.5, 4.5, 0))
     ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(0.8), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Coupon_Base'
     if app.activeViewport:
@@ -187,8 +187,8 @@ def run(_context: str):
     body = _find_body(root, 'Coupon_Base')
     pl = _offset_plane(root, 0.8)
     sk = root.sketches.add(pl)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.5075)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.35)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 3.2575)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 3.10)
     p_in = min(sk.profiles, key=lambda p: p.areaProperties().area)
     p_ring = _ring_profile(sk)
     c_thru = adsk.core.ObjectCollection.create()
@@ -198,7 +198,7 @@ def run(_context: str):
     ei1.participantBodies = [body]
     root.features.extrudeFeatures.add(ei1)
     ei2 = root.features.extrudeFeatures.createInput(p_ring, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei2.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.62))
+    ei2.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.72))
     ei2.participantBodies = [body]
     root.features.extrudeFeatures.add(ei2)
     if app.activeViewport:
@@ -212,7 +212,7 @@ def run(_context: str):
     pl = _offset_plane(root, 0.8)
     sk = root.sketches.add(pl)
     for x, d in [(-1.8, 1.010), (0.0, 1.015), (1.8, 1.020)]:
-        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, 3.2, 0), d * 0.5)
+        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, 3.8, 0), d * 0.5)
     coll = adsk.core.ObjectCollection.create()
     for p in sk.profiles:
         coll.add(p)
@@ -231,7 +231,7 @@ def run(_context: str):
     pl = _offset_plane(root, 0.8)
     sk = root.sketches.add(pl)
     for x, d in [(-1.4, 0.505), (0.0, 0.507), (1.4, 0.510)]:
-        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, -3.2, 0), d * 0.5)
+        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, -3.8, 0), d * 0.5)
     coll = adsk.core.ObjectCollection.create()
     for p in sk.profiles:
         coll.add(p)
@@ -249,7 +249,7 @@ def run(_context: str):
     body = _find_body(root, 'Coupon_Base')
     pl_boss = _offset_plane(root, 0.8)
     sk_b = root.sketches.add(pl_boss)
-    for x in (-3.2, 3.2):
+    for x in (-3.8, 3.8):
         sk_b.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, 0, 0), 0.45)
     cb = adsk.core.ObjectCollection.create()
     for p in sk_b.profiles:
@@ -260,7 +260,7 @@ def run(_context: str):
     root.features.extrudeFeatures.add(eb)
     pl_top = _offset_plane(root, 1.2)
     sk_h = root.sketches.add(pl_top)
-    for x in (-3.2, 3.2):
+    for x in (-3.8, 3.8):
         sk_h.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(x, 0, 0), 0.20)
     ch = adsk.core.ObjectCollection.create()
     for p in sk_h.profiles:
@@ -294,12 +294,12 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     sk = root.sketches.add(root.xYConstructionPlane)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(9.5, 0, 0), 2.5)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(10.5, 0, 0), 2.5)
     ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(2.0), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     motor = ext.bodies.item(0)
     motor.name = 'Motor_5010_Ref'
     sk_s = root.sketches.add(root.xYConstructionPlane)
-    sk_s.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(9.5, 0, 0), 0.25)
+    sk_s.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(10.5, 0, 0), 0.25)
     ei_f = root.features.extrudeFeatures.createInput(sk_s.profiles.item(0), adsk.fusion.FeatureOperations.JoinFeatureOperation)
     ei_f.setDistanceExtent(False, adsk.core.ValueInput.createByReal(3.6))
     ei_f.participantBodies = [motor]
@@ -399,12 +399,12 @@ def run(_context: str):
     tw_s = math.degrees(5.0 * tan_b / 5.4)
     tw_p = -math.degrees(5.0 * tan_b / 13.5)
     tw_r = math.degrees(5.0 * tan_b / 32.4)
-    s1 = _loft_half(root, 12, 0.90, 0.28, 41.0, 46.0, tw_s, bore_mm=5.05)
-    s2 = _loft_half(root, 12, 0.90, 0.28, 51.0, 46.0, tw_s, bore_mm=5.05)
+    s1 = _loft_half(root, 12, 0.90, 0.28, 32.5, 37.5, tw_s, bore_mm=5.05)
+    s2 = _loft_half(root, 12, 0.90, 0.28, 42.5, 37.5, tw_s, bore_mm=5.05)
     _combine(root, s1, s2)
     s1.name = 'Sun_12T'
-    p1 = _loft_half(root, 30, 0.90, 0.0, 41.0, 46.0, tw_p, bore_mm=5.05)
-    p2 = _loft_half(root, 30, 0.90, 0.0, 51.0, 46.0, tw_p, bore_mm=5.05)
+    p1 = _loft_half(root, 30, 0.90, 0.0, 32.5, 37.5, tw_p, bore_mm=5.05)
+    p2 = _loft_half(root, 30, 0.90, 0.0, 42.5, 37.5, tw_p, bore_mm=5.05)
     _combine(root, p1, p2)
     mv = adsk.core.ObjectCollection.create()
     mv.add(p1)
@@ -414,9 +414,9 @@ def run(_context: str):
     mi.defineAsFreeMove(xf)
     root.features.moveFeatures.add(mi)
     p1.name = 'Planet_30T_1'
-    rl = _loft_half(root, 72, 0.90, 0.28, 38.0, 46.0, tw_r, is_int=True, od_mm=85.0)
+    rl = _loft_half(root, 72, 0.90, 0.28, 30.5, 37.5, tw_r, is_int=True, od_mm=85.0)
     rl.name = 'Ring_72T_Lower'
-    ru = _loft_half(root, 72, 0.90, 0.28, 54.0, 46.0, tw_r, is_int=True, od_mm=85.0)
+    ru = _loft_half(root, 72, 0.90, 0.28, 42.5, 37.5, tw_r, is_int=True, od_mm=85.0)
     ru.name = 'Ring_72T_Upper'
     if app.activeViewport:
         app.activeViewport.fit()
@@ -430,11 +430,11 @@ SHOWME_1B2 = [
 def run(_context: str):
     app, _d, root = _init()
     sun = _find_body(root, 'Sun_12T')
-    sk = root.sketches.add(_offset_plane(root, 4.1))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 0.65)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 0.2525)
+    sk = root.sketches.add(_offset_plane(root, 3.25))
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 1.70)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 0.40)
     ei = root.features.extrudeFeatures.createInput(_ring_profile(sk), adsk.fusion.FeatureOperations.JoinFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.4))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.2))
     ei.participantBodies = [sun]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -445,12 +445,15 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     sun = _find_body(root, 'Sun_12T')
-    pi = root.constructionPlanes.createInput()
-    pi.setByOffset(root.yZConstructionPlane, adsk.core.ValueInput.createByReal(0.7))
-    sk = root.sketches.add(root.constructionPlanes.add(pi))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(-3.9, 0, 0), 0.15)
-    ei = root.features.extrudeFeatures.createInput(sk.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.5))
+    sk = root.sketches.add(_offset_plane(root, 3.05))
+    for k in range(4):
+        a = math.radians(90.0 * k + 45.0)
+        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.50 * math.cos(a), 1.50 * math.sin(a), 0), 0.16)
+    coll = adsk.core.ObjectCollection.create()
+    for p in sk.profiles:
+        coll.add(p)
+    ei = root.features.extrudeFeatures.createInput(coll, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.2))
     ei.participantBodies = [sun]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -461,10 +464,10 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     pl_body = _find_body(root, 'Planet_30T_1')
-    for z_cm, dist in [(5.1, -0.4), (4.1, 0.4)]:
+    for z_cm, dist in [(4.25, -0.4), (3.25, 0.4)]:
         sk = root.sketches.add(_offset_plane(root, z_cm))
         sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.9125, 0, 0), 0.5075)
-        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.9125, 0, 0), 0.2525)
+        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.9125, 0, 0), 0.420)
         ei = root.features.extrudeFeatures.createInput(_ring_profile(sk), adsk.fusion.FeatureOperations.CutFeatureOperation)
         ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(dist))
         ei.participantBodies = [pl_body]
@@ -492,7 +495,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     r1, r2 = _find_body(root, 'Ring_72T_Lower'), _find_body(root, 'Ring_72T_Upper')
-    sk = root.sketches.add(_offset_plane(root, 5.4))
+    sk = root.sketches.add(_offset_plane(root, 4.25))
     for k in range(6):
         a = math.radians(60.0 * k)
         sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(3.8 * math.cos(a), 3.8 * math.sin(a), 0), 0.17)
@@ -500,7 +503,7 @@ def run(_context: str):
     for p in sk.profiles:
         coll.add(p)
     ei = root.features.extrudeFeatures.createInput(coll, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-1.6))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-1.2))
     ei.participantBodies = [r1, r2]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -511,7 +514,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     r1, r2 = _find_body(root, 'Ring_72T_Lower'), _find_body(root, 'Ring_72T_Upper')
-    sk = root.sketches.add(_offset_plane(root, 4.6))
+    sk = root.sketches.add(_offset_plane(root, 3.75))
     for deg in (30.0, 210.0):
         a = math.radians(deg)
         sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(3.8 * math.cos(a), 3.8 * math.sin(a), 0), 0.104)
@@ -540,10 +543,10 @@ SHOWME_1B3 = [
     + """
 def run(_context: str):
     app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 5.15))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.40)
+    sk = root.sketches.add(_offset_plane(root, 4.30))
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.375)
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 0.80)
-    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(0.40), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(0.35), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Planet_Carrier'
     if app.activeViewport:
         app.activeViewport.fit()
@@ -553,7 +556,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     car = _find_body(root, 'Planet_Carrier')
-    sk_b = root.sketches.add(_offset_plane(root, 5.15))
+    sk_b = root.sketches.add(_offset_plane(root, 4.30))
     for k in range(3):
         a = math.radians(120.0 * k)
         sk_b.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.912 * math.cos(a), 1.912 * math.sin(a), 0), 0.33)
@@ -564,7 +567,7 @@ def run(_context: str):
     eb.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.05))
     eb.participantBodies = [car]
     root.features.extrudeFeatures.add(eb)
-    sk_p = root.sketches.add(_offset_plane(root, 5.55))
+    sk_p = root.sketches.add(_offset_plane(root, 4.65))
     for k in range(3):
         a = math.radians(120.0 * k)
         sk_p.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.912 * math.cos(a), 1.912 * math.sin(a), 0), 0.2535)
@@ -572,7 +575,7 @@ def run(_context: str):
     for p in sk_p.profiles:
         cp.add(p)
     ep = root.features.extrudeFeatures.createInput(cp, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ep.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.45))
+    ep.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.40))
     ep.participantBodies = [car]
     root.features.extrudeFeatures.add(ep)
     if app.activeViewport:
@@ -582,10 +585,10 @@ def run(_context: str):
     + """
 def run(_context: str):
     app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 5.40))
+    sk = root.sketches.add(_offset_plane(root, 4.25))
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 4.25)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.35)
-    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(1.40), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 3.10)
+    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(0.75), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Output_Bearing_Cap'
     if app.activeViewport:
         app.activeViewport.fit()
@@ -595,11 +598,11 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     cap = _find_body(root, 'Output_Bearing_Cap')
-    sk = root.sketches.add(_offset_plane(root, 5.40))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.5075)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.35)
+    sk = root.sketches.add(_offset_plane(root, 4.25))
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 3.2575)
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 3.10)
     ei = root.features.extrudeFeatures.createInput(_ring_profile(sk), adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(1.35))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.70))
     ei.participantBodies = [cap]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -610,7 +613,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     cap = _find_body(root, 'Output_Bearing_Cap')
-    sk = root.sketches.add(_offset_plane(root, 6.80))
+    sk = root.sketches.add(_offset_plane(root, 5.00))
     for k in range(6):
         a = math.radians(60.0 * k)
         cx, cy = 3.8 * math.cos(a), 3.8 * math.sin(a)
@@ -625,7 +628,7 @@ def run(_context: str):
         else:
             c_cb.add(p)
     e1 = root.features.extrudeFeatures.createInput(c_in, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    e1.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-1.40))
+    e1.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.75))
     e1.participantBodies = [cap]
     root.features.extrudeFeatures.add(e1)
     e2 = root.features.extrudeFeatures.createInput(c_cb, adsk.fusion.FeatureOperations.CutFeatureOperation)
@@ -639,12 +642,12 @@ def run(_context: str):
     + """
 def run(_context: str):
     app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 5.55))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 1.999)
-    ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(1.25), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    sk = root.sketches.add(_offset_plane(root, 4.25))
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.499)
+    ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(0.75), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     hub = ext.bodies.item(0)
     hub.name = 'Output_Hub'
-    sk_p = root.sketches.add(_offset_plane(root, 6.80))
+    sk_p = root.sketches.add(_offset_plane(root, 5.00))
     sk_p.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 0.9975)
     ep = root.features.extrudeFeatures.createInput(sk_p.profiles.item(0), adsk.fusion.FeatureOperations.JoinFeatureOperation)
     ep.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.20))
@@ -658,7 +661,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     hub = _find_body(root, 'Output_Hub')
-    sk = root.sketches.add(_offset_plane(root, 6.80))
+    sk = root.sketches.add(_offset_plane(root, 5.00))
     for k in range(6):
         a = math.radians(30.0 + 60.0 * k)
         sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(1.6 * math.cos(a), 1.6 * math.sin(a), 0), 0.20)
@@ -675,12 +678,7 @@ def run(_context: str):
     _COMMON_HDR
     + """
 def run(_context: str):
-    app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 6.05))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.15)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.005)
-    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(0.10), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
-    ext.bodies.item(0).name = 'Preload_Spacer_Inner'
+    app, _d, _root = _init()
     if app.activeViewport:
         app.activeViewport.fit()
 """,
@@ -693,7 +691,7 @@ def run(_context: str):
     app, _d, root = _init()
     sk = root.sketches.add(root.xYConstructionPlane)
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 4.25)
-    ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(1.80), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(1.15), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Rear_PCB_Cover'
     if app.activeViewport:
         app.activeViewport.fit()
@@ -703,10 +701,10 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     cov = _find_body(root, 'Rear_PCB_Cover')
-    sk = root.sketches.add(_offset_plane(root, 1.80))
+    sk = root.sketches.add(_offset_plane(root, 1.15))
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.72)
     ei = root.features.extrudeFeatures.createInput(sk.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-1.55))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.95))
     ei.participantBodies = [cov]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -717,7 +715,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     cov = _find_body(root, 'Rear_PCB_Cover')
-    sk = root.sketches.add(_offset_plane(root, 0.25))
+    sk = root.sketches.add(_offset_plane(root, 0.20))
     for sx in (-1.6263, 1.6263):
         for sy in (-1.6263, 1.6263):
             sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(sx, sy, 0), 0.40)
@@ -725,7 +723,7 @@ def run(_context: str):
     for p in sk.profiles:
         coll.add(p)
     ei = root.features.extrudeFeatures.createInput(coll, adsk.fusion.FeatureOperations.JoinFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.95))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.45))
     ei.participantBodies = [cov]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -736,7 +734,7 @@ def run(_context: str):
 def run(_context: str):
     app, _d, root = _init()
     cov = _find_body(root, 'Rear_PCB_Cover')
-    sk = root.sketches.add(_offset_plane(root, 1.20))
+    sk = root.sketches.add(_offset_plane(root, 0.65))
     for sx in (-1.6263, 1.6263):
         for sy in (-1.6263, 1.6263):
             sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(sx, sy, 0), 0.20)
@@ -744,7 +742,7 @@ def run(_context: str):
     for p in sk.profiles:
         coll.add(p)
     ei = root.features.extrudeFeatures.createInput(coll, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.60))
+    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.45))
     ei.participantBodies = [cov]
     root.features.extrudeFeatures.add(ei)
     if app.activeViewport:
@@ -756,8 +754,8 @@ def run(_context: str):
     app, _d, root = _init()
     cov = _find_body(root, 'Rear_PCB_Cover')
     sk = root.sketches.add(root.xZConstructionPlane)
-    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(-4.3, -1.6, 0), adsk.core.Point3D.create(-2.6, -0.2, 0))
-    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(2.6, -1.6, 0), adsk.core.Point3D.create(4.3, -0.2, 0))
+    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(-4.3, -1.15, 0), adsk.core.Point3D.create(-2.6, -0.2, 0))
+    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(2.6, -1.15, 0), adsk.core.Point3D.create(4.3, -0.2, 0))
     coll = adsk.core.ObjectCollection.create()
     for p in sk.profiles:
         coll.add(p)
@@ -776,7 +774,7 @@ def run(_context: str):
     pi = root.constructionPlanes.createInput()
     pi.setByOffset(root.yZConstructionPlane, adsk.core.ValueInput.createByReal(-4.30))
     sk = root.sketches.add(root.constructionPlanes.add(pi))
-    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(-1.25, 0.4692 - 0.6, 0), adsk.core.Point3D.create(-0.55, 0.4692 + 0.6, 0))
+    sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(-0.95, 0.4692 - 0.6, 0), adsk.core.Point3D.create(-0.25, 0.4692 + 0.6, 0))
     ei = root.features.extrudeFeatures.createInput(sk.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
     ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(1.6))
     ei.participantBodies = [cov]
@@ -788,10 +786,10 @@ def run(_context: str):
     + """
 def run(_context: str):
     app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 1.80))
+    sk = root.sketches.add(_offset_plane(root, 1.15))
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 4.25)
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.65)
-    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(2.00), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    ext = root.features.extrudeFeatures.addSimple(_ring_profile(sk), adsk.core.ValueInput.createByReal(1.90), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Motor_Stator_Housing'
     if app.activeViewport:
         app.activeViewport.fit()
@@ -800,7 +798,7 @@ def run(_context: str):
     + """
 def run(_context: str):
     app, _d, root = _init()
-    sk = root.sketches.add(_offset_plane(root, 1.20))
+    sk = root.sketches.add(_offset_plane(root, 0.65))
     sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.70)
     ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(0.16), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
     ext.bodies.item(0).name = 'Board1_Ref'
