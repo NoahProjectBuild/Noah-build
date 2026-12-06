@@ -1,7 +1,7 @@
 {
   "id": "noah-1b3-carrier-hub",
-  "title": "1B-3 · 양단 지지 캐리어 & 출력 허브",
-  "subtitle": "6708-2RS 듀얼 베어링 캡(걸림턱 포함) + 30° 위상 출력 플랜지 & 예압 스페이서",
+  "title": "1B-3 · 양단 지지 캐리어 & 동심 출력 허브",
+  "subtitle": "6810-2RS 동심 베어링 캡(Core-A 크라운 옵션) + 30° 위상 출력 플랜지",
   "difficulty": "intermediate",
   "buildMode": "production",
   "estimatedMinutes": 22,
@@ -9,22 +9,22 @@
   "targetDimensionsMm": {
     "width": 85.0,
     "depth": 85.0,
-    "height": 32.0
+    "height": 22.0
   },
-  "summary": "양단 지지 유성 캐리어, 0.5 mm 걸림턱이 포함된 6708-2RS 베어링 캡, 30° 위상 출력 허브, 1.0 mm 예압 스페이서를 완성합니다.",
+  "summary": "양단 지지 유성 캐리어, 0.5 mm 걸림턱이 포함된 6810-2RS 동심 베어링 캡, 30° 위상 출력 허브를 완성합니다.",
   "units": "mm",
   "hardwareSpecs": [
     {
-      "part": "주축 박형 베어링 6708-2RS",
-      "spec": "40×50×6 mm, 외륜 포켓 Ø50.15 / 내륜 저널 Ø39.98",
-      "qty": "2개",
-      "fitNote": "상단 0.5 mm Ø47.0 빠짐 방지 턱"
+      "part": "주축 동심 베어링 6810-2RS",
+      "spec": "50×65×7 mm, 외륜 포켓 Ø65.15 / 내륜 저널 Ø49.98",
+      "qty": "1개",
+      "fitNote": "상단 0.5 mm Ø62.0 빠짐 방지 턱"
     },
     {
       "part": "유성 평행핀 ISO 2338",
       "spec": "Ø5×14 mm @ PCD Ø38.24, 홀 Ø5.07",
       "qty": "3개",
-      "fitNote": "0°/120°/240° 양단 지지"
+      "fitNote": "0°/120°/240° 양단 지지 (ID 50 내측 수납)"
     },
     {
       "part": "출력 플랜지 인서트",
@@ -36,10 +36,10 @@
       "part": "베어링 캡 체결볼트",
       "spec": "6× M3 카운터보어 Ø3.4 관통 + Ø6.0×3.3 @ PCD Ø76.0",
       "qty": "6개",
-      "fitNote": "캡 윗면 Z=68 평면 매립"
+      "fitNote": "캡 윗면 Z=50 평면 매립"
     }
   ],
-  "ghostScript": "import adsk.core, adsk.fusion\n\ndef run(_context: str):\n    app = adsk.core.Application.get()\n    design = adsk.fusion.Design.cast(app.activeProduct)\n    root = design.rootComponent\n    cgs = root.customGraphicsGroups\n    for i in range(cgs.count - 1, -1, -1):\n        if cgs.item(i).id == '__CADPILOT_GHOST__':\n            cgs.item(i).deleteMe()\n    cg = cgs.add()\n    cg.id = '__CADPILOT_GHOST__'\n    tb = adsk.fusion.TemporaryBRepManager.get()\n\n    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.4), 4.25, adsk.core.Point3D.create(0, 0, 6.8), 4.25)\n    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.35), 2.35, adsk.core.Point3D.create(0, 0, 6.85), 2.35)\n    tb.booleanOperation(cap, hole, adsk.fusion.BooleanTypes.DifferenceBooleanType)\n    c_cap = adsk.core.Color.create(105, 165, 225, 38)\n    ec = cg.addBRepBody(cap)\n    ec.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_cap, c_cap, c_cap, c_cap, 0.2, 0.2)\n    ec.isSelectable = False\n\n    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.55), 1.999, adsk.core.Point3D.create(0, 0, 6.8), 1.999)\n    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 6.8), 0.9975, adsk.core.Point3D.create(0, 0, 7.0), 0.9975)\n    c_hub = adsk.core.Color.create(120, 200, 155, 52)\n    eff = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_hub, c_hub, c_hub, c_hub, 0.2, 0.24)\n    for b in (hub, pilot):\n        e = cg.addBRepBody(b)\n        e.color = eff\n        e.isSelectable = False\n    if app.activeViewport:\n        app.activeViewport.refresh()\n",
+  "ghostScript": "import adsk.core, adsk.fusion\n\ndef run(_context: str):\n    app = adsk.core.Application.get()\n    design = adsk.fusion.Design.cast(app.activeProduct)\n    root = design.rootComponent\n    cgs = root.customGraphicsGroups\n    for i in range(cgs.count - 1, -1, -1):\n        if cgs.item(i).id == '__CADPILOT_GHOST__':\n            cgs.item(i).deleteMe()\n    cg = cgs.add()\n    cg.id = '__CADPILOT_GHOST__'\n    tb = adsk.fusion.TemporaryBRepManager.get()\n\n    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 4.25, adsk.core.Point3D.create(0, 0, 5.0), 4.25)\n    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.20), 3.10, adsk.core.Point3D.create(0, 0, 5.05), 3.10)\n    tb.booleanOperation(cap, hole, adsk.fusion.BooleanTypes.DifferenceBooleanType)\n    c_cap = adsk.core.Color.create(105, 165, 225, 38)\n    ec = cg.addBRepBody(cap)\n    ec.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_cap, c_cap, c_cap, c_cap, 0.2, 0.2)\n    ec.isSelectable = False\n\n    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 2.499, adsk.core.Point3D.create(0, 0, 5.0), 2.499)\n    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.0), 0.9975, adsk.core.Point3D.create(0, 0, 5.2), 0.9975)\n    c_hub = adsk.core.Color.create(120, 200, 155, 52)\n    eff = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_hub, c_hub, c_hub, c_hub, 0.2, 0.24)\n    for b in (hub, pilot):\n        e = cg.addBRepBody(b)\n        e.color = eff\n        e.isSelectable = False\n    if app.activeViewport:\n        app.activeViewport.refresh()\n",
   "steps": [
     {
       "id": "1b3-1-carrier-disk",
@@ -220,42 +220,42 @@
       "id": "1b3-3-cap-ring",
       "index": 2,
       "title": "출력 베어링 캡 외곽 링",
-      "conceptWhy": "2열 6708-2RS 베어링을 감싸는 Ø85×14 mm 출력 베어링 캡 본체를 만듭니다.",
-      "actionKorean": "Z=54 평면에 Ø85/Ø47 도넛을 +14 mm 새 본체로 돌출하세요.",
-      "menuPath": "간격띄우기 평면(Z=54) → 원(C) 2개 → 돌출(+14 mm 새 본체)",
+      "conceptWhy": "동심 6810-2RS 베어링을 감싸는 Ø85×7.5 mm 출력 베어링 캡 본체를 만듭니다(어깨 8축은 Core-A 크라운 일체 성형).",
+      "actionKorean": "Z=42.5 평면에 Ø85/Ø62 도넛을 +7.5 mm 새 본체로 돌출하세요.",
+      "menuPath": "간격띄우기 평면(Z=42.5) → 원(C) 2개 → 돌출(+7.5 mm 새 본체)",
       "englishTerm": "Output Bearing Cap Outer Ring",
       "targetValues": [
         {
           "label": "평면 높이",
-          "value": "Z = 54.0 mm"
+          "value": "Z = 42.5 mm"
         },
         {
           "label": "외경/내경/높이",
-          "value": "Ø85.0 / Ø47.0 × +14.0 mm"
+          "value": "Ø85.0 / Ø62.0 × +7.5 mm"
         }
       ],
       "checklist": [
         {
           "id": "c1",
-          "label": "Z=54.0 mm 평면 생성"
+          "label": "Z=42.5 mm 평면 생성"
         },
         {
           "id": "c2",
-          "label": "Output_Bearing_Cap 새 본체(Z=54~68) 생성"
+          "label": "Output_Bearing_Cap 새 본체(Z=42.5~50) 생성"
         }
       ],
       "spatialTarget": {
         "kind": "point3d",
-        "label": "베어링 캡 바닥 (Z=54)",
+        "label": "베어링 캡 바닥 (Z=42.5)",
         "point3dMm": [
           0.0,
           0.0,
-          54.0
+          42.5
         ]
       },
       "toolbarHint": {
         "zone": "solid_extrude",
-        "label": "Z=54 → Ø85/Ø47 (+14 mm 새 본체)"
+        "label": "Z=42.5 → Ø85/Ø62 (+7.5 mm 새 본체)"
       },
       "verify": {
         "kind": "body_count",
@@ -265,16 +265,16 @@
         {
           "title": "Output_Bearing_Cap 외곽 링 돌출",
           "tool": "간격띄우기 평면 + 원 + 돌출",
-          "toolPath": "구성 > 간격띄우기 평면(54) → 원(C) 2개 → 돌출(E)",
-          "planeOrFace": "Z = 54.0 mm 간격띄우기 평면",
+          "toolPath": "구성 > 간격띄우기 평면(42.5) → 원(C) 2개 → 돌출(E)",
+          "planeOrFace": "Z = 42.5 mm 간격띄우기 평면",
           "params": [
             {
               "label": "외경 / 내경",
-              "value": "Ø85.0 mm / Ø47.0 mm"
+              "value": "Ø85.0 mm / Ø62.0 mm"
             },
             {
               "label": "높이",
-              "value": "+14.0 mm (Z=54~68)",
+              "value": "+7.5 mm (Z=42.5~50)",
               "emphasis": "primary"
             }
           ],
@@ -290,7 +290,7 @@
             "point3dMm": [
               0.0,
               0.0,
-              54.0
+              42.5
             ]
           },
           "id": "op-3-1",
@@ -303,43 +303,43 @@
     {
       "id": "1b3-4-cap-pocket",
       "index": 3,
-      "title": "6708 베어링 포켓 & 걸림턱",
-      "conceptWhy": "캡 아래에서 Ø50.15×+13.5 mm 포켓을 파면 위쪽에 0.5 mm 두께(Ø47) 베어링 빠짐 방지 걸림턱이 남습니다.",
-      "actionKorean": "캡 아랫면(Z=54)에서 Ø50.15/Ø47 링을 +13.5 mm 파내세요.",
-      "menuPath": "캡 아랫면(Z=54) → Ø50.15/Ø47 → 돌출 잘라내기(+13.5 mm)",
-      "englishTerm": "6708 Bearing Pocket & 0.5mm Lip",
+      "title": "6810 베어링 포켓 & 걸림턱",
+      "conceptWhy": "캡 아래에서 Ø65.15×+7.0 mm 포켓을 파면 위쪽에 0.5 mm 두께(Ø62) 베어링 빠짐 방지 걸림턱이 남습니다.",
+      "actionKorean": "캡 아랫면(Z=42.5)에서 Ø65.15/Ø62 링을 +7.0 mm 파내세요.",
+      "menuPath": "캡 아랫면(Z=42.5) → Ø65.15/Ø62 → 돌출 잘라내기(+7.0 mm)",
+      "englishTerm": "6810 Bearing Pocket & 0.5mm Lip",
       "targetValues": [
         {
           "label": "포켓 지름/깊이",
-          "value": "Ø50.15 × +13.5 mm (위 방향)"
+          "value": "Ø65.15 × +7.0 mm (위 방향)"
         },
         {
           "label": "상단 걸림턱",
-          "value": "Ø47.0 × 0.5 mm (Z=67.5~68)"
+          "value": "Ø62.0 × 0.5 mm (Z=49.5~50)"
         }
       ],
       "checklist": [
         {
           "id": "c1",
-          "label": "Z=54 아랫면 스케치"
+          "label": "Z=42.5 아랫면 스케치"
         },
         {
           "id": "c2",
-          "label": "+13.5 mm 잘라내기로 0.5 mm 걸림턱 유지"
+          "label": "+7.0 mm 잘라내기로 0.5 mm 걸림턱 유지"
         }
       ],
       "spatialTarget": {
         "kind": "point3d",
-        "label": "베어링 포켓 (Z=54)",
+        "label": "베어링 포켓 (Z=42.5)",
         "point3dMm": [
-          25.0,
+          32.0,
           0.0,
-          54.0
+          42.5
         ]
       },
       "toolbarHint": {
         "zone": "solid_extrude",
-        "label": "캡 Z=54 → Ø50.15×+13.5 컷"
+        "label": "캡 Z=42.5 → Ø65.15×+7.0 컷"
       },
       "verify": {
         "kind": "manual_or_timeline",
@@ -350,35 +350,35 @@
       },
       "operations": [
         {
-          "title": "Ø50.15×+13.5 mm 6708 포켓 컷",
+          "title": "Ø65.15×+7.0 mm 6810 포켓 컷",
           "tool": "중심 지름 원 + 돌출(잘라내기)",
-          "toolPath": "캡 아랫면(Z=54) → 원(C) → 돌출(E, 잘라내기)",
-          "planeOrFace": "Output_Bearing_Cap 아랫면 (Z = 54.0 mm)",
+          "toolPath": "캡 아랫면(Z=42.5) → 원(C) → 돌출(E, 잘라내기)",
+          "planeOrFace": "Output_Bearing_Cap 아랫면 (Z = 42.5 mm)",
           "params": [
             {
               "label": "포켓 외경",
-              "value": "Ø50.15 mm"
+              "value": "Ø65.15 mm"
             },
             {
               "label": "컷 깊이",
-              "value": "+13.5 mm (상단 0.5 mm 걸림턱 유지)",
+              "value": "+7.0 mm (상단 0.5 mm 걸림턱 유지)",
               "emphasis": "primary"
             }
           ],
           "shortcut": "C → E",
           "operationMode": "잘라내기",
-          "hardwareRef": "6708-2RS ×2 (총 폭 12 mm + 1 mm 스페이서)",
+          "hardwareRef": "6810-2RS ×1 (50×65×7 mm 동심)",
           "toolbarHint": {
             "zone": "solid_extrude",
-            "label": "Ø50.15×+13.5 mm 6708 포켓 컷"
+            "label": "Ø65.15×+7.0 mm 6810 포켓 컷"
           },
           "spatialTarget": {
             "kind": "point3d",
-            "label": "Ø50.15×+13.5 mm 6708 포켓 컷",
+            "label": "Ø65.15×+7.0 mm 6810 포켓 컷",
             "point3dMm": [
-              25.0,
+              32.0,
               0.0,
-              54.0
+              42.5
             ]
           },
           "id": "op-4-1",
@@ -441,7 +441,7 @@
           "title": "6× M3 카운터보어 가공",
           "tool": "원 + 원형 패턴 + 돌출(잘라내기)",
           "toolPath": "캡 윗면(Z=68) → (38,0) 6× 패턴 → 돌출",
-          "planeOrFace": "Output_Bearing_Cap 윗면 (Z = 68.0 mm)",
+          "planeOrFace": "Output_Bearing_Cap 윗면 (Z = 50.0 mm)",
           "params": [
             {
               "label": "관통 홀",
@@ -525,7 +525,7 @@
           "title": "Output_Hub 저널 및 파일럿 보스 생성",
           "tool": "중심 지름 원 + 돌출",
           "toolPath": "Z=55.5 → Ø39.98(+12.5 새 본체) → Z=68 → Ø19.95(+2 접합)",
-          "planeOrFace": "Z = 55.5 mm & Z = 68.0 mm",
+          "planeOrFace": "Z = 55.5 mm & Z = 50.0 mm",
           "params": [
             {
               "label": "저널 외경/높이",
@@ -612,7 +612,7 @@
           "title": "30° 위상 6× Ø4.0×-6.5 M3 인서트 홀",
           "tool": "원 + 스케치 원형 패턴 + 돌출(잘라내기)",
           "toolPath": "허브 윗면(Z=68) → (13.856, 8.0) Ø4.0 → 6× 패턴 → -6.5 컷",
-          "planeOrFace": "Output_Hub 윗면 (Z = 68.0 mm)",
+          "planeOrFace": "Output_Hub 윗면 (Z = 50.0 mm)",
           "params": [
             {
               "label": "첫 홀 좌표",

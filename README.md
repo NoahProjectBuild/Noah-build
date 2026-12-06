@@ -1,17 +1,17 @@
 # Noah — Modular 12-DOF QDD Quadruped & Mobile Manipulation Platform
 
-![Noah v2.3 Modular 12-DOF QDD Quadruped & Mobile Manipulation Platform](docs/assets/noah_hero_banner.png)
+![Noah v2.4 Modular 12-DOF QDD Quadruped & Mobile Manipulation Platform](docs/assets/noah_hero_banner.png)
 
 MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase 1A~1C) → 3-DOF 다리·수직 지그(Phase 2) → 12-DOF 본체·안전 배전(Phase 3) → ROS 2 Jazzy / MuJoCo 3.x 보행(Phase 4) → 스테레오 비전 자율주행(Phase 5) → 상판 모듈형 로봇팔(Phase 6)** 로 확장되는 오픈소스 로보틱스 플랫폼입니다.
 
 선행 하드웨어가 완성될 때까지 다음 단계 담당자가 대기하지 않도록, 모듈 간 **고정 경계 계약([contracts/](contracts/README.md))** 과 **트랙별 격리 디렉터리·독립 검증 스텁(`vcan0~4`, 파라메트릭 MJCF, 외곽 더미 STEP, 2계층 실습 가이드)** 을 갖추어 여러 작업자가 전 Phase를 동시에 병렬 개발할 수 있습니다.
 
-## 목표 형상 (Concept Renders — `v2.3` 확정 사양 기준)
+## 목표 형상 (Concept Renders — `v2.4` NOMAD 기반 확정 사양)
 
-| 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 1호기 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
+| 12-DOF QDD 4족 본체 (Phase 3~5) | QDD 액추에이터 `Act-B` 분해도 (Phase 1A/1B) | 상판 `Noah-ModPort` 로봇팔 확장 (Phase 6) |
 | :---: | :---: | :---: |
 | ![Noah 12-DOF QDD 4족보행 로봇 예상 완성도](docs/assets/noah_quadruped_concept.png) | ![Noah QDD 액추에이터 모듈 예상 분해도](docs/assets/noah_actuator_exploded.png) | ![Noah 모듈형 로봇팔 모바일 매니퓰레이션 예상 완성도](docs/assets/noah_modular_arm_concept.png) |
-| `4× Ø16 mm` 3K 카본 스파인 + 오픈 X-트러스 경량 스켈레톤 섀시 & 전방 저상 `OAK-D Lite` 바이저(`+265 mm`) + 오픈 숄더 롤 베이(`±45°` 무간섭) + MIT식 중공 벨트 상부 링크·CNC 포켓 가공 하부 링크(`3×4=12축` 좌우 대칭) | `rear_pcb_cover`(`XT30` 90° 포켓) + `Ø54 mm` FOC PCB → `motor_housing` + `5010 360KV` → `7.0:1` 헤링본 & 축방향 2분할 링(`PCD Ø76`) → 더블시어 캐리어 + `6708-2RS ×2` → `PCD Ø32` 출력 허브 | 동일 스켈레톤 12-DOF 본체 중앙 `Noah-ModPort`(`+60, 0, +52 mm`, `40×40 M4` 그리드)에 `Noah-Arm` 5-DOF 트러스 경량 매니퓰레이터 볼트온 장착(`AUX_XT30`·`USB-C` 직결) |
+| `4× 200 mm` 블랙 `1515` T-슬롯 알루미늄 스켈레톤 케이지 + `P1-Int-B` 5종 독립 모듈(`-12 mm` 드롭 벨리, `RPi 5`/`Jetson` 호환) + 전방 `150 mm` `Cam-B` 붐(`+270 mm`) + `S-A`/`Core-A` 어깨 + `Calf-2` 도그렉 카본 정강이(`3×4=12축`) | `rear_pcb_cover`(`Z=0..11.5`, 90° 저상 XT30) + `Ø54 mm` FOC PCB → `5010 360KV` + 벨 직결 `Sun 12T` → `7.0:1` 헤링본(`Z=30.5..42.5`) → 동심 **`6810-2RS` (`50×65×7`)** + `Core-A` 일체형 크라운 전면 캡 (`Ø85×50 mm`) | 동일 `1515` 스켈레톤 본체 `ModPort-B`(`+30, 0, +52 mm`, `X=+10/+50` 크로스바 `M4` 직결)에 `Noah-Arm` 5-DOF 경량 매니퓰레이터 볼트온 장착(후방 `AUX_XT30`·`AUX_USB` `6 cm` 직결) |
 
 ---
 
@@ -20,7 +20,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 > **전 Phase 통합 가이드 허브 (Phase 0~6)**: Tier 1 기술 레퍼런스와 전 트랙 Tier 2 `레고 설명서` 전체 목차는 **[docs/GUIDES_INDEX.md](docs/GUIDES_INDEX.md)** 에 정리되어 있습니다. 새 가이드를 작성·보완할 때는 [docs/GUIDE_AUTHORING_TEMPLATE.md](docs/GUIDE_AUTHORING_TEMPLATE.md) 표준을 따릅니다.
 
 ### 1. 사양 · 경계 계약(ICD) · 개발환경 확인 (Phase 0 — 완료)
-* [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) — 체급(`≤ 5.65 kg` + 페이로드 `1.15 kg`), `7.0:1`/`10.5:1` 토크 예산, 회생 클램프 배전, `Noah-ModPort`, `ROS 2 Jazzy` 설계 기준
+* [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) — 체급(`≤ 5.75 kg`, 공칭 `5.595 kg` + 페이로드 `1.15 kg`), `7.0:1`/`10.5:1` 토크 예산, 회생 클램프 배전, `Noah-ModPort`, `ROS 2 Jazzy` 설계 기준
 * [contracts/README.md](contracts/README.md) & [contracts/system_params.yaml](contracts/system_params.yaml) — 다인 병렬 개발용 기구·전장/CAN·ROS 2 인터페이스 단일 수치 기준선
 * [docs/BOM_PHASE1_LEG.md](docs/BOM_PHASE1_LEG.md) & [docs/guides_phase0/README.md](docs/guides_phase0/README.md) — 부품 목록 및 2-레포 워크플로우·ICD 검증·환경 구축 가이드(`GUIDE_0A~0C`)
 
@@ -31,7 +31,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 
 ### 3. `7.0:1` 전위 헤링본 QDD 액추에이터 기구 CAD (Phase 1B — 가이드 · CadPilot 완료)
 * **CadPilot Overlay 인터랙티브 설계 (초보자 권장)**: [cad/phase1b_actuator/cadpilot/README.md](cad/phase1b_actuator/cadpilot/README.md)를 실행하면 Fusion 360 화면 위에 투명 코치 오버레이, `Alt+G` 반투명 3D 실루엣, 막혔을 때 1클릭으로 생성되는 `[시범]` 스크립트가 뜨며 4개 모듈(`1B-1` 공차 쿠폰/모터 → `1B-2` 헤링본 기어 → `1B-3` 더블시어 캐리어/출력 허브 → `1B-4` 후방 PCB 커버/어셈블리)을 단계별로 완성할 수 있습니다.
-* **문서형 가이드 & 기구 레퍼런스**: [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md) (`GUIDE_1B1~1B4`) 및 [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) (`Z = 0..+70 mm` 스택업·ISO 21771 전위 수식·베어링 예압)
+* **문서형 가이드 & 기구 레퍼런스**: [cad/phase1b_actuator/guides/README.md](cad/phase1b_actuator/guides/README.md) (`GUIDE_1B1~1B4`) 및 [docs/MECHANICAL_1B_ACTUATOR.md](docs/MECHANICAL_1B_ACTUATOR.md) (`Z = 0..+52 mm` `Act-B` 스택업·ISO 21771 전위 수식·동심 `6810-2RS`)
 * **기어 치형 수식·벽두께 검증**:
   ```powershell
   python cad/phase1b_actuator/scripts/generate_noah_herringbone_gears.py --verify
@@ -67,11 +67,11 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 
 ---
 
-## 마일스톤 및 확정 시스템 사양 (`v2.3`)
+## 마일스톤 및 확정 시스템 사양 (`v2.4`)
 
 | Phase | 핵심 목표 | 현재 상태 |
 | :---: | :--- | :---: |
-| **Phase 0** | 체급(`≤ 5.65 kg`) · `contracts/` 4종 ICD · BOM · 개발환경 가이드(`0A~0C`) | **완료 (`v2.3`)** |
+| **Phase 0** | 체급(`≤ 5.75 kg`, 공칭 `5.595 kg`) · `contracts/` 4종 ICD · BOM · 개발환경 가이드(`0A~0C`) | **완료 (`v2.4`)** |
 | **Phase 1A** | `Ø54 mm` 4층 FOC 드라이버 PCB (`Board1 v1.0`, DRC `0건`, JLCPCB 패키지) | **완료** |
 | **Phase 1B** | `7.0:1` 전위 헤링본 QDD 기구 레퍼런스 · 기어 스크립트 · `CadPilot` 4모듈(`1B-1~4`) | **가이드·레시피 완료 / 출력 대기** |
 | **Phase 1C** | `ESP32-S3` SimpleFOC + MIT-CAN 스타터 키트 · `1C-0` 패치 · `1C-0~7` 가이드 | **인프라·가이드 완료 / 실물 대기** |
@@ -79,13 +79,13 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 
 | 시스템 항목 | 확정 제원 ([contracts/system_params.yaml](contracts/system_params.yaml)) |
 | :--- | :--- |
-| **체급 / 탑재량** | 기본 본체 공차중량 **`≤ 5.65 kg`** (`L1=L2=160 mm`, `350×140 mm` 고관절 배치, `4× Ø16 mm` 카본 스파인 + 오픈 X-트러스 경량 스켈레톤, 내전 트림 스탠스 `250 mm`) + 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.80 kg`) |
-| **QDD 액추에이터** | 후방 샤프트 `5010 360KV` + **`7.0:1` 전위 헤링본 1단 유성**($m_t=0.90\text{ mm}, x_{n,s}=+0.28$, `Z=+46` 상/하 2분할 링, 더블시어 캐리어, `MR105ZZ ×2`, `6708-2RS ×2`, 밀폐 외곽 `Ø85×68 mm`, `≤ 305 g`, 피크 `3.85 Nm`) |
-| **무릎 벨트 구동** | 고관절 전방 돌출 `[Hip \| 은색 T-허브 \| Knee]` 동축 배치 + **`HTD-3M 9 mm` (`405-3M`) + 알루미늄 풀리(`20T:30T`)** + 텐셔너 (`총 10.5:1`, 피크 `5.49 Nm`) |
+| **체급 / 탑재량** | 기본 본체 공차중량 **`5.595 kg` (`LiPo`) / `5.665 kg` (`21700`)** (`≤ 5.75 kg`, `L1=L2=160 mm`, `408×140 mm` 고관절, 전폭 `346 mm`, `4× 200 mm` `1515` 스켈레톤 케이지, 스탠스 `218 mm`) + 동적 보행 페이로드 **`≤ 1.15 kg`** (`Gross ≤ 6.90 kg`) |
+| **QDD 액추에이터 (`Act-B`)** | 후방 샤프트 `5010 360KV` + **`7.0:1` 전위 헤링본 1단 유성**($m_t=0.90\text{ mm}, x_{n,s}=+0.28$, `Z=+37.5` 상/하 2분할 링, 벨 직결 선기어, `MR105ZZ ×2`, 동심 **`6810-2RS` (`50×65×7`)**, 팬케이크 외곽 **`Ø85×50 mm`**, `~268 g`, 피크 `3.85 Nm`) |
+| **어깨·정강이 (`Core-A`/`Calf-2`)** | `[Hip \| 28 mm 코어 \| Knee]` 동축 + **`Core-A` 일체형 크라운(`M5×28`)** + `6808-2RS` 외측 허브(`d_1=39 mm`) + **`HTD-3M 405-3M`**(`20T:30T`, `10.5:1`, `5.49 Nm`) + **`Calf-2`**(`PA6-CF` 도그렉 포크 + `Ø14×12×100` 카본 직관) + **`Foot-A`**(`R=14 mm` 구형 `TPU`) |
 | **드라이버 PCB** | `Ø54.0 mm` 4층 `Board1 v1.0`: `ESP32-S3-WROOM-1-N8` + `DRV8323RSRGZR` (`0x0243`) + `AON6262E ×6` + `5 mΩ ×3` + `MT6701CT-ACD-R` + `SN65HVD230DR` |
-| **온보드 연산 / CAN** | **Raspberry Pi 5** (`Ubuntu 24.04` + 커스텀 `PREEMPT_RT`, **ROS 2 Jazzy `ros2_control`**) + **`4+1` 채널 `1 Mbps` CAN** (`can0~can3` 다리 `1 kHz` + `can4` 상판 확장) |
-| **전원 / 안전 배전** | `6S` 배터리(`XT60`, `±45 mm` 슬라이딩 레일) + `45A Slow-Blow` 퓨즈 + **E-Stop 연동 `> 28.5 V` 능동 회생 브레이크 초퍼(`VBUS < 30.5 V`)** + 듀얼 `5.1V/5A + 5.0V/3A` 동기식 벅 |
-| **상판 `Noah-ModPort`** | `mount_top_front (+60, 0, +52 mm)` `80×80 mm` 도킹면 (`40×40 mm M4` 깊이 `≤ 6 mm` + `2× Ø5` 핀) + `AUX_XT30`(`24V 15A` + `can4` + `PESD1CAN`, Cold-Swap) + 차폐 `AUX_USB` |
+| **온보드 연산 / CAN** | **Raspberry Pi 5** 90° 횡배치 (`Jetson Orin Nano` 무개조 호환, **ROS 2 Jazzy `ros2_control`**) + **`4+1` 채널 `1 Mbps` CAN** (`can0~can3` 다리 `1 kHz` + `can4` 상판 확장) |
+| **전원 / 안전 배전** | `P1-Int-B` `-12 mm` 유니버설 드롭 벨리(`6S LiPo`/`21700` 겸용, `±32 mm` 슬라이드) + `45A` 퓨즈 + **E-Stop 연동 `> 28.5 V` 브레이크 초퍼(`-Y` 레일 방열)** + 듀얼 `5V` 벅 |
+| **상판 `Noah-ModPort-B`** | `mount_top_front (+30, 0, +52 mm)` `80×80 mm` 도킹면 (`X=+10/+50` 크로스바 `M4` 직결) + 후방 서비스 브리지(`E-Stop`, `AUX_XT30`, `AUX_USB`) + 전방 `150 mm` `Cam-B` 붐(`+270, 0, +18 mm`) |
 
 ---
 

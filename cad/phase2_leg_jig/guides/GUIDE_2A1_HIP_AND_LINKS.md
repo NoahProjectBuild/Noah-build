@@ -1,9 +1,9 @@
 # 레고 설명서 2A-1: `Hip` 브래킷 · 허벅지(`L1`) · 정강이(`L2`) 링크 설계
 
-목표: `ICD-LEG-2`의 코너 좌표(`X=±175.0 mm, Y=±70.0 mm`)와 측방 오프셋 `d_1 = 75.0 mm`를 그대로 반영해 `hip_bracket` · `thigh_l1` · `calf_l2` 3종 링크를 모델링하고, 좌/우 미러링과 전 가동 범위(ROM) 간섭을 `0건`으로 검증합니다.
+목표: `ICD-LEG-2`의 코너 좌표(`X=±139.0 mm, Y=±70.0 mm`)와 측방 오프셋 `d_1 = 39.0 mm`를 그대로 반영해 `hip_bracket` · `thigh_l1` · `calf_l2` 3종 링크를 모델링하고, 좌/우 미러링과 전 가동 범위(ROM) 간섭을 `0건`으로 검증합니다.
 
 > 상위 레퍼런스: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§1~2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 목차: [README.md](README.md)
-> **Zero-Wait**: `Track 1B` 기어 완성 불필요 — [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 68.0 mm`)로 즉시 진행합니다.
+> **Zero-Wait**: `Track 1B` 기어 완성 불필요 — [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 50.0 mm`)로 즉시 진행합니다.
 
 ---
 
@@ -19,8 +19,8 @@
 
 | 항목 | 확정 값 | 검증 방법 |
 | :--- | :--- | :--- |
-| 몸통 코너 (`Hip_AA` 축 중심) | `X = ±175.0 mm, Y = ±70.0 mm, Z = 0.0` | `base_link` 기준 격벽 `PCD Ø76.0` 직결 홀과 좌표 대조 |
-| 측방 오프셋 `d_1` | `75.0 mm` (`Hip_AA` 축 → 허벅지 중심 평면) | 허벅지 링크의 `Hip_FE` 축면까지 수직 거리 계측 |
+| 몸통 코너 (`Hip_AA` 축 중심) | `X = ±139.0 mm, Y = ±70.0 mm, Z = 0.0` | `base_link` 기준 격벽 `PCD Ø76.0` 직결 홀과 좌표 대조 |
+| 측방 오프셋 `d_1` | `39.0 mm` (`Hip_AA` 축 → 허벅지 중심 평면) | 허벅지 링크의 `Hip_FE` 축면까지 수직 거리 계측 |
 | 링크 치수 | `L1 = 160.0 mm` (`Hip_FE`↔`Knee_FE`), `L2 = 160.0 mm` (`Knee_FE`↔발 구심) | 축 간 거리(`center-to-center`) 기준 치수 |
 | 발 패드 | `TPU 95A` 구 반경 `R_foot = 14.0 mm` | 정강이 끝단 `Ø28 mm` 구체 모델 포함 |
 | 좌/우 미러 | `FL/RL`(좌) ↔ `FR/RR`(우) = `X-Z` 정중면 대칭 | 미러 후 볼트원 위상 재확인(`30°+60°k`가 뒤집히지 않는지) |
@@ -35,7 +35,7 @@
 
 ### ① 스켈레톤 스케치 → SolidWorks/FreeCAD 파라메트릭 모델
 
-1. `hip_bracket`: 스테이터 `PCD Ø76.0` 6홀 + 파일럿 보스 피팅홈 + `Hip_AA` 축 지지 암(`d_1 = 75.0` 유지)
+1. `hip_bracket`: 스테이터 `PCD Ø76.0` 6홀 + 파일럿 보스 피팅홈 + `Hip_AA` 축 지지 암(`d_1 = 39.0` 유지)
 2. `thigh_l1`: `Hip_FE` 축 베어링 포켓 + `Knee_FE` 축 포켓 (중심 거리 `160.0 mm`) — 포켓 내경은 카탈로그 외경 `+0.15 mm` 공차 쿠폰 ([icd_mechanical.md](../../../contracts/icd_mechanical.md) `§4`)
 3. `calf_l2`: `Knee_FE` 축 포켓 + 끝단 `R_foot = 14.0` 구체 소켓 (`TPU` 패드 착석부)
 
@@ -58,7 +58,7 @@
 
 ## 3단계: 자가 검증 (DoD)
 
-1. **합격 기준**: ① 코너 좌표 `±175/±70 mm` 대조 통과 ② ROM 3-포즈 3D 간섭 **`0건`** ③ 좌/우 미러 4-set `STEP` 무결성(재임포트 치수 일치) — 트랙 DoD([../README.md](../README.md))과 동일 기준.
+1. **합격 기준**: ① 코너 좌표 `±204/±70 mm` 대조 통과 ② ROM 3-포즈 3D 간섭 **`0건`** ③ 좌/우 미러 4-set `STEP` 무결성(재임포트 치수 일치) — 트랙 DoD([../README.md](../README.md))과 동일 기준.
 2. 검산 문제: `L1` 축 간 거리가 `155 mm`로 치수화됐다면? → `ICD` 위반, `160.0 mm`로 수정 후 재출력.
 
 ---

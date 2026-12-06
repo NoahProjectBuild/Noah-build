@@ -1,6 +1,6 @@
-# 레고 설명서 3B-2: 슬라이딩 배터리 레일 (`±45 mm`) · 아비오닉스 트레이
+# 레고 설명서 3B-2: 슬라이딩 배터리 레일 (`±32 mm`) · 아비오닉스 트레이
 
-목표: 하부에 `6S LiPo` / `21700 6S1P` 공용 크래들과 전후 **`±45.0 mm` 슬라이딩 레일**을 설계하고, 상판 내부에 `RPi 5`+쿨러·`pdb_estop_3`·전원형 USB 3.0 허브·E-Stop 스위치·IMU를 수용하는 아비오닉스 트레이를 배치합니다.
+목표: 하부에 `6S LiPo` / `21700 6S1P` 공용 크래들과 전후 **`±32.0 mm` 슬라이딩 레일**을 설계하고, 상판 내부에 `RPi 5`+쿨러·`pdb_estop_3`·전원형 USB 3.0 허브·E-Stop 스위치·IMU를 수용하는 아비오닉스 트레이를 배치합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2~3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`mass_budget_kg`, `geometry_m`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_3B1_CHASSIS_BULKHEADS.md](GUIDE_3B1_CHASSIS_BULKHEADS.md)
 > **Zero-Wait**: 아비오닉스·배터리 실물이 없어도 각 부품 엔벨로프 블록(`RPi 5 85×56 mm`, `pdb_estop_3`, `6S 460 g` 배터리)만으로 트레이 간섭과 무게중심 이동을 설계·검산할 수 있습니다.
@@ -9,7 +9,7 @@
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `battery_6s_max: 0.460` (`6S LiPo ~0.39 kg` / `21700 6S1P ~0.46 kg`), `battery_slide_rail_travel: 0.045` (`±45 mm`)
+1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `battery_6s_max: 0.460` (`6S LiPo ~0.39 kg` / `21700 6S1P ~0.46 kg`), `battery_slide_rail_travel: 0.032` (`±32 mm`)
 2. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§3` — 무게중심· 탑재 공간 계약
 3. 대상: `battery_slide_cradle.step` · `avionics_tray.step`
 
@@ -19,7 +19,7 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 배터리 슬라이딩 스트로크 | 전후 **`±45.0 mm`** | 전방 팔(`ModPort @ +60 mm`) 장착 시 정적 피치 모멘트 **`~31%`** 상쇄 |
+| 배터리 슬라이딩 스트로크 | 전후 **`±32.0 mm`** | 전방 팔(`ModPort @ +60 mm`) 장착 시 정적 피치 모멘트 **`44.6%`** 상쇄 |
 | 크래들 공용성 | `6S LiPo` + `21700 6S1P` Both 수용 (체결 홀 이원화) | 운영 옵션 2종 (`system_params.yaml`) |
 | 아비오닉스 배치 | `RPi 5`(`85×56 mm`)+쿨러(`81 g`)·`pdb_estop_3`(`135 g`)·USB 허브·E-Stop·IMU | 온보드 전장 예산 `≤ 550 g` |
 
@@ -35,7 +35,7 @@
 
 1. 본체 하부에 레일 2개(전후 방향) — 캐리지 체결 홀 간격 이원화(LiPo 밴드용 슬릿 + 21700 홀)
 2. 크래들 모델: 두 배터리 옵션 각각의 profile + 결속 밴드 경로
-3. 슬라이더 범위 `±45 mm` 한도 리미트 리브 모델링
+3. 슬라이더 범위 `±32 mm` 한도 리미트 리브 모델링
 
 ### ② 아비오닉스 트레이
 
@@ -48,14 +48,14 @@
 | 조건 | 무게중심 이동 | 판정 |
 | :--- | :--- | :--- |
 | 배터리 전방(`+45 mm`, `REP-103 +X`) | 피치 모멘트 전방 이동 | 기본 착지 pose 기준 확인 |
-| 배터리 후방(`-45 mm`, `REP-103 -X`) | **`~31%` 상쇄** | 전방 팔 장착 시나리오와 함께 검산 |
+| 배터리 후방(`-45 mm`, `REP-103 -X`) | **`44.6%` 상쇄** | 전방 팔 장착 시나리오와 함께 검산 |
 
 ---
 
 ## 3단계: 자가 검증 (DoD)
 
-1. **합격 기준** (트랙 DoD와 동일): 전방 팔(`+60 mm`) 장착 시 배터리 후방 `45 mm` 이동으로 정적 피치 모멘트 **`~31%` 상쇄** 확인.
-2. 검산 문제: `0.46 kg` (`21700 6S1P`) 배터리를 후방(`-45 mm`)으로 옮기면 정적 피치 모멘트 변화는? → $\Delta M = 0.46 \times 9.81 \times 0.045 \approx 0.203\text{ N}\cdot\text{m}$ — 전방 팔(`1.1 kg @ +60 mm`, 모멘트 `0.647 N·m`)의 약 **`31.4%`를 정적으로 상쇄**합니다(`MASTER_PLAN.md` §1).
+1. **합격 기준** (트랙 DoD와 동일): 전방 팔(`+60 mm`) 장착 시 배터리 후방 `45 mm` 이동으로 정적 피치 모멘트 **`44.6%` 상쇄** 확인.
+2. 검산 문제: `0.46 kg` (`21700 6S1P`) 배터리를 후방(`-45 mm`)으로 옮기면 정적 피치 모멘트 변화는? → $\Delta M = 0.46 \times 9.81 \times 0.032 \approx 0.203\text{ N}\cdot\text{m}$ — 전방 팔(`1.1 kg @ +60 mm`, 모멘트 `0.647 N·m`)의 약 **`44.6%`를 정적으로 상쇄**합니다(`MASTER_PLAN.md` §1).
 
 ---
 

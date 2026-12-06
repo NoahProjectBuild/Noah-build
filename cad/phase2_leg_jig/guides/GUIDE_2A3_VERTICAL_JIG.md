@@ -3,7 +3,7 @@
 목표: 다리의 단독 낙하·점프 검증을 위한 **`2020` 알루미늄 프로파일(`≥ 600 mm`) + `MGN12H` 리니어 레일(`500 mm`, 유효 스트로크 `≥ 450 mm`)** 수직 지그를 설계하고, 캐리지(`20 × 15 mm`, `4× M3`) ↔ `Hip_AA` 더미 브래킷 어댑터로 다리 1세트를 장착합니다.
 
 > 상위 레퍼런스: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2.3`) · 트랙 목차: [README.md](README.md)
-> **Zero-Wait**: 다리 실물 조립 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 68.0 mm`)와 `2020 + MGN12H` 프레임만으로 먼저 조립·자중 하강을 검증할 수 있습니다.
+> **Zero-Wait**: 다리 실물 조립 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 액추에이터 더미(`Ø85.0 × 50.0 mm`)와 `2020 + MGN12H` 프레임만으로 먼저 조립·자중 하강을 검증할 수 있습니다.
 > 선행 산출물: [GUIDE_2A1_HIP_AND_LINKS.md](GUIDE_2A1_HIP_AND_LINKS.md) — `hip_bracket` 모델 (어댑터 플랜지 좌표 기반)
 
 ---

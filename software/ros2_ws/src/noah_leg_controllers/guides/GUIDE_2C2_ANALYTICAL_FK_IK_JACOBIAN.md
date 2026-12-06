@@ -10,7 +10,7 @@
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../../../contracts/system_params.yaml)** — `d1 = 0.075`, `L1 = L2 = 0.160`, `R_foot = 0.014`
+1. 👉 **[system_params.yaml](../../../../../contracts/system_params.yaml)** — `d1 = 0.039`, `L1 = L2 = 0.160`, `R_foot = 0.014`
 2. 👉 **[icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md)** — 관절명·`0 rad` 정의 (`hip_aa` = `-Z` 하향 수직, `knee_fe` 굽힘 음수)
 3. 대상 모듈: `include/noah_leg_kinematics.hpp` (단독 소유, `Eigen` 사용 권장)
 
@@ -31,7 +31,7 @@
 3. **야코비안** $J \in \mathbb{R}^{3\times 3}$: $J = \partial p / \partial q$ 해석적 편미분 — 수치 미분 대신 **해석식으로** 작성 (지터·속도 정밀도).
 4. **임피던스 법칙**: $\tau = J^\top \big(K_{\text{cart}}(p_d - p) + D_{\text{cart}}(\dot p_d - \dot p)\big) + \tau_{\text{ff}}$ — 발끝 가상공간 힘 → 관절 토크 사상.
 
-**검산 예시 (FK)**: ① 영점 $q=[0, 0, 0]$이면 발 구심 $p = [0, \pm 0.075, -0.320]\text{ m}$ (지면 접지 `-0.334 m`), ② 표준 서기 $q=[0, +45^\circ, -90^\circ]$이면 $p = [0, \pm 0.075, -0.2263]\text{ m}$ (`system_params.yaml` `stand_height_nominal_kinematic = 0.2263`과 일치).
+**검산 예시 (FK)**: ① 영점 $q=[0, 0, 0]$이면 발 구심 $p = [0, \pm 0.039, -0.320]\text{ m}$ (지면 접지 `-0.334 m`), ② 표준 서기 $q=[0, +45^\circ, -90^\circ]$이면 $p = [0, \pm 0.039, -0.2263]\text{ m}$ (`system_params.yaml` `stand_height_nominal_kinematic = 0.2263`과 일치).
 
 **한계(특이점) 원리**: $p_y^2 + p_z^2 < d^2$, $\rho < |L_1 - L_2|$ (`0`), 또는 $\rho > L_1 + L_2$ (`0.320 m`)이면 해가 없거나 특이점 — IK는 **반경 클램프 + `false` 반환**으로 처리하고, $J$ 특이 영역에서는 damped least-squares ($J^\top(JJ^\top + \lambda^2 I)^{-1}$)로 우회합니다.
 
@@ -51,14 +51,14 @@ TEST(LegKinematics, RoundTrip) {
   EXPECT_LT((q - q2).norm(), 1e-5);        // 왕복 오차 게이트
 }
 TEST(LegKinematics, UnreachableClamp) {
-  Vector3d p_far(0, 0.075, -1.0);          // 도달 불가 (0.320 m 초과)
+  Vector3d p_far(0, 0.039, -1.0);          // 도달 불가 (0.320 m 초과)
   Vector3d q; EXPECT_FALSE(IK(p_far, q));  // 클램프/거부 확인
 }
 ```
 
 ### ② 임피던스 토크 단위 테스트
 
-정적 평형 검산: 발 구심을 $p_d = [0, 0.075, -0.2263]$에 놓고 $p = p_d$, $\dot p = 0$, $\tau_{\text{ff}} = 0$이면 $\tau = 0$이어야 합니다. 중력 보상 전 기준 — MuJoCo 연동 시 중력 $\tau_g$를 추가 합성합니다.
+정적 평형 검산: 발 구심을 $p_d = [0, 0.039, -0.2263]$에 놓고 $p = p_d$, $\dot p = 0$, $\tau_{\text{ff}} = 0$이면 $\tau = 0$이어야 합니다. 중력 보상 전 기준 — MuJoCo 연동 시 중력 $\tau_g$를 추가 합성합니다.
 
 ### ③ `colcon test` 실행
 
@@ -73,7 +73,7 @@ colcon test --packages-select noah_leg_controllers && colcon test-result --verbo
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): FK↔IK 왕복 오차 **`< 1e-5 m`** (ROM 내 랜덤 100점), 특이점/도달 불가 클램핑 `gtest` **PASS**.
-2. 검산 문제: $q = [0, +45^\circ, -90^\circ]$일 때 좌측(`FL`) 발 구심과 지면 접지 $p_z$는? → 구심 $p = [0, +0.075, -0.2263]\text{ m}$, 접지 $p_{z,\text{ground}} = -0.2263 - 0.014 = -0.2403\text{ m}$ (`system_params.yaml` `stand_height_nominal_kinematic` 일치).
+2. 검산 문제: $q = [0, +45^\circ, -90^\circ]$일 때 좌측(`FL`) 발 구심과 지면 접지 $p_z$는? → 구심 $p = [0, +0.039, -0.2263]\text{ m}$, 접지 $p_{z,\text{ground}} = -0.2263 - 0.014 = -0.2403\text{ m}$ (`system_params.yaml` `stand_height_nominal_kinematic` 일치).
 
 ---
 

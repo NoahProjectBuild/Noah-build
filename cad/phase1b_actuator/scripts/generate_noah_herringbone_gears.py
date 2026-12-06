@@ -38,12 +38,12 @@ XN_RING: float = 0.28
 
 DEFAULT_RADIAL_CLEARANCE_MM: float = 0.06  # 3D 프린팅(PA6-CF/PETG-CF) 내치 반경 클리어런스
 
-# Z-Axis Stackup Coordinates (mm, Z=0.0 at rear cover mounting datum)
-Z_MESH_START_MM: float = 41.0
-Z_APEX_SPLIT_MM: float = 46.0
-Z_MESH_END_MM: float = 51.0
-Z_RING_HOUSING_START_MM: float = 38.0
-Z_RING_HOUSING_END_MM: float = 54.0
+# Z-Axis Stackup Coordinates (mm, Z=0.0 at rear cover mounting datum — Act-B 50mm)
+Z_MESH_START_MM: float = 32.5
+Z_APEX_SPLIT_MM: float = 37.5
+Z_MESH_END_MM: float = 42.5
+Z_RING_HOUSING_START_MM: float = 30.5
+Z_RING_HOUSING_END_MM: float = 42.5
 
 RING_OUTER_DIAMETER_MM: float = 85.0
 STATOR_BOLT_PCD_MM: float = 76.0

@@ -1,6 +1,6 @@
 # 레고 설명서 3B-1: 카본 스파인 · 오픈 X-트러스 스켈레톤 섀시 · 격벽 (`PCD Ø76`) 직결
 
-목표: **`4× Ø16.0 × Ø14.0 mm` (`L = 472 mm`) 3K 카본 파이프 스파인**과 중앙 **오픈 X-트러스 `PA6-CF` 스켈레톤 베이(`X ∈ [-120, +120] mm`)** 를 구성하고, 전/후 스켈레톤 격벽(`|X| = 120.0 mm`)에 `Hip_AA` 스테이터(`PCD Ø76.0 mm`)를 직결해 **오픈 숄더 롤 베이(`X = ±175.0, Y = ±70.0 mm`)** 와 프레임 질량 `≤ 320 g` 경량화를 달성합니다.
+목표: **`4× Ø16.0 × Ø14.0 mm` (`L = 200 mm`) 3K 카본 파이프 스파인**과 중앙 **오픈 X-트러스 `PA6-CF` 스켈레톤 베이(`X ∈ [-120, +120] mm`)** 를 구성하고, 전/후 스켈레톤 격벽(`|X| = 120.0 mm`)에 `Hip_AA` 스테이터(`PCD Ø76.0 mm`)를 직결해 **오픈 숄더 롤 베이(`X = ±175.0, Y = ±70.0 mm`)** 와 프레임 질량 `≤ 320 g` 경량화를 달성합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`geometry_m`) · 트랙 목차: [README.md](README.md)
 > Zero-Wait 스텁: [../../../cad/envelopes/README.md](../../../cad/envelopes/README.md) — 액추에이터 더미 `Ø85 × 68 mm` 사용 가능
@@ -10,7 +10,7 @@
 ## 0단계: 파일 열기
 
 1. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§2` — 본체 골격·격벽 계약
-2. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `body_length_hip_to_hip: 0.350` (`±175.0 mm`), `body_width_hip_aa: 0.140` (`±70.0 mm`)
+2. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `body_length_hip_to_hip: 0.408` (`±139.0 mm`), `body_width_hip_aa: 0.140` (`±70.0 mm`)
 3. 대상: `cad/phase3_chassis/` — `chassis_main_frame.step` · `corner_bulkheads.step`
 
 ---
@@ -19,8 +19,8 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 스파인 · 베이 | `4× Ø16×14×472 mm` 3K 카본 파이프 (`Y=±46, Z=-20/+34`) + 중앙 베이 `X ∈ [-120, +120] mm` | `system_params.yaml` 스켈레톤 골격 |
-| Hip_AA 축 중심 | `(±175.0, ±70.0, 0.0) mm` (오픈 숄더 롤 베이 내부) | `L_body=350, W_body=140` 유지 |
+| 스파인 · 베이 | `4× Ø16×14×200 mm` 3K 카본 파이프 (`Y=±46, Z=-20/+34`) + 중앙 베이 `X ∈ [-120, +120] mm` | `system_params.yaml` 스켈레톤 골격 |
+| Hip_AA 축 중심 | `(±175.0, ±70.0, 0.0) mm` (오픈 숄더 롤 베이 내부) | `L_body=408, W_body=140` 유지 |
 | 스테이터 결합 | **`6× M3 @ PCD Ø76.0 mm`** — 스켈레톤 격벽(`|X|=120 mm`)에 직결 | `ICD-ACT-1B` 스테이터 플랜지 |
 | 프레임 질량 목표 | 구조 중량 **`≤ 320 g`** (카본 스파인 `~45g` + 트러스/격벽/테일/ModPort) | 총 구조물 `≤ 980 g` 예산 |
 

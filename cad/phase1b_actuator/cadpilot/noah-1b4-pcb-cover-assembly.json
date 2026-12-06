@@ -56,7 +56,7 @@
         },
         {
           "label": "높이",
-          "value": "+18.0 mm (Z=0~18)"
+          "value": "+11.5 mm (Z=0~11.5)"
         }
       ],
       "checklist": [
@@ -66,7 +66,7 @@
         },
         {
           "id": "c2",
-          "label": "Rear_PCB_Cover 새 본체 +18.0 mm 돌출"
+          "label": "Rear_PCB_Cover 새 본체 +11.5 mm 돌출"
         }
       ],
       "spatialTarget": {
@@ -634,14 +634,14 @@
       "id": "1b4-8-airgap-qa",
       "index": 7,
       "title": "Board1 배치 · 0.80 mm 에어갭 QA",
-      "conceptWhy": "Z=12.0에 Ø54×1.6 mm Board1 더미를 올려 후방 자석(Z=15.9)과 U4 센서(Z=15.1) 사이 0.80 mm 에어갭을 최종 검증합니다.",
-      "actionKorean": "Z=12에 Ø54×+1.6 Board1 더미를 만들고 0.8 mm 갭을 확인하세요.",
-      "menuPath": "Z=12 평면 → Ø54(+1.6) → 검사 > 단면 분석 → 내보내기",
+      "conceptWhy": "Z=6.5에 Ø54×1.6 mm Board1 더미를 올려 후방 자석(Z=10.42)과 U4 센서(Z=9.62) 사이 0.80 mm 에어갭을 최종 검증합니다.",
+      "actionKorean": "Z=6.5에 Ø54×+1.6 Board1 더미를 만들고 0.8 mm 갭을 확인하세요.",
+      "menuPath": "Z=6.5 평면 → Ø54(+1.6) → 검사 > 단면 분석 → 내보내기",
       "englishTerm": "Board1 Fit & 0.80mm Airgap QA",
       "targetValues": [
         {
           "label": "Board1 위치",
-          "value": "Ø54.0 × +1.6 mm (Z=12~13.6)"
+          "value": "Ø54.0 × +1.6 mm (Z=6.5~8.1)"
         },
         {
           "label": "MT6701 에어갭",
@@ -651,11 +651,11 @@
       "checklist": [
         {
           "id": "c1",
-          "label": "Board1_Ref (Z=12~13.6) 생성 및 간섭 0건"
+          "label": "Board1_Ref (Z=6.5~8.1) 생성 및 간섭 0건"
         },
         {
           "id": "c2",
-          "label": "rear_pcb_cover.step & actuator_asm_v23.step 저장"
+          "label": "rear_pcb_cover.step & actuator_asm_v24.step 저장"
         }
       ],
       "spatialTarget": {
@@ -714,7 +714,7 @@
       "shortcut": "C → E",
       "showMeScript": "import adsk.core, adsk.fusion, math\n\ndef _init():\n    app = adsk.core.Application.get()\n    design = adsk.fusion.Design.cast(app.activeProduct)\n    try:\n        design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType\n    except Exception:\n        pass\n    return app, design, design.rootComponent\n\ndef _find_body(root, prefix):\n    for i in range(root.bRepBodies.count):\n        b = root.bRepBodies.item(i)\n        if b.name.startswith(prefix):\n            return b\n    return root.bRepBodies.item(0) if root.bRepBodies.count > 0 else None\n\ndef _ring_profile(sk):\n    return max(sk.profiles, key=lambda p: p.boundingBox.maxPoint.x - p.boundingBox.minPoint.x)\n\ndef _offset_plane(root, z_cm):\n    pi = root.constructionPlanes.createInput()\n    pi.setByOffset(root.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_cm))\n    return root.constructionPlanes.add(pi)\n\ndef run(_context: str):\n    app, _d, root = _init()\n    sk = root.sketches.add(_offset_plane(root, 1.20))\n    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.70)\n    ext = root.features.extrudeFeatures.addSimple(sk.profiles.item(0), adsk.core.ValueInput.createByReal(0.16), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)\n    ext.bodies.item(0).name = 'Board1_Ref'\n    if app.activeViewport:\n        app.activeViewport.fit()\n",
       "tips": [
-        "단면 분석으로 자석(Z=15.9) ↔ U4(Z=15.1) 간격 0.80 mm와 총외곽 Ø85×68 mm(≤305 g)를 확인하면 1B 완성입니다!"
+        "단면 분석으로 자석(Z=10.42) ↔ U4(Z=9.62) 간격 0.80 mm와 총외곽 Ø85×50 mm(≤275 g)를 확인하면 1B 완성입니다!"
       ]
     }
   ],

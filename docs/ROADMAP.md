@@ -14,12 +14,12 @@
 
 | Phase | 세부 단계 | 핵심 산출물 & 가이드 목차 | 정량 합격 게이트 (Definition of Done) | 상태 |
 | :---: | :--- | :--- | :--- | :---: |
-| **Phase 0** | 사양 · `contracts/` 확정 | [MASTER_PLAN.md](MASTER_PLAN.md), [contracts/](../contracts/README.md), [guides_phase0/](guides_phase0/README.md) | 공차중량(`≤ 5.65 kg`)·전위기어·회생클램프 전장·`ModPort`·병렬 ICD 4종 간섭 `0건` 검증 | **완료 (`v2.3`)** |
+| **Phase 0** | 사양 · `contracts/` 확정 | [MASTER_PLAN.md](MASTER_PLAN.md), [contracts/](../contracts/README.md), [guides_phase0/](guides_phase0/README.md) | 공차중량(`≤ 5.75 kg`)·전위기어·회생클램프 전장·`ModPort`·병렬 ICD 4종 간섭 `0건` 검증 | **완료 (`v2.3`)** |
 | **Phase 1A** | `Ø54 mm` 4층 FOC PCB | [HARDWARE_1A_ACTUATOR_PCB.md](HARDWARE_1A_ACTUATOR_PCB.md), [hardware/easyeda/](../hardware/easyeda/README.md), [JLCPCB 패키지](../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | 라이브 DRC `0건`, LCSC 누락 `0건`, Gerber/BOM/CPL/3D OBJ 검증 완료 | **완료** |
-| **Phase 1B** | 액추에이터 1호기 기구 | [cad/phase1b_actuator/](../cad/phase1b_actuator/README.md) · [가이드 목차](../cad/phase1b_actuator/guides/README.md) (`7.0:1` 전위 헤링본 `STEP`) | 단품 총중량 **`≤ 305 g`**, 외곽 **`≤ Ø85.0 × 68.0 mm`**, 무전원 역구동 마찰 **`≤ 0.25 Nm`**, 백래시 **`≤ 0.5°`**, `MT6701` 에어갭 `0.8±0.3 mm` | **가이드 완료 · 실물 출력 대기** |
+| **Phase 1B** | 액추에이터 1호기 기구 | [cad/phase1b_actuator/](../cad/phase1b_actuator/README.md) · [가이드 목차](../cad/phase1b_actuator/guides/README.md) (`7.0:1` 전위 헤링본 `STEP`) | 단품 총중량 **`≤ 275 g`**, 외곽 **`≤ Ø85.0 × 50.0 mm`**, 무전원 역구동 마찰 **`≤ 0.25 Nm`**, 백래시 **`≤ 0.5°`**, `MT6701` 에어갭 `0.8±0.3 mm` | **가이드 완료 · 실물 출력 대기** |
 | **Phase 1C** | 펌웨어 & 단품 벤치 | [FIRMWARE_1C_ACTUATOR.md](FIRMWARE_1C_ACTUATOR.md), [가이드 목차](../firmware/actuator_esp32s3/guides/README.md), `grade.ps1` | 호스트 테스트 전 항목 PASS, `1 kHz` MIT-CAN 손실 **`< 0.05%`**, 오픈벤치 연속 `10 A` 5분 구동 시 MOSFET **`< 75 °C`**, 워치독 `200 ms` 차단 | **스타터 키트 + `1C-0~7` 가이드 완료 · 실물 대기** |
 | **Phase 2** | 3-DOF 다리 & 수직 지그 | [cad/phase2_leg_jig/](../cad/phase2_leg_jig/guides/README.md), [noah_hardware](../software/ros2_ws/src/noah_hardware/guides/README.md), [noah_leg_controllers](../software/ros2_ws/src/noah_leg_controllers/guides/README.md) | 하드스톱 호밍 반복 정밀도 **`≤ ±0.5°`**, `1 kHz` 지터 **`< 0.25 ms`**, `2.5 kg` 스쿼트 50회 벨트 이빨 튐/기어 손상 `0건`, **`10 cm` 자유낙하 착지** 및 `MGN12H 500 mm` 지그 점프 이륙 | **가이드 완료 · 병렬 착수 가능** |
-| **Phase 3** | 12-DOF 본체 · `ModPort` | [cad/phase3_chassis/](../cad/phase3_chassis/guides/README.md), [pdb_estop_3](../hardware/pdb_estop_3/guides/README.md), [noah_state_estimator](../software/ros2_ws/src/noah_state_estimator/guides/README.md) | 기본 완성차 총중량 **`≤ 5.65 kg`**, `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상, **E-Stop 차단 시 회생 스파이크 `VBUS < 30.5 V`** 및 RPi 5 유지 | **가이드 완료 · 병렬 착수 가능** |
+| **Phase 3** | 12-DOF 본체 · `ModPort` | [cad/phase3_chassis/](../cad/phase3_chassis/guides/README.md), [pdb_estop_3](../hardware/pdb_estop_3/guides/README.md), [noah_state_estimator](../software/ros2_ws/src/noah_state_estimator/guides/README.md) | 기본 완성차 총중량 **`≤ 5.75 kg`**, `can0~can3` 12축 동시 `1 kHz` 지터 **`< 0.25 ms`**, `can4` 종단/루프백 정상, **E-Stop 차단 시 회생 스파이크 `VBUS < 30.5 V`** 및 RPi 5 유지 | **가이드 완료 · 병렬 착수 가능** |
 | **Phase 4** | 보행 제어 & Sim-to-Real | [sim/mujoco/](../sim/mujoco/guides/README.md), [noah_locomotion](../software/ros2_ws/src/noah_locomotion/guides/README.md) (`4A~4C`) | 무부하 평지 속도 **`≥ 0.6 m/s`**, 상판 **`1.0 kg` 탑재 보행(`≥ 0.35 m/s`)**, 측면 푸시 복원, `21700 4500 mAh` 기준 연속 보행 15분간 열 디레이팅 미진입 | **가이드 완료 · 병렬 착수 가능** |
 | **Phase 5** | 비전 자율주행 | [noah_perception_nav](../software/ros2_ws/src/noah_perception_nav/guides/README.md) (`OAK-D Lite` / `D435i`) | 전방 장애물 `≥ 0.4 m` 전 정지/우회, 온보드 단독(`≥ 15 FPS` 비전 + `1 kHz` 제어 동시 구동, 스로틀링 `0회`) 실내 `20 m` 무충돌 완주 | **가이드 완료 · 병렬 착수 가능** |
 | **Phase 6** | 모듈형 로봇팔 · 매니퓰레이션 | [cad/modules/](../cad/modules/guides/README.md), [noah_manipulation](../software/ros2_ws/src/noah_manipulation/guides/README.md) | 팔 장착 보행 총중량 **`≤ 6.80 kg`**(수납 보행), 정적 4발 지지 상태에서 팔 최대 신전 + **`300 g` 대상물 파지 시 피치 오차 `≤ ±3°`** 유지 및 전달 성공 | **가이드 완료 · 병렬 착수 가능** |
@@ -50,12 +50,12 @@ flowchart TB
 ### Track 0. 크로스플랫폼 CI · 툴링 · 다국어 문서 *(Good First Issues)*
 * [ ] **Linux / macOS용 `grade.sh` 추가**: `firmware/actuator_esp32s3/grade.ps1`의 POSIX `sh`/`bash` 포팅 (`g++ -std=c++17` + `pio run`).
 * [ ] **GitHub Actions CI (`.github/workflows/ci.yml`)**: `grade.ps1 0`, `pytest software/leg_controller/tests`, `contracts/system_params.yaml` 스키마 검증, Markdown 상대 링크 무결성, ROS 2 `colcon test` 자동 검증.
-* [ ] **더미 경계 STEP 생성 (`cad/envelopes/`)**: `actuator_qdd_envelope_v23.step` (`Ø85×68 mm`, `PCD Ø76/Ø32`) 및 `modport_top_deck_v10.step` (`80×80 mm`, `40×40 M4`) 기준 솔리드 배포.
+* [ ] **더미 경계 STEP 생성 (`cad/envelopes/`)**: `actuator_qdd_envelope_v24.step` (`Ø85×50 mm`, `PCD Ø76/Ø32`) 및 `modport_top_deck_v10.step` (`80×80 mm`, `40×40 M4`) 기준 솔리드 배포.
 * [ ] **영문 문서 (`README.en.md`, `contracts/`)**: 해외 QDD / ROS 2 기여자를 위한 영문 가이드 번역.
 
 ### Track 1B & 2-CAD. 액추에이터 · 3-DOF 다리 · 수직 지그 CAD (`cad/`)
 * [ ] **후방 샤프트형 `5010 360KV` 실측 모델 & H2D 공차 쿠폰 (`1B-1`)**.
-* [ ] **`7.0:1` 전위 헤링본 유성감속기 (`1B-2~1B-3`)**: $m_t=0.90\text{ mm}$, $x_{n,s}=+0.28$, 상/하 2분할 링기어(`PCD Ø76 mm`), `MR105ZZ ×2` 단턱 포켓, `6708-2RS ×2` 예압 허브, `XT30` 90° 피그테일 커버 (`STEP`).
+* [ ] **`7.0:1` 전위 헤링본 유성감속기 (`1B-2~1B-3`)**: $m_t=0.90\text{ mm}$, $x_{n,s}=+0.28$, 상/하 2분할 링기어(`PCD Ø76 mm`), `MR105ZZ ×2` 단턱 포켓, `6810-2RS ×1` 예압 허브, `XT30` 90° 피그테일 커버 (`STEP`).
 * [ ] **3-DOF 다리 링크 & `MGN12H 500 mm` 수직 지그 (`Track 2-CAD`)**: `d1=75 mm`, `L1=L2=160 mm`, 알루미늄 `20T:30T` 풀리 + `405-3M (9mm)` 텐셔너, `TPU 95A` 발 패드(`R=14 mm`) 및 하드스톱 범퍼.
 
 ### Track 1C & 3-HW. 펌웨어 `1C-0` 보완 · 실물 벤치 · 안전 배전 보드 (`firmware/`, `hardware/`)

@@ -60,15 +60,15 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    ring = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.8), 4.25, adsk.core.Point3D.create(0, 0, 5.4), 4.25)
-    bore = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.75), 3.24, adsk.core.Point3D.create(0, 0, 5.45), 3.24)
+    ring = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.05), 4.25, adsk.core.Point3D.create(0, 0, 4.25), 4.25)
+    bore = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.00), 3.24, adsk.core.Point3D.create(0, 0, 4.30), 3.24)
     tb.booleanOperation(ring, bore, adsk.fusion.BooleanTypes.DifferenceBooleanType)
     c_ring = adsk.core.Color.create(100, 160, 220, 38)
     er = cg.addBRepBody(ring)
     er.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_ring, c_ring, c_ring, c_ring, 0.2, 0.2)
     er.isSelectable = False
 
-    sun = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.7), 0.65, adsk.core.Point3D.create(0, 0, 5.1), 0.65)
+    sun = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 3.05), 0.65, adsk.core.Point3D.create(0, 0, 4.25), 0.65)
     c_sun = adsk.core.Color.create(230, 140, 70, 58)
     es = cg.addBRepBody(sun)
     es.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_sun, c_sun, c_sun, c_sun, 0.2, 0.25)
@@ -91,16 +91,16 @@ def run(_context: str):
     cg.id = '__CADPILOT_GHOST__'
     tb = adsk.fusion.TemporaryBRepManager.get()
 
-    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.4), 4.25, adsk.core.Point3D.create(0, 0, 6.8), 4.25)
-    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.35), 2.35, adsk.core.Point3D.create(0, 0, 6.85), 2.35)
+    cap = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 4.25, adsk.core.Point3D.create(0, 0, 5.0), 4.25)
+    hole = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.20), 3.10, adsk.core.Point3D.create(0, 0, 5.05), 3.10)
     tb.booleanOperation(cap, hole, adsk.fusion.BooleanTypes.DifferenceBooleanType)
     c_cap = adsk.core.Color.create(105, 165, 225, 38)
     ec = cg.addBRepBody(cap)
     ec.color = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_cap, c_cap, c_cap, c_cap, 0.2, 0.2)
     ec.isSelectable = False
 
-    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.55), 1.999, adsk.core.Point3D.create(0, 0, 6.8), 1.999)
-    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 6.8), 0.9975, adsk.core.Point3D.create(0, 0, 7.0), 0.9975)
+    hub = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 4.25), 2.499, adsk.core.Point3D.create(0, 0, 5.0), 2.499)
+    pilot = tb.createCylinderOrCone(adsk.core.Point3D.create(0, 0, 5.0), 0.9975, adsk.core.Point3D.create(0, 0, 5.2), 0.9975)
     c_hub = adsk.core.Color.create(120, 200, 155, 52)
     eff = adsk.fusion.CustomGraphicsBasicMaterialColorEffect.create(c_hub, c_hub, c_hub, c_hub, 0.2, 0.24)
     for b in (hub, pilot):

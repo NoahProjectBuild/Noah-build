@@ -15,10 +15,10 @@
   "units": "mm",
   "hardwareSpecs": [
     {
-      "part": "6708-2RS",
-      "spec": "40×50×6 mm, 포켓 Ø50.15 / 걸림턱 Ø47.0",
+      "part": "6810-2RS",
+      "spec": "50×65×7 mm, 포켓 Ø65.15 / 걸림턱 Ø62.0",
       "qty": "1개",
-      "fitNote": "중앙 포켓 & 빠짐 방지"
+      "fitNote": "중앙 동심 포켓 & 빠짐 방지"
     },
     {
       "part": "MR105ZZ",
@@ -133,31 +133,31 @@
       ]
     },
     {
-      "id": "1b1-2-6708-pocket",
+      "id": "1b1-2-6810-pocket",
       "index": 1,
-      "title": "6708 외륜 포켓 & 걸림턱 홀",
-      "conceptWhy": "주축 6708-2RS 베어링(외경 50 mm)이 꽉 끼지 않게 Ø50.15 포켓과 Ø47 빠짐 방지 턱을 테스트합니다.",
-      "actionKorean": "윗면 중앙에 Ø47 관통홀과 Ø50.15×-6.2 포켓을 파세요.",
+      "title": "6810 외륜 포켓 & 걸림턱 홀",
+      "conceptWhy": "주축 6810-2RS 베어링(외경 65 mm)이 꽉 끼지 않게 Ø65.15 포켓과 Ø62 빠짐 방지 턱을 테스트합니다.",
+      "actionKorean": "윗면 중앙에 Ø62 관통홀과 Ø65.15×-7.2 포켓을 파세요.",
       "menuPath": "쿠폰 윗면(Z=8) → 원(C) 2개 → 돌출 잘라내기(E)",
-      "englishTerm": "6708 Bearing Pocket & Lip",
+      "englishTerm": "6810 Bearing Pocket & Lip",
       "targetValues": [
         {
           "label": "외륜 포켓",
-          "value": "Ø50.15 × -6.2 mm"
+          "value": "Ø65.15 × -7.2 mm"
         },
         {
           "label": "바닥 걸림턱",
-          "value": "Ø47.0 관통 (-8.0)"
+          "value": "Ø62.0 관통 (-8.0)"
         }
       ],
       "checklist": [
         {
           "id": "c1",
-          "label": "중앙 Ø47.0 관통 홀 컷"
+          "label": "중앙 Ø62.0 관통 홀 컷"
         },
         {
           "id": "c2",
-          "label": "동심 Ø50.15 × -6.2 mm 포켓 컷"
+          "label": "동심 Ø65.15 × -7.2 mm 포켓 컷"
         }
       ],
       "spatialTarget": {
@@ -166,7 +166,7 @@
       },
       "toolbarHint": {
         "zone": "solid_extrude",
-        "label": "윗면 → Ø50.15/-6.2 & Ø47 관통"
+        "label": "윗면 → Ø65.15/-7.2 & Ø62 관통"
       },
       "verify": {
         "kind": "manual_or_timeline",
@@ -177,31 +177,31 @@
       },
       "operations": [
         {
-          "title": "Ø47 관통 및 Ø50.15 포켓 컷",
+          "title": "Ø62 관통 및 Ø65.15 포켓 컷",
           "tool": "중심 지름 원 + 돌출(잘라내기)",
           "toolPath": "작성 > 원 > 중심 지름 원(C) → 돌출(E)",
           "planeOrFace": "쿠폰 윗면 (Z = 8.0 mm)",
           "params": [
             {
               "label": "관통 홀",
-              "value": "Ø47.0 mm · -8.0 mm 관통"
+              "value": "Ø62.0 mm · -8.0 mm 관통"
             },
             {
               "label": "외륜 포켓",
-              "value": "Ø50.15 mm · -6.2 mm",
+              "value": "Ø65.15 mm · -7.2 mm",
               "emphasis": "primary"
             }
           ],
           "shortcut": "C → E",
           "operationMode": "잘라내기",
-          "hardwareRef": "6708-2RS (40×50×6 mm)",
+          "hardwareRef": "6810-2RS (50×65×7 mm)",
           "toolbarHint": {
             "zone": "solid_extrude",
-            "label": "Ø47 관통 및 Ø50.15 포켓 컷"
+            "label": "Ø62 관통 및 Ø65.15 포켓 컷"
           },
           "spatialTarget": {
             "kind": "point3d",
-            "label": "Ø47 관통 및 Ø50.15 포켓 컷",
+            "label": "Ø62 관통 및 Ø65.15 포켓 컷",
             "point3dMm": [
               0.0,
               0.0,
@@ -215,7 +215,7 @@
       "shortcut": "C → E",
       "showMeScript": "import adsk.core, adsk.fusion, math\n\ndef _init():\n    app = adsk.core.Application.get()\n    design = adsk.fusion.Design.cast(app.activeProduct)\n    try:\n        design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType\n    except Exception:\n        pass\n    return app, design, design.rootComponent\n\ndef _find_body(root, prefix):\n    for i in range(root.bRepBodies.count):\n        b = root.bRepBodies.item(i)\n        if b.name.startswith(prefix):\n            return b\n    return root.bRepBodies.item(0) if root.bRepBodies.count > 0 else None\n\ndef _ring_profile(sk):\n    return max(sk.profiles, key=lambda p: p.boundingBox.maxPoint.x - p.boundingBox.minPoint.x)\n\ndef _offset_plane(root, z_cm):\n    pi = root.constructionPlanes.createInput()\n    pi.setByOffset(root.xYConstructionPlane, adsk.core.ValueInput.createByReal(z_cm))\n    return root.constructionPlanes.add(pi)\n\ndef run(_context: str):\n    app, _d, root = _init()\n    body = _find_body(root, 'Coupon_Base')\n    pl = _offset_plane(root, 0.8)\n    sk = root.sketches.add(pl)\n    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.5075)\n    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), 2.35)\n    p_in = min(sk.profiles, key=lambda p: p.areaProperties().area)\n    p_ring = _ring_profile(sk)\n    c_thru = adsk.core.ObjectCollection.create()\n    c_thru.add(p_in)\n    ei1 = root.features.extrudeFeatures.createInput(c_thru, adsk.fusion.FeatureOperations.CutFeatureOperation)\n    ei1.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.8))\n    ei1.participantBodies = [body]\n    root.features.extrudeFeatures.add(ei1)\n    ei2 = root.features.extrudeFeatures.createInput(p_ring, adsk.fusion.FeatureOperations.CutFeatureOperation)\n    ei2.setDistanceExtent(False, adsk.core.ValueInput.createByReal(-0.62))\n    ei2.participantBodies = [body]\n    root.features.extrudeFeatures.add(ei2)\n    if app.activeViewport:\n        app.activeViewport.refresh()\n",
       "tips": [
-        "원 2개를 먼저 그린 뒤 안쪽 원(-8 mm)과 도넛 링(-6.2 mm)을 따로 잘라내세요."
+        "원 2개를 먼저 그린 뒤 안쪽 원(-8 mm)과 도넛 링(-7.2 mm)을 따로 잘라내세요."
       ]
     },
     {

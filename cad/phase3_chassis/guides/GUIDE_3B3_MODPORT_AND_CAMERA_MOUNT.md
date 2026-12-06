@@ -1,6 +1,6 @@
 # 레고 설명서 3B-3: `Noah-ModPort v1.0` 도킹면 · 전방 저상 `OAK-D Lite` 바이저
 
-목표: 중앙 스켈레톤 상판 브리지의 **`mount_top_front (+60.0, 0.0, +52.0) mm`** `Noah-ModPort v1.0` 도킹면(`80×80 mm`, `40×40 mm M4` 인서트 깊이 `≤ 6.0 mm`, 핀 `2× Ø5.0 mm @ (0, ±25 mm)`)과 전방 카본 스파인 끝단 저상 센서 바이저(`X ∈ [+228, +276] mm`, `front_camera_link @ +265.0 mm`)를 설계해 `Hip_AA ±45°` 롤·FOV 시야 간섭 `0건`을 달성합니다.
+목표: 중앙 스켈레톤 상판 브리지의 **`mount_top_front (+30.0, 0.0, +52.0) mm`** `Noah-ModPort v1.0` 도킹면(`80×80 mm`, `40×40 mm M4` 인서트 깊이 `≤ 6.0 mm`, 핀 `2× Ø5.0 mm @ (0, ±25 mm)`)과 전방 카본 스파인 끝단 저상 센서 바이저(`X ∈ [+228, +276] mm`, `front_camera_link @ +270.0 mm`)를 설계해 `Hip_AA ±45°` 롤·FOV 시야 간섭 `0건`을 달성합니다.
 
 > 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`modport_v1`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_3B1](GUIDE_3B1_CHASSIS_BULKHEADS.md) · [GUIDE_3B2](GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md)
 > **Zero-Wait**: 상부 확장 모듈 완성 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 `modport_top_deck_v10.step` 및 `OAK-D Lite` 외곽 더미로 FOV·간섭을 단독 검증할 수 있습니다.
@@ -9,7 +9,7 @@
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport_v1.xyz_m: [0.060, 0.0, 0.052]`, `front_camera_x: 0.265`, `bolt_spec: "M4_heat_set_max_depth_6mm"`, `dowel_pins: "2x_D5_H7"`
+1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport_v1.xyz_m: [0.030, 0.0, 0.052]`, `front_camera_x: 0.270`, `bolt_spec: "M4_heat_set_max_depth_6mm"`, `dowel_pins: "2x_D5_H7"`
 2. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§3` — 도킹면 치수·M4 깊이 규칙·FOV 계약
 3. 대상: `top_deck_modport.step` · `nose_oakd_mount.step`
 
@@ -19,14 +19,14 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 도킹면 위치 | `mount_top_front (+60.0, 0.0, +52.0) mm` (스켈레톤 상판 브리지) | `system_params.yaml` |
+| 도킹면 위치 | `mount_top_front (+30.0, 0.0, +52.0) mm` (스켈레톤 상판 브리지) | `system_params.yaml` |
 | 도킹면 규격 | `80×80 mm` + **`40×40 mm M4` 인서트** + **핀 `2× Ø5.0 mm @ (0, ±25 mm)`** | REP-103 호환·전신 모듈 표준 |
 | M4 볼트 깊이 | **관통 ≤ `6.0 mm`** (상판 하부 차폐벽과 함께 물리 보장) | 하부 전장 단락 방지 (불변 규칙) |
-| 전방 바이저 | `OAK-D Lite` 스텔스 바이저 (`+265.0 mm`), **상하 FOV `±38°`** 가림 `0건` | `Hip_AA ±45°` 롤 무간섭 (`10.5 mm` 여유) |
+| 전방 바이저 | `OAK-D Lite` 스텔스 바이저 (`+270.0 mm`), **상하 FOV `±38°`** 가림 `0건` | `Hip_AA ±45°` 롤 무간섭 (`10.5 mm` 여유) |
 
 1. **M4 깊이 규칙 원리**: 상판 하부에는 `RPi 5`·PDB·배선이 있습니다. 도킹 볼트가 너무 깊이 들어가면 하부 전장을 관통해 단락을 일으킴 — 인서트 깊이 + 상판 하부 차폐벽으로 `≤ 6.0 mm`를 구조적으로 강제합니다.
 2. **핀 정렬 원리**: `40×40 M4` 볼트는 체결만 담당, `2× Ø5.0` 핀이 전단 하중(전신 모듈 무게·충격)을 받습니다 — 핀 위치 `(0, ±25)` 오차는 조립 각도 오류로 직결되므로 치수 공차 `≤ ±0.05 mm` 관리.
-3. **FOV · 롤 무간섭 원리**: 저상 센서 바이저를 카본 스파인 최전방(`X ∈ [+228, +276] mm`, `front_camera_link @ +265.0 mm`)에 배치하면 전방 `Hip_AA ±45°` 동축 포드(`|X| ≤ 217.5 mm`) 앞에 `10.5 mm` 이상 이격이 확보되어 광학·기구 간섭이 원천 차단됩니다.
+3. **FOV · 롤 무간섭 원리**: 저상 센서 바이저를 카본 스파인 최전방(`X ∈ [+228, +276] mm`, `front_camera_link @ +270.0 mm`)에 배치하면 전방 `Hip_AA ±45°` 동축 포드(`|X| ≤ 217.5 mm`) 앞에 `10.5 mm` 이상 이격이 확보되어 광학·기구 간섭이 원천 차단됩니다.
 
 ---
 
@@ -40,7 +40,7 @@
 
 ### ② 전방 저상 바이저 마운트
 
-1. `X ∈ [+228, +276] mm` 카본 파이프 클램프형 에어로 바이저 하우징 — `OAK-D Lite` 외곽 스텁(`front_camera_link @ +265.0 mm`) 장착
+1. `X ∈ [+228, +276] mm` 카본 파이프 클램프형 에어로 바이저 하우징 — `OAK-D Lite` 외곽 스텁(`front_camera_link @ +270.0 mm`) 장착
 2. FOV 원뿔(`±38°`) 및 전방 `Hip_AA ±45°` 스윕(`|X| ≤ 217.5 mm`) 간섭 `0건` 확인
 
 ### ③ 간섭 체크
