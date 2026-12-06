@@ -3,6 +3,7 @@
 목표: `STS3215` / `Dynamixel` 시리얼 패킷용 **`NoahWristServoHardware`** `ros2_control` `SystemInterface`를 구현해 통신 타임아웃·토크 제한을 안전 계층에 포함시키고, 실물/시리얼 목(Mock) 서보 조인트 상태 읽기와 그리퍼 개폐 테스트를 통과합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_6A2_LOCAL_BUCK_AND_COLDSWAP.md](../../../../../cad/modules/guides/GUIDE_6A2_LOCAL_BUCK_AND_COLDSWAP.md) (전력 경로)
+> **Zero-Wait**: 실물 서보 없이도 가상 시리얼 포트(`socat` / `pty`) 기반 Mock 서보 응답기로 패킷 송수신과 타임아웃 토크 오프를 먼저 검증할 수 있습니다.
 
 ---
 
@@ -41,7 +42,7 @@
 ### ② 그리퍼 개폐 로직
 
 1. 개폐 한계: 물리 한계각 + 파지력 클램프 (`300 g` 대상물 기준)
-2.강성 전환: 파지 확인(부하 전류) 후 물림 방지
+2. 강성 전환: 파지 확인(부하 전류) 후 과도한 물림 방지
 
 ### ③ Mock/실물 검증
 
@@ -56,7 +57,7 @@
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): 실물/시리얼 목(Mock) 서보 조인트 상태 읽기 & 그리퍼 개폐 테스트 **PASS**.
-2. 검산 문제: E-Stop 발생 시 이 드라이버가 취해야 할 행동은? → `torque_enable = 0` 즉시 전이 + 오류 상태 발행 (본체 `VM` 차단과 동시에).
+2. 검산 문제: E-Stop 발생 시 이 드라이버가 취해야 할 행동은? → 물리 E-Stop 개방으로 `AUX_XT30` `24V VM`이 차단되면 로컬 서보 벅 전원이 즉시 내려가며(`AUX_USB`는 `Rail B`로 유지), 드라이버는 서보 무응답/저전압을 감지해 즉시 `torque_enable = 0` 상태로 안전 래치합니다.
 
 ---
 

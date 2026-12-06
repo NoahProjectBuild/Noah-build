@@ -3,6 +3,7 @@
 목표: 전방 노즈(`front_camera_link`, `X = +0.175 m`)의 **`OAK-D Lite` / `RealSense D435i`** 를 `Rail B` 전원형 USB 3.0 허브로 연결하고, `front_camera_link` 정적/동적 TF 캘리브레이션을 마쳐 포인트클라우드 `≥ 15 FPS` 안정 수신을 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§2.3` Rail B) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 로봇/카메라 조립 전에도 `noah_perception_nav` 내장 Mock `odom → base_link` 퍼블리셔와 MuJoCo 가상 뎁스 포인트클라우드로 TF 정합 및 스트림 레이트를 검증할 수 있습니다.
 
 ---
 

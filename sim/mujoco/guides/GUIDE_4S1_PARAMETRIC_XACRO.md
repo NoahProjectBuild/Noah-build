@@ -3,6 +3,7 @@
 목표: `contracts/system_params.yaml` 기하로 **`noah_description`** Xacro를 구성해 `L1=L2=0.160 m`, `d1=0.075 m`, `R_foot=0.014 m`, `mount_top_front`를 연동하고, `payload:=none | arm_5dof | turret` 3변형 모두 `check_urdf`·RViz2 오류 `0건`과 총질량 `≤ 5.65 kg`을 달성합니다.
 
 > 상위 레퍼런스: [../../../docs/SIM_4_MUJOCO_TWIN.md](../../../docs/SIM_4_MUJOCO_TWIN.md) (`§1~2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 CAD 메쉬(`STL/OBJ`)가 없어도 캡슐/실린더/박스 원시 도형 Xacro로 `check_urdf`·RViz2·총질량 검증을 즉시 완료할 수 있습니다.
 
 ---
 
@@ -59,7 +60,7 @@ PY
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): `check_urdf` 및 RViz2 전 `payload` 변형 검증 오류 **`0건`**, 총질량 `≤ 5.65 kg` (`none`) 일치.
-2. 검산 문제: 다리가 4개일 때 영점이 "수직 하향"이면 RViz에서 발끝의 초기 Z 좌표는? → 본체 원점 아래 `d1 + L1 + L2 + R_foot ≈ 0.075+0.160+0.160+0.014 = 0.409 m` — 이 값이 초기 CoM 높이 설정의 기준입니다.
+2. 검산 문제: 다리가 `0 rad` 수직 하향 자세일 때 발 구심 및 지면 접지점의 초기 Z·Y 좌표는? → 본체 원점 아래 수직 `Z`: 구심 `-(L1 + L2) = -0.320 m`, 발 패드 하단 `-(L1 + L2 + R_foot) = -(0.160 + 0.160 + 0.014) = -0.334 m` (수평 측방 `Y`는 `±(0.070 + 0.075) = ±0.145 m`) — 이 값이 초기 스폰 높이 설정의 기준입니다.
 
 ---
 

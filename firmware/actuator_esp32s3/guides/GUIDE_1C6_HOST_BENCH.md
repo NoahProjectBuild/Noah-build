@@ -2,6 +2,9 @@
 
 목표: C++로 완성한 MIT 8-Byte CAN 프로토콜([GUIDE_1C3](GUIDE_1C3_MIT_CAN.md))과 QDD 1축 동역학을 Python으로 옮겨, 실물 보드 없이 PC에서 폐루프 스텝 응답·백드라이브·워치독 시뮬레이션을 돌립니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) (`§5`) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 보드 없이 `pytest`와 `--interface virtual` 가상 시뮬레이터로 즉시 검증할 수 있습니다.
+
 ---
 
 ## 0단계: 파일 열기
@@ -104,3 +107,15 @@ def detect_special_frame(data: bytes) -> MITSpecialFrame | None:
    python software/leg_controller/bench_cli.py --interface virtual --mode sine --duration 1.0
    ```
    *(합격 기준: `3 passed` 및 사인파 추종 텔레메트리 출력)*
+
+---
+
+## 4단계: 자주 겪는 실수 & 안전/트러블슈팅
+
+> [!WARNING]
+>
+> | 증상 | 원인 | 해결 |
+> | :--- | :--- | :--- |
+> | `pack_mit_cmd` / `unpack_mit_cmd` 왕복 오차 초과 | Python 비트 시프트 우선순위 또는 `& 0xFF` 마스킹 누락 | C++ `1C-3` 코덱과 동일하게 `(v_int >> 4) & 0xFF` 형태 확인 |
+> | `virtual_actuator.py` 워치독 테스트 실패 | `self.last_cmd_time_s` 미갱신 또는 `0x04` fault nibble 누락 | 일반 프레임 수신 시 `last_cmd_time_s` 갱신, `200 ms` 초과 시 `passive_damp = True` + `fault_nibble \|= 0x04` |
+> | `step()` 시뮬레이션 수치 발산 | `dt_s` 과대 또는 토크 클램프(`tau_limit_nm`) 누락 | `tau_limit_nm` 및 전류 기반 토크 한계 이중 클램핑 적용 |

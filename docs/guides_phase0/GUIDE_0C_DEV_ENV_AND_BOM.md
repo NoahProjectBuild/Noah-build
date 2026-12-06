@@ -10,7 +10,7 @@
 ## 0단계: 작업 대상 확인
 
 1. 👉 [../../firmware/actuator_esp32s3/platformio.ini](../../firmware/actuator_esp32s3/platformio.ini) (`pioarduino` + SimpleFOC 의존성 확인)
-2. 👉 [../BOM_PHASE1_LEG.md](../BOM_PHASE1_LEG.md) §A~C 및 [../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md](../../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)
+2. 👉 [BOM_PHASE1_LEG.md](../BOM_PHASE1_LEG.md) §A~C 및 [ORDER_GUIDE_JLCPCB.md](../../hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md)
 3. **건드리지 않을 영역**: `platformio.ini`의 플랫폼 URL·`lib_deps`(SimpleFOC `^2.3.5`)는 재현성 검증을 위해 합의 없이 변경 금지
 
 ---
@@ -58,7 +58,7 @@ python -m pytest software/leg_controller/tests -v --collect-only
 [BOM_PHASE1_LEG.md](../BOM_PHASE1_LEG.md) §B의 LCSC ID 8종(`ESP32-S3-WROOM-1-N8 C2913198`, `DRV8323RSRGZR C545497`, `AON6262E C431185`, 션트 `C728298`, `MT6701CT-ACD-R C3202694`, `SN65HVD230DR C12084`, `XT30APB(2+2)-M C53065086`, `AP2112K-3.3 C51118`)을 JLCPCB 장바구니에 담고:
 
 1. `Extended` 부품 실시간 재고·수수료 재확인 (주문 직전 필수)
-2. §A 기구류(`5010 360KV` 후방 샤프트형, `6708-2RS ×2`, `MR105ZZ ×6`, `405-3M` 벨트+`20T/30T` 알루미늄 풀리) 수량 = **1호기 기준** 확인
+2. §A 기구류 수량 확인: **1호기 단품**(`5010 360KV` 후방 샤프트형 1개, `6708-2RS ×2`, `MR105ZZ ×6`)과 **다리 1세트**(`405-3M` 벨트+`20T/30T` 알루미늄 풀리, `MGN12H 500 mm` 지그) 구분 확인
 3. 필라멘트 소재: 기어/하우징 `PA6-CF`·`PETG-CF`·`ASA`만 — **`PLA` 금지** (내열 `80 °C` 이상), 발패드 `TPU 95A`
 
 ---

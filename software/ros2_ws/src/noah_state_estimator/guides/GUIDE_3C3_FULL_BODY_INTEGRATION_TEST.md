@@ -2,14 +2,15 @@
 
 목표: 기본 본체 총중량 **`≤ 5.65 kg`** 계측, 다리 데이지체인 전해캡·종단 검수, 스탠드 위 12축 호밍, 그리고 **실차 E-Stop 차단 시험**(`VBUS < 30.5 V` + RPi 5 전원·통신 무중단)까지 12-DOF 완성차 통합 검증 체크리스트를 수행합니다.
 
-> 상위 계약: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) (`curb_weight`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§2`) · [../../../../../SECURITY.md](../../../../../SECURITY.md) · 트랙 목차: [README.md](README.md)
+> 상위 계약: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) (`mass_budget_kg`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§2`) · [../../../../../SECURITY.md](../../../../../SECURITY.md) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 본체 최종 결합 전 스탠드 거치 상태나 `noah_mujoco_sim` 트윈에서 E-Stop 차단·워치독·호밍 시퀀스를 사전 리허설할 수 있습니다.
 > 선행: [GUIDE_3C1](GUIDE_3C1_RPI5_RT_AND_5CAN.md) · [GUIDE_3C2](GUIDE_3C2_IMU_CONTACT_ESTIMATOR.md) · 하드웨어: [hardware/pdb_estop_3/guides/README.md](../../../../../hardware/pdb_estop_3/guides/README.md)
 
 ---
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../../../contracts/system_params.yaml)** `curb_weight` — 기본 본체 공차중량 한도 `5.65 kg` (nominal `5.49` LiPo / `5.56` 21700)
+1. 👉 **[system_params.yaml](../../../../../contracts/system_params.yaml)** `mass_budget_kg` — 기본 본체 공차중량 한도 `5.65 kg` (nominal `5.49` LiPo / `5.56` 21700)
 2. 👉 **[SECURITY.md](../../../../../SECURITY.md)** — 전압·열·워치독 불변 안전 정책
 3. 대상: 완성차 통합 체크리스트 (아래 2단계 표)
 
@@ -24,8 +25,8 @@
 | 데이지체인 검수 | 보드별 `100~220 µF` 전해캡 + 말단 `R17` `120 Ω` 종단 | ICD §2 |
 | E-Stop 합격 기준 | 초퍼 작동 **`VBUS < 30.5 V`** + `RPi 5` 전원·통신 무중단 | SECURITY.md |
 
-1. **중량 예산 등성**: 프레임+아비오닉스+배터리+하네스(`≤ 5.65 kg` 총한도) − 액추에이터 12개(`3.66 kg`) = 구조·전장 예산 — 3B 질량 목표(`~320 g` 프레임 등)와 일치하는지 조립 후 실측으로 확인합니다.
-2. **E-Stop 시험 원리**: 스탠드에서 다리를 걸고 의도적으로 보행 중단을 유발(급정지 커맨드)하면 모터가 회생 mode로 들어갑니다 — 이때 PDB 초퍼가 버스를 클램프(절연 방전)하는지, 동시에 RPi 5 로그·텔레메트리가 유지되는지 계측합니다.
+1. **중량 예산 등식**: 프레임+아비오닉스+배터리+하네스(`≤ 5.65 kg` 총한도) − 액추에이터 12개(`3.66 kg`) = 구조·전장 예산 — 3B 질량 목표(`~320 g` 프레임 등)와 일치하는지 조립 후 실측으로 확인합니다.
+2. **E-Stop 시험 원리**: 스탠드에서 다리를 걸고 의도적으로 보행 중단을 유발(급정지 커맨드)하면 모터가 회생 제동 상태로 들어갑니다 — 이때 PDB 초퍼가 버스를 클램프(에너지 방전)하는지, 동시에 RPi 5 로그·텔레메트리가 유지되는지 계측합니다.
 3. **초퍼 선행 원칙**: 초퍼 미검증(`3A-2` 벤치 PASS) 상태에서는 절대 실차 낙하/급정지 시험을 진행하지 않습니다.
 
 ---

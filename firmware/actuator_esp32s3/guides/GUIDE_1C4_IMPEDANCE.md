@@ -2,6 +2,9 @@
 
 목표: 5010 모터 로터 각도와 `7.0:1` 헤링본 유성감속기 출력 관절 각도를 변환하고, MIT 임피던스 법칙과 과열 보호(열 디레이팅)를 구현합니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) (`§1, §3`) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 보드 없이 호스트 자가 채점기(`grade.ps1 4`)로 즉시 검증할 수 있습니다.
+
 ---
 
 ## 0단계: 파일 열기
@@ -45,7 +48,7 @@ inline MITCommand make_bumpless_hold_command(float current_q_rad) {
 ```
 
 ### ②~⑤ 18~39번 줄: `JointKinematics` 좌표/토크 변환 4형제
-* 감속비 `gear_ratio = 6.0`, 효율 `efficiency = 0.88`, 토크 상수 `kt_nm_per_a = 0.025`, 부호 `rotor_sign = ±1.0`.
+* 스타터 헤더 기본값 `gear_ratio = 6.0f` *(호스트 채점 호환; 프로덕션 `1C-0`은 `kDefaultGearRatio = 7.0f` 주입)*, 효율 `efficiency = 0.88`, 토크 상수 `kt_nm_per_a = 0.025`, 부호 `rotor_sign = ±1.0`.
 ```cpp
     float rotor_to_joint_pos(float rotor_rad) const {
         return ((rotor_rad - ___) * rotor_sign) / ___;  // 0점 오프셋 빼고 감속비로 나누기
@@ -118,3 +121,15 @@ inline ImpedanceOutput compute_mit_impedance(
    .\firmware\actuator_esp32s3\grade.ps1 4
    ```
    *(합격 기준: `[PASS] Stage 1C-4 (17/17)`)*
+
+---
+
+## 4단계: 자주 겪는 실수 & 안전/트러블슈팅
+
+> [!WARNING]
+>
+> | 증상 | 원인 | 해결 |
+> | :--- | :--- | :--- |
+> | 아밍(`0xFC`) 직후 모터가 `0 rad` 원점으로 강하게 튕김 | `make_bumpless_hold_command`에서 `p_des = 0.0f` 또는 `kp > 0` 유지 | `p_des = current_q_rad`, `kp = kd = t_ff = 0.0f` 설정 확인 |
+> | `75~90 °C` 열 디레이팅 구간에서 전류 제한이 음수로 뒤집힘 | `std::clamp(thermal_scale, 0.0f, 1.0f)` 또는 `std::isnan` 방어 누락 | `temp_c >= 90.0f` 시 `0.0f`, `NaN` 시 `1.0f` 반환 |
+> | `joint_torque_to_iq` 0 나눗셈 발생 | `kt * gear_ratio * efficiency <= 0` 체크 누락 | `denom <= 0.0f` 가드 유지 (`1C-0` 프로덕션 `7.0:1`에서도 동일 적용) |

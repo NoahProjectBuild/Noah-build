@@ -3,6 +3,7 @@
 목표: **Raspberry Pi 5 (`Ubuntu 24.04` + `PREEMPT_RT`)** 에 `MCP2518FD` SPI/PCIe HAT 또는 USB 2.0 HS 멀티채널 CAN으로 `can0~can4` 버스를 구성하고, 12축 동시 `1 kHz` 지터 `< 0.25 ms`를 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§3` 호스트 어댑터) · [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 12축 실물 로봇 조립 전에도 `RPi 5` + `MCP2518FD` 루프백 또는 `vcan0~4` 환경에서 `cyclictest` 및 udev/CAN 버스 구성을 먼저 검증할 수 있습니다.
 
 ---
 

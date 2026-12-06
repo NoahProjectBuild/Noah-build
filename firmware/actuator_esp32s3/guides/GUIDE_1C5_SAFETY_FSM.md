@@ -2,6 +2,9 @@
 
 목표: 24V 과전압·저전압, MOSFET 과열, 엔코더 이상, 그리고 CAN 통신 두절 시 로봇 다리가 갑자기 꺾이거나 보드가 타지 않도록 결정론적 안전 상태머신(FSM)을 완성합니다.
 
+> 상위 레퍼런스: [../../../docs/FIRMWARE_1C_ACTUATOR.md](../../../docs/FIRMWARE_1C_ACTUATOR.md) (`§3`) · [../../../SECURITY.md](../../../SECURITY.md) (`§2`) · 트랙 목차: [README.md](README.md)
+> **Zero-Wait**: 실물 보드 없이 호스트 자가 채점기(`grade.ps1 5`)로 즉시 검증할 수 있습니다.
+
 ---
 
 ## 0단계: 파일 열기
@@ -143,3 +146,15 @@ USB-C만 꽂았을 때(`VBUS < 6 V`)는 폴트를 띄우지 않고 무장(`Arm`)
    .\firmware\actuator_esp32s3\grade.ps1 5
    ```
    *(합격 기준: `[PASS] Stage 1C-5 (17/17)`)*
+
+---
+
+## 4단계: 자주 겪는 실수 & 안전/트러블슈팅
+
+> [!WARNING]
+>
+> | 증상 | 원인 | 해결 |
+> | :--- | :--- | :--- |
+> | USB-C `5V`만 꽂은 상태에서 아밍(`0xFC`)이 허용됨 | `VBUS < 6 V` 아밍 차단 조건 누락 | `request_arm`에서 `tel.vbus_v < cfg_.vbus_min_v` 시 즉시 거부 ([SECURITY.md](../../../SECURITY.md) §2) |
+> | CAN 통신 끊김 후 `kPassiveDamp`에서 `kDisarmed`로 안 넘어감 | `damp_enter_ms_` 타임아웃(`200 ms`) 경과 비교 누락 | `now_ms - damp_enter_ms_ >= cfg_.passive_damp_ms` 조건 확인 |
+> | 폴트 해제(`0xFB`) 시 고장 원인이 남았는데도 바로 풀림 | `fault_latched` 원인(`VBUS > 30.5 V`, `temp >= 90 °C`, `nFAULT`) 잔존 확인 누락 | 현재 텔레메트리가 모두 정상 범위일 때만 `kDisarmed` 복귀 허용 |

@@ -33,15 +33,16 @@
 
 ### ① Stage 1 — 무부하 하드웨어 체크 (`stage1_board_check`)
 
-* USB-C 단독 전원(VM 미인가)으로 부팅 → `regs` 명령으로 `DRV8323` 레지스터 리드백.
-* **합격 기준**: `DRV8323 R6 = 0x243` 리드백 (`VREF_DIV=1`, CSA `10 V/V`), `MT6701` CRC-6 오류 카운트 0, nFAULT 비활성.
-* 실패 시: `R6`가 다르면 SPI 배선(`MOSI=38, MISO=39, SCLK=40, CS=41`)과 CS 폴라리티 확인.
+* **1-A (`USB-C` 단독 전원, `24V VM` 미인가)**: `+5V/+3.3V` 단락 없음 확인 후 부팅. `MT6701` CRC-6 오류 카운트 `0`, 자석 세기 `NORM`, `NTC ≈ 25 °C`, `VBUS ≈ 0 V`를 확인합니다. *(주의: `DRV8323RS`는 `VM` 전원으로 동작하므로 `USB-C` 단독 상태에서는 `regs` 리드백이 되지 않습니다.)*
+* **1-B (`24V` 전류제한 PSU `0.3~0.5 A` + `100~220 µF` 전해캡 인가)**: 6-PWM 핀이 LOW로 고정된 상태에서 `VBUS ≈ 24.0 V`를 확인한 뒤 CLI `drv on` → `regs`로 `DRV8323` 레지스터를 리드백합니다.
+* **합격 기준**: `DRV8323 R6 = 0x243` 리드백 (`VREF_DIV=1`, CSA `10 V/V`), `MT6701` CRC-6 오류 카운트 `0`, `nFAULT=1` (비활성).
+* 실패 시: `R6`가 다르면 SPI 배선(`MOSI=38, MISO=39, SCLK=40, CS=41`)과 `EN=42`·`VM` 인가 여부를 확인합니다.
 
-### ② Stage 2 — 오픈루프 spin (`stage2_openloop`)
+### ② Stage 2 — 오픈루프 회전 시험 (`stage2_openloop`)
 
 * VM 인가(`24 V`, PSU 제한 **`1.5 A`**), 모터 무부하. CLI로 저전압 오픈루프 구동.
 * **합격 기준**: 6상 PWM 정상, 소음·진동 동등, 전류 제한에 걸리지 않음.
-* 실패 시: 상 순서 오류(모터가 진동만 함) → 임의 상 2 swap 후 재시험.
+* 실패 시: 상 순서 오류(모터가 진동만 함) → 임의의 두 상 배선(예: `SHA↔SHB`)을 맞바꿔(swap) 재시험.
 
 ### ③ Stage 3 — 전류센스 영점 · FOC 정렬 (`stage3_current_sense`)
 
@@ -71,7 +72,7 @@
 | DRV8323 레지스터 | Stage 1 CLI `regs` | `R6 = 0x243` |
 | CAN 손실률 | 호스트 스니퍼 로그 | `< 0.05%` @ `1 kHz`, 10분 |
 | MOSFET 온도 | 열카메라/열전대 | 연속 `10 A` 5분 `< 75 °C` |
-| 워치독 | CLI `disarm` 후 타이머 | `200 ms` 내 차단 |
+| 워치독 | `ARMED_MIT (0xFC)` 상태에서 `1 kHz` CAN 송신 중단 | `200 ms` 시점 `kPassiveDamp` → 추가 `200 ms` 후 `kDisarmed` 자동 전환 |
 | 엔코더 | CLI `enc` | CRC 오류 0, 에어갭 `0.8 ± 0.3 mm` |
 
 측정 결과를 PR/이슈에 표로 기록해 [ROADMAP.md](../../../docs/ROADMAP.md)의 Phase 1C 게이트 판정에 기여하세요.
@@ -87,7 +88,7 @@
 > | 전원 인가 즉시 PSU 제한 걸림 | 상 단락/게이트 드라이브 고장 | 즉시 전원 차단, Stage 1 `regs`부터 재진행 |
 > | `MT6701` CRC 오류 다수 | 자석 에어갭 이탈/축방향 착자 | 에어갭 `0.8 ± 0.3 mm` 재조정, 직경착자 확인 |
 > | 열시험 중 `OTP` trip | 디레이팅 미적용 고부하 | `75 °C`에서 시험 중단, 쿨다운 후 전류 재조정 |
-> | CAN 전체bus 마비 | 종단저항 누락/이중 | bus 양 끝 `120 Ω`만 유지 ([icd_electrical_can.md](../../../contracts/icd_electrical_can.md)) |
+> | CAN 전체 버스 마비 | 종단저항 누락/이중 | 버스 양 끝 `120 Ω`만 유지 ([icd_electrical_can.md](../../../contracts/icd_electrical_can.md)) |
 > | 브링업 중 보드 소손 | PSU 전류 제한 없이 VM 인가 | **절대 금지** — 항상 CC 모드, 단계별 제한 상향만 |
 
 * **고출력 단계 무단 진입 금지**: Stage 4 완료(백드라이브·토크 검증) 전에 본체 통합(Phase 3) 부하를 걸지 마세요. ([../../../AGENTS.md](../../../AGENTS.md) §3, [../../../SECURITY.md](../../../SECURITY.md))

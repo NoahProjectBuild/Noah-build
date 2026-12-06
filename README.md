@@ -35,7 +35,7 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
    ```powershell
    .\firmware\actuator_esp32s3\grade.ps1 0
    ```
-2. [firmware/actuator_esp32s3/guides/README.md](firmware/actuator_esp32s3/guides/README.md)의 **1C-1 ~ 1C-6** 가이드를 따라 구현 후 채점합니다:
+2. [firmware/actuator_esp32s3/guides/README.md](firmware/actuator_esp32s3/guides/README.md)의 **1C-0 ~ 1C-7** 가이드를 따라 학습·구현 후 채점합니다(`1C-0` 공용 인프라 해설, `1C-7` 실물 5단계 브링업 포함):
    * `1C-1` 아날로그 센서(`VBUS`, `NTC`, 션트 전류): `.\firmware\actuator_esp32s3\grade.ps1 1`
    * `1C-2` SPI 프로토콜(`DRV8323RS`, `MT6701` CRC-6): `.\firmware\actuator_esp32s3\grade.ps1 2`
    * `1C-3` MIT-CAN 8바이트 코덱: `.\firmware\actuator_esp32s3\grade.ps1 3`
@@ -80,6 +80,6 @@ MIT Mini Cheetah 아키텍처에서 출발해 **단품 QDD 액추에이터(Phase
 | [hardware/easyeda/](hardware/easyeda/README.md) · [hardware/jlcpcb/](hardware/jlcpcb/ORDER_GUIDE_JLCPCB.md) | `Board1 v1.0` 설계 가이드 목차(`GUIDE_1A1~1A5`), Direct Bridge 확장, JLCPCB 발주 패키지 |
 | [hardware/pdb_estop_3/](hardware/pdb_estop_3/README.md) | `[Track 3-HW]` 6S `5-Branch` 회생 브레이크 클램프 안전 배전·듀얼 5V 보드 |
 | [cad/envelopes/](cad/envelopes/README.md) ~ [cad/modules/](cad/modules/README.md) | `[Track 1B / 2 / 3 / 6-CAD]` 액추에이터, 다리·수직 지그, 몸통(`ModPort`), 상판 로봇팔 모듈 CAD |
-| [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C1~1C6` |
+| [firmware/actuator_esp32s3/](firmware/actuator_esp32s3/platformio.ini) | `[Track 1C]` ESP32-S3 SimpleFOC + MIT-CAN 펌웨어, `grade.ps1`, `GUIDE_1C0~1C7` |
 | [software/leg_controller/](software/leg_controller/bench_cli.py) | `[Track 1C-6]` 단품 액추에이터 MIT-CAN 벤치 CLI 및 학습용 스타터 키트 |
 | [software/ros2_ws/](software/ros2_ws/README.md) · [sim/mujoco/](sim/mujoco/README.md) | `[Track 2B ~ 6-SW]` **ROS 2 Jazzy (`ros2_control`)** 8개 표준 패키지 및 MuJoCo 3.x 디지털 트윈 |

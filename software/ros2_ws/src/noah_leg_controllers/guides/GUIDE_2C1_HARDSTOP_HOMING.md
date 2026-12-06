@@ -23,7 +23,7 @@
 | 토크 클램프 | `\|τ\| ≤ 0.80 Nm` 초과 시 즉시 `DISARM` | 기구 파손 방지 (불변식) |
 | 크리프 속도 | `0.50 rad/s` (약 `28.6 °/s`) | 저속 접촉으로 충격 최소화 |
 | 스톨 판정 | `20 Hz` LPF 통과 속도 `\|dq_filt\| < 0.05 rad/s`가 **`300 ms`** 유지 | 순간 멈춤과 스톨 접촉을 구분 |
-| 원점 정의 | 각 스톨 위치 = `0 rad` 오프셋 기준점 | 이후 절대 각도 = 엔코더 + 스톨 오프셋 |
+| 원점 정의 | 스톨 위치 = `q_hardstop` (`-155°/-60°/±45°`) 기준 오프셋 확정 | `q_offset = q_hardstop - q_raw_stall` → `0 rad` = 수직 하향 |
 
 1. **순차 원리**: 무릎을 먼저 `-155°` 스톨에 붙이면 정강이-허벅지 형상이 고정되어, `Hip_FE -60°`와 `Hip_AA ±45°` 스톨 접촉 판정이 안정적입니다. 역순으로 하면 링크가 겹쳐 스톨에 도달할 수 없습니다.
 2. **스톨 감지 원리**: 크리프 중 스톨에 닿으면 속도가 `0`으로 수렴합니다. `20 Hz` LPF로 스파이크를 걸러 `|dq_filt| < 0.05 rad/s`가 `300 ms` 유지될 때만 "도착"으로 판정 — 벨트 탄성 진동으로 인한 오검출을 막습니다.
@@ -42,9 +42,9 @@ HomingState HomingStateMachine::step(const JointState &q, const JointState &dq,
                                      double dt) {
   switch (state_) {
     case HomingState::KNEE: {
-      // 1) 크리프: position_ = -155° 방향 0.50 rad/s
+      // 1) 크리프: position_ = q_hardstop 방향 (-155°/-60°/±45°) 0.50 rad/s
       // 2) LPF: dq_filt = lpf(dq, 20 Hz)
-      // 3) if (|dq_filt| < 0.05 && stalled_for_ms >= 300) -> HIP_FE
+      // 3) if (|dq_filt| < 0.05 && stalled_for_ms >= 300) -> q_offset = q_hardstop - q_raw; HIP_FE
       // 4) if (|tau_meas| > 0.80) -> FAULT (DISARM)
       break;
     }
@@ -59,7 +59,7 @@ HomingState HomingStateMachine::step(const JointState &q, const JointState &dq,
 ### ② 시뮬레이션 검증 (`vcan`/MuJoCo)
 
 1. 데몬(`2B-1`)에서 스톨을 `-155°/-60°/±45°`에 물림 모델로 재현 (스톨 위치에서 속도 강제 수렴)
-2. 호밍 시작 → 3개 순차 전이 → `DONE`까지 시간 측정 (기대값: 각 축 스톨까지 크리프 시간 + `300 ms`)dwell)
+2. 호밍 시작 → 3개 순차 전이 → `DONE`까지 시간 측정 (기대값: 각 축 스톨까지 크리프 시간 + `300 ms` dwell)
 3. 토크 클램프 주입 테스트: 스톨 전 `τ = 1.0 Nm` 주입 → `FAULT` 전이 확인
 
 ### ③ 정밀도 검증 (실물 지그 조립 후)

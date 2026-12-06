@@ -2,7 +2,7 @@
 
 목표: **`350.0 × 140.0 mm`** 본체 프레임에 4다리 `Hip_AA` 축 중심을 `(±175.0, ±70.0, 0.0) mm`로 배치하고, 코너 격벽에 액추에이터 스테이터 mounting 패턴 `6× M3 @ PCD Ø76.0 mm`를 직접 살려 `PA6-CF` 리브 보강 설계를 완료합니다.
 
-> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`kinematics`) · 트랙 목차: [README.md](README.md)
+> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§2`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`geometry_m`) · 트랙 목차: [README.md](README.md)
 > Zero-Wait 스텁: [../../../cad/envelopes/README.md](../../../cad/envelopes/README.md) — 액추에이터 더미 `Ø85 × 68 mm` 사용 가능
 
 ---
@@ -10,7 +10,7 @@
 ## 0단계: 파일 열기
 
 1. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§2` — 본체 골격·격벽 계약
-2. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `x_hip_front_mm = 175.0`, `y_hip_mm = 70.0`
+2. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `body_length_hip_to_hip: 0.350` (`±175.0 mm`), `body_width_hip_aa: 0.140` (`±70.0 mm`)
 3. 대상: `cad/phase3_chassis/` — `chassis_main_frame.step` · `corner_bulkheads.step`
 
 ---
@@ -36,7 +36,7 @@
 
 1. `350 × 140 mm` 외곽 스케치 → 코너 `(±175, ±70)`에 축 중심 마커
 2. 상/하 쉘 분리 모델링 — 결합 볼트는 코너 격벽에 배치(내부 전장 간섭 회피)
-3. 각 코너 격벽에 `PCD Ø76.0` 원 + `6× M3` 홀 패턴(액추에이터 `30°+60°k` 위상과 정렬)
+3. 각 코너 격벽에 `PCD Ø76.0` 원 + `6× M3` 홀 패턴(`0°, 60°, 120°, 180°, 240°, 300°` 위상 정렬)
 
 ### ② 리브 보강
 
@@ -53,7 +53,7 @@
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): 4다리 `Hip_AA (±45°)` & 내부 보스 간섭 **`0건`**, 프레임 질량 `~320 g` 이내.
-2. 검산 문제: 격벽에 `PCD Ø76.0` 패턴을 직결할 때 액추에이터 출력측 파일럿 보스 `Ø20×2`는 어느 쪽에 남는가? → 출력측(아래) — 격벽은 스테이터측만 지지하고 출력 간섭은 3B의 하부 공간 설계로 관리.
+2. 검산 문제: 격벽에 `PCD Ø76.0` 패턴을 직결할 때 액추에이터 출력측 파일럿 보스 `Ø20×2`는 어느 쪽에 남는가? → `Hip_AA` 회전축(`+X` 수평 전후축) 기준 **전/후방 외측(`Hip` 브래킷 결합면)** 이며, 격벽은 스테이터 측만 지지합니다.
 
 ---
 

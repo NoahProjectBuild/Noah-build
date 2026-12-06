@@ -3,6 +3,7 @@
 목표: `noah_perception_nav`의 `local_planner_node`로 장애물 **`≥ 0.4 m` 전 정지/우회**·웨이포인트·사람 추종을 구현하고, `/cmd_vel` (`TwistStamped`, `50 Hz`, `RELIABLE`) 발행과 온보드 **`≥ 15 FPS` 비전 + `1 kHz` 제어** 동시 구동에서 스로틀링 `0회`·실내 **`20 m` 무충돌 완주**를 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_5B_ELEVATION_AND_COSTMAP.md](GUIDE_5B_ELEVATION_AND_COSTMAP.md)
+> **Zero-Wait**: 실물 본체 없이도 내장 Mock `odom → base_link` 퍼블리셔와 MuJoCo 트윈 장애물 씬으로 `≥ 0.4 m` 정지·우회·코어 격리를 즉시 검증할 수 있습니다.
 
 ---
 
@@ -24,7 +25,7 @@
 | CPU 격리 | `taskset`/RT 코어 분리 (비전 vs `1 kHz` 제어) | 지터 `< 0.25 ms` 보존 |
 | 동시 구동 | 비전 `≥ 15 FPS` + 제어 `1 kHz` 스로틀링 `0회` | DoD |
 
-1. **정지/우회 원리**: 코스트맵 전방 회랑(로봇 폭 + 안전 마진)이 장애물과 만나면 속도를 0으로 수렴시키고, 좌/우 코스트 비율로 우회 방향을 고릅니다 — `0.4 m`는 4족 정지 거드(감속 능력) 기준의 안전 마진입니다.
+1. **정지/우회 원리**: 코스트맵 전방 회랑(로봇 폭 + 안전 마진)이 장애물과 만나면 속도를 0으로 수렴시키고, 좌/우 코스트 비율로 우회 방향을 고릅니다 — `0.4 m`는 `0.6 m/s` 보행 시 감속·제동 거리를 수용하는 최소 안전 마진입니다($d_{\text{stop}} = v^2/(2a) \approx 0.6^2/(2\times 1.5) = 0.12\text{ m}$ + 인지 지연 여유).
 2. **TwistStamped 원리**: 순수 `Twist`는 헤더(시간/프레임)가 없어 지연 판별이 불가능합니다 — `50 Hz RELIABLE` + 스탬프 조합이 QoS 계약입니다.
 3. **코어 격리 원리**: 비전 추론은 burst형 연산, 보행 제어는 `1 kHz` 주기 연산입니다. 같은 코어에 두면 비전 burst가 제어 tick을 밀므로, `taskset`으로 코어를 나누고 RT 우선순위를 제어 측에 둡니다.
 

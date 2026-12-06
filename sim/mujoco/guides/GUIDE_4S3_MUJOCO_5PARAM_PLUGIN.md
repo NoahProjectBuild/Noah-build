@@ -2,13 +2,14 @@
 
 목표: 커스텀 `mujoco_ros2_control` 플러그인으로 5-파라미터(`position, velocity, effort, stiffness, damping`) 인터페이스를 노출하고, 매 물리 스텝(`dt = 0.0005 ~ 0.001 s`)마다 $\tau = \text{clamp}(K_p(q_d-q) + K_d(\dot{q}_d-\dot{q}) + \tau_{ff}, \pm\tau_{max})$를 직접 연산해 `noah_hardware`와 토픽/인터페이스 100% 동일한 트윈을 완성합니다.
 
-> 상위 레퍼런스: [../../../docs/SIM_4_MUJOCO_TWIN.md](../../../docs/SIM_4_MUJOCO_TWIN.md) (`§2~3`) · [../../../contracts/icd_ros2_interfaces.md](../../../contracts/icd_ros2_interfaces.md) (`§1`) · 선행: [GUIDE_4S2_URDF_TO_MJCF_SYNC.md](GUIDE_4S2_URDF_TO_MJCF_SYNC.md)
+> 상위 레퍼런스: [../../../docs/SIM_4_MUJOCO_TWIN.md](../../../docs/SIM_4_MUJOCO_TWIN.md) (`§2~3`) · [../../../contracts/icd_ros2_interfaces.md](../../../contracts/icd_ros2_interfaces.md) (`§2`) · 선행: [GUIDE_4S2_URDF_TO_MJCF_SYNC.md](GUIDE_4S2_URDF_TO_MJCF_SYNC.md)
+> **Zero-Wait**: 실물 로봇 없이도 `noah_mujoco_sim` 플러그인과 `noah_leg_controllers`를 `ros2_control`로 직결해 12축 정적 기립과 외란 감쇠를 검증할 수 있습니다.
 
 ---
 
 ## 0단계: 파일 열기
 
-1. 👉 **[icd_ros2_interfaces.md](../../../contracts/icd_ros2_interfaces.md)** `§1` — 5-파라미터 인터페이스 표 (`<joint>/stiffness`, `<joint>/damping` 등)
+1. 👉 **[icd_ros2_interfaces.md](../../../contracts/icd_ros2_interfaces.md)** `§2` — 5-파라미터 인터페이스 표 (`<joint>/stiffness`, `<joint>/damping` 등)
 2. 👉 **[SIM_4_MUJOCO_TWIN.md](../../../docs/SIM_4_MUJOCO_TWIN.md)** `§3` — 인터페이스 동일성 불변 규칙
 3. 대상: `software/ros2_ws/src/noah_mujoco_sim/` — 플러그인 소스
 
@@ -18,10 +19,10 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 인터페이스 | 5-파라미터: `position, velocity, effort, stiffness, damping` | ICD §1 |
+| 인터페이스 | 5-파라미터: `position, velocity, effort, stiffness, damping` | ICD §2 |
 | 임피던스 법칙 | $\tau = \text{clamp}(K_p(q_d-q) + K_d(\dot{q}_d-\dot{q}) + \tau_{ff}, \pm\tau_{max})$ | 매 스텝 직접 연산 |
 | 물리 스텝 | `dt = 0.0005 ~ 0.001 s` | 5-파라미터 등가성 |
-| 토크 한도 | 축별 `±τ_max` (무릎은 호스트 `1.5:1` 스케일링 후) | ICD |
+| 토크 한도 | 축별 `±τ_max` (`Hip ±3.85 Nm`, `Knee ±5.49 Nm`, `10.5:1` 조인트 공간) | `system_params.yaml` |
 | 안전 초기값 | `kd = 0.35`, `kp = 0` (Bumpless 전환) | ICD 안전 초기화 |
 
 1. **임피던스 원리**: 위치 오차를 spring(`Kp`), 속도 오차를 damper(`Kd`)로 바꾸고 피드포워드(`τ_ff`)를 더해 토크를 만듭니다 — 지면 충돌 시 발산하지 않고 에너지를 흡수하는 것이 임피던스 제어의 핵심입니다.
@@ -46,7 +47,7 @@ for (int i = 0; i < kNumJoints; ++i) {
 
 ### ② ROS 2 인터페이스 매핑
 
-1. `<joint>/stiffness`·`<joint>/damping`·`position`·`velocity`·`effort` 토픽을 `noah_hardware`와 동일 이름·동일 타입으로 노출
+1. `<joint>/stiffness`·`<joint>/damping`·`position`·`velocity`·`effort` `CommandInterface` 핸들을 `noah_hardware`와 동일 이름·동일 단위로 노출 (`export_command_interfaces` / `export_state_interfaces`)
 2. Bumpless 전환: 시작 시 `kd = 0.35`, `kp = 0`에서 커맨드 수신 후 점진 상승
 
 ### ③ 정적 기립 테스트
@@ -60,7 +61,7 @@ for (int i = 0; i < kNumJoints; ++i) {
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): `noah_hardware`와 토픽/인터페이스 **100% 동일**, 12축 정적 기립 테스트 **PASS**.
-2. 검산 문제: `Kp = 50`, 위치 오차 `0.02 rad`일 때 스프링 토크는? → `τ = 50 × 0.02 = 1.0 N·m` — 무릎 축은 호스트 `×1.5` 스케일링 전 보드 기준으로 계산됨을 주의.
+2. 검산 문제: `Kp = 50`, 위치 오차 `0.02 rad`일 때 스프링 토크는? → `τ = 50 × 0.02 = 1.0 N·m` — `noah_mujoco_sim`의 MJCF 관절은 이미 `10.5:1` 조인트 공간(`armature=0.00309`, `±5.49 Nm`)이므로 플러그인 내부에서 `1.5:1` 스케일링을 중복 적용하지 않습니다.
 
 ---
 

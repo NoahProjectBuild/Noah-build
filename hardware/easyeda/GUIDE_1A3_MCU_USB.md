@@ -4,7 +4,8 @@
 단축키는 [GUIDE_1A1_POWER.md](GUIDE_1A1_POWER.md)의 표와 같습니다. 미연결 핀은 도구 모음의 `X`(No-Connect) 표시를 붙입니다.
 
 > [!IMPORTANT]
-> 핀 번호는 웹 검색(ESP32-S3-WROOM-1 데이터시트 요약)에서 얻었습니다. 심볼을 놓은 뒤 **핀 이름(IOxx)**을 기준으로 연결하고, 번호는 데이터시트와 대조하세요.
+> 핀 번호는 ESP32-S3-WROOM-1 데이터시트 기준입니다. 심볼을 놓은 뒤 **핀 이름(IOxx)**을 기준으로 연결하고, 번호는 데이터시트와 대조하세요.
+> 4층 PCB 라우팅 최적화 과정에서 초기 초안(`PINMAP_DRAFT`) 대비 **`STAT_LED = IO14`**, **`ENC_CS = IO21`** 로 두 핀이 교차 확정되었으니(`AGENTS.md` §4.1) 반드시 아래 확정 표를 따르세요.
 
 ## 1. 부품 상자
 
@@ -39,13 +40,13 @@
 | IO5 | `VBUS_SENSE` | IO18 | `CAN_RX` |
 | IO6 | `NTC_TEMP` | IO19 | `USB_D-` |
 | IO7 | `INHA` | IO20 | `USB_D+` |
-| IO8 | `INLA` | IO21 | `STAT_LED` |
+| IO8 | `INLA` | IO21 | `ENC_CS` |
 | IO9 | `INHB` | IO0 | `BOOT` |
 | IO10 | `INLB` | IO38 | `DRV_MOSI` |
 | IO11 | `INHC` | IO39 | `DRV_MISO` |
 | IO12 | `ENC_CLK` | IO40 | `DRV_SCLK` |
 | IO13 | `ENC_MISO` | IO41 | `DRV_CS` |
-| IO14 | `ENC_CS` | IO42 | `DRV_ENABLE` |
+| IO14 | `STAT_LED` | IO42 | `DRV_ENABLE` |
 
 - 쓰지 않는 핀에는 `X`: IO3, IO45, IO46, IO47, IO48, IO35, IO36, IO37, RXD0(IO44), TXD0(IO43).
 - `ENC_*`, `CAN_*`는 다음 블록(1A-4)에서 엔코더와 CAN 트랜시버에 연결됩니다.

@@ -2,13 +2,14 @@
 
 목표: 상판 **`mount_top_front (+95.0, 0.0, +52.0) mm`** 의 `Noah-ModPort v1.0` 도킹면(`80×80 mm`, `40×40 mm M4` 인서트 깊이 `≤ 6.0 mm`, 핀 `2× Ø5.0 mm @ (0, ±25 mm)`)과 전방 `OAK-D Lite` 마운트(`+175 mm`)를 설계해 `Hip_AA`·FOV 시야 간섭 `0건`을 달성합니다.
 
-> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`mounts`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_3B1](GUIDE_3B1_CHASSIS_BULKHEADS.md) · [GUIDE_3B2](GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md)
+> 상위 경계 계약: [../../../contracts/icd_mechanical.md](../../../contracts/icd_mechanical.md) (`§3`) · [../../../contracts/system_params.yaml](../../../contracts/system_params.yaml) (`modport_v1`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_3B1](GUIDE_3B1_CHASSIS_BULKHEADS.md) · [GUIDE_3B2](GUIDE_3B2_BATTERY_RAIL_AND_AVIONICS.md)
+> **Zero-Wait**: 상부 확장 모듈 완성 전에도 [../../envelopes/README.md](../../envelopes/README.md)의 `modport_top_deck_v10.step` 및 `OAK-D Lite` 외곽 더미로 FOV·간섭을 단독 검증할 수 있습니다.
 
 ---
 
 ## 0단계: 파일 열기
 
-1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport.mount_top_front @ [+0.095, 0, +0.052] m`, `camera_mount.oakd_lite_mount_x_mm = 175.0`
+1. 👉 **[system_params.yaml](../../../contracts/system_params.yaml)** — `modport_v1.xyz_m: [0.095, 0.0, 0.052]`, `bolt_spec: "M4_heat_set_max_depth_6mm"`, `dowel_pins: "2x_D5_H7"`
 2. 👉 **[icd_mechanical.md](../../../contracts/icd_mechanical.md)** `§3` — 도킹면 치수·M4 깊이 규칙·FOV 계약
 3. 대상: `top_deck_modport.step` · `nose_oakd_mount.step`
 
@@ -21,7 +22,7 @@
 | 도킹면 위치 | `mount_top_front (+95.0, 0.0, +52.0) mm` (본체 좌표계) | `system_params.yaml` |
 | 도킹면 규격 | `80×80 mm` + **`40×40 mm M4` 인서트** + **핀 `2× Ø5.0 mm @ (0, ±25 mm)`** | REP-103 호환·전신 모듈 표준 |
 | M4 볼트 깊이 | **관통 ≤ `6.0 mm`** (상판 하부 차폐벽과 함께 물리 보장) | 하부 전장 단락 방지 (불변 규칙) |
-| 카메라 | `OAK-D Lite` `+175 mm` 전방, 수평 FOV `±38°` 가림 `0건` | Phase 5 비전 선행 조건 |
+| 카메라 | `OAK-D Lite` `+175 mm` 전방, **상하(수직) FOV `±38°`** 가림 `0건` | Phase 5 비전 선행 조건 |
 
 1. **M4 깊이 규칙 원리**: 상판 하부에는 `RPi 5`·PDB·배선이 있습니다. 도킹 볼트가 너무 깊이 들어가면 하부 전장을 관통해 단락을 일으킴 — 인서트 깊이 + 상판 하부 차폐벽으로 `≤ 6.0 mm`를 구조적으로 강제합니다.
 2. **핀 정렬 원리**: `40×40 M4` 볼트는 체결만 담당, `2× Ø5.0` 핀이 전단 하중(전신 모듈 무게·충격)을 받습니다 — 핀 위치 `(0, ±25)` 오차는 조립 각도 오류로 직결되므로 치수 공차 `≤ ±0.05 mm` 관리.
@@ -33,7 +34,7 @@
 
 ### ① 도킹면 모델링
 
-1. 상판 전방에 `80×80 mm` 평탄면 + `40×40 M4` 인서트 홀(깊이 스토퍼 `6.0 mm`)
+1. 상판 전방에 `80×80 mm` 평탄면 + `40×40 M4` 황동 열압 인서트 홀(`Ø5.6 × 8.0 mm`, 보스 외경 `≥ Ø10.0 mm`, 볼트 관통 스토퍼 `≤ 6.0 mm`)
 2. 핀 홀 `2× Ø5.0 @ (0, ±25 mm)` — 리브 없이 평판 직접 천이
 3. `AUX_XT30`·`AUX_USB` 매립 자리 (패널 키잉 + 라벨 각인 영역)
 

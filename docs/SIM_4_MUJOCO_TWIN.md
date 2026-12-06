@@ -6,15 +6,12 @@
 
 ## 1. 트윈 아키텍처 (`Xacro → URDF → MJCF` 일원화)
 
-```
-contracts/system_params.yaml  (기하·질량·게인 단일 진실)
-  └─ noah_description: 파라메트릭 Xacro
-       ├─ payload:=none | arm_5dof | turret 동적 조립
-       ├─ URDF 출력 (check_urdf / RViz2 검증)
-       └─ 변환 스크립트 → sim/mujoco/ MJCF
-            ├─ <joint armature="0.00137 (Hip) / 0.00309 (Knee)">
-            ├─ 구형 발 (R_foot=0.014) 접촉·마찰 파라미터
-            └─ noah_mujoco_sim: 5-파라미터 임피던스 플러그인
+```mermaid
+flowchart TB
+    YAML["contracts/system_params.yaml (기하·질량·게인 단일 진실)"] --> XACRO["noah_description: 파라메트릭 Xacro (payload:=none | arm_5dof | turret)"]
+    XACRO --> URDF["URDF 출력 (check_urdf / RViz2 검증)"]
+    URDF --> MJCF["변환 스크립트 -> sim/mujoco/noah_twin.xml (armature 0.00137/0.00309, R_foot=0.014)"]
+    MJCF --> PLUGIN["noah_mujoco_sim: 5-파라미터 임피던스 플러그인 (dt=0.0005~0.001 s)"]
 ```
 
 * **단일 소유권**: `noah_description`·`sim/mujoco/`·`noah_mujoco_sim`은 `Track 4`가 단독 소유 — `URDF ↔ MJCF` 불일치를 원천 차단합니다. 타 트랙은 CAD 메쉬(`STL/OBJ`)와 실측 질량/관성만 PR로 전달합니다.
@@ -38,7 +35,10 @@ contracts/system_params.yaml  (기하·질량·게인 단일 진실)
 1. **인터페이스 동일성**: `noah_mujoco_sim`은 `<joint>/stiffness`·`<joint>/damping` 등 인터페이스 이름을 `noah_hardware`와 완전히 동일하게 노출 — 컨트롤러 코드를 한 줄도 고치지 않고 실차 전이가 목표입니다.
 2. **반사 관성 필수 누락 금지**: `armature` 미설정 시 고관절 축에서 수치 발산이 발생하므로 변환 스크립트가 자동 주입해야 합니다.
 3. **질량 등가성**: 정적 지지·자유낙하 시험에서 URDF 질량 합과 MJCF 총질량이 일치해야 합니다.
-4. ** 영점 규약**: 모든 관절 영점은 `0 rad` = 다리 수직 일직선 하향 (REP-103 부호 일치).
+4. **영점 규약**: 모든 관절 영점은 `0 rad` = 다리 수직 일직선 하향 (REP-103 부호 일치).
+
+> [!CAUTION]
+> **수작업 MJCF 편집 및 인터페이스 임의 변경 금지**: `noah_mujoco_sim`의 5-파라미터 인터페이스 이름과 `armature` (`0.00137 / 0.00309`), 토크 한계(`±3.85 / ±5.49 Nm`)는 [contracts/icd_ros2_interfaces.md](../contracts/icd_ros2_interfaces.md) §2.3 및 [contracts/system_params.yaml](../contracts/system_params.yaml)에 고정되어 있습니다. 임의 변경 시 Sim-to-Real 등가성이 깨집니다.
 
 ## 4. 검증 절차
 

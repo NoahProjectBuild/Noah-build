@@ -60,7 +60,7 @@
 
 | 단계 | `PlatformIO` 환경 | 전원 조건 | 합격 기준 (Pass Criteria) |
 | :---: | :--- | :--- | :--- |
-| **Stage 1** | `stage1_board_check` | **USB-C 단독** (24V 미연결) | `MT6701` CRC `OK` 및 자석 세기 `NORMAL`, `DRV8323` `drv on` 후 `R6 = 0x243` 리드백, `NTC` 상온(`~25°C`), `VBUS` 24V 인가 시 `24.0 V` 일치 |
+| **Stage 1** | `stage1_board_check` | **1-A: USB-C 단독** → **1-B: `24V` PSU (`0.3~0.5 A` 리밋)** | 1-A: `MT6701` CRC `OK` 및 자석 세기 `NORM`, `NTC` 상온(`~25°C`), `VBUS ≈ 0V` / 1-B(`24V` + 전해캡): `VBUS ≈ 24.0 V`, `drv on` 후 `DRV8323 R6 = 0x243` 리드백, `nFAULT=1` |
 | **Stage 2** | `stage2_openloop` | `24 V` PSU (`0.5 A` 리밋) | `1.5 V` 오픈루프 회전 시 `MT6701` 각도 변화 및 `ratio ≈ 1.0` (`pole_pairs = 7`) 확인 |
 | **Stage 3** | `stage3_current_sense` | `24 V` PSU (`1.0 A` 리밋) | `CSA_CAL` 및 `LowsideCurrentSense` 초기화 성공, 무부하 `Ia/Ib/Ic` 오프셋 `≈ 0 A`, `save`로 NVS 저장 |
 | **Stage 4** | `stage4_torque_foc` | `24 V` PSU (`2~3 A` 리밋) | `free` 명령 시 손으로 부드러운 백드라이브, `spring 5 0.2 0` 시 탄성 복원력 및 부호 일치 확인 |

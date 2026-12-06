@@ -3,6 +3,7 @@
 목표: `noah_locomotion`의 `stand_pose_controller`로 크라우치 → 표준 서기 높이 **`226.3 mm`** (`Knee -90°`) → `High-Stance` **`262.1 mm`** (`Knee -70°`) 전환 궤적을 구현하고, `/body_pose_cmd` 6-DOF 추종과 상부 페이로드 피드포워드로 `1.15 kg` 탑재 정적 기립·스쿼트 무발산을 달성합니다.
 
 > 상위 계약: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) · [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) · 트랙 목차: [README.md](README.md) · 선행: [../../../../../sim/mujoco/guides/README.md](../../../../../sim/mujoco/guides/README.md) (트윈)
+> **Zero-Wait**: 실물 로봇 조립 전에도 `noah_mujoco_sim` 디지털 트윈에서 3단계 자세 전환과 `1.15 kg` 페이로드 기립을 100% 검증할 수 있습니다.
 
 ---
 
@@ -24,7 +25,7 @@
 | 페이로드 한도 | 상판 `≤ 1.15 kg` (`Noah-Arm` 포함) | Phase 6 예산 |
 | 출력 형태 | 5-파라미터 임피던스 (`Kp, Kd, τ_ff`) | 보행 안전 수칙 |
 
-1. **서기 높이 기하 원리**: 발끝→무릎 세로 높이는 `L2·sin(θ)` 관계로 결정됩니다 — `Knee -90°`에서 `226.3 mm`, `-70°`에서 `262.1 mm`가 나오므로 ROM(`-155°~-25°`) 한복판의 안정 각도입니다.
+1. **서기 높이 기하 원리**: 대칭 자세($L_1 = L_2 = 160\text{ mm}$, `Hip_FE = -Knee_FE / 2`)에서 고관절 중심→발 구심 높이는 $z_{\text{kin}} = 2 L_1 \cos(\theta_{\text{knee}}/2)$ 입니다. `Knee -90° (Hip_FE +45°)`일 때 **`226.3 mm`** (지면 클리어런스 `+14.0 = 240.3 mm`), `High-Stance` `Knee -70° (Hip_FE +35°)`일 때 **`262.1 mm`** (지면 `276.1 mm`)로 ROM(`-155°~-25°`) 내부에 여유 있게 들어옵니다.
 2. **궤적 생성 원리**: 자세 전환은 단계 점프가 아닌 속도 제한 램프 궤적으로 — 발에 수직 충돌 충격이 들어가지 않도록 고도 변화율을 제한합니다.
 3. **페이로드 피드포워드 원리**: 상부 질량(`m`)이 앞/옆으로 치우치면 피치 모멘트가 생깁니다 — CoM 오프셋을 알고 있으면 `τ_ff`에 보상 토크를 먼저 더해 발끝 하중 쏠림을 제거합니다.
 

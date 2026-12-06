@@ -6,15 +6,14 @@
 
 ## 1. 전장 토폴로지 (`6S` 입력 → `5-Branch` 출력)
 
-```
-6S 배터리 (XT60, 21.0~25.2 V, 절대 상한 < 30.5 V)
-  └─ 안티스파크 프리차지 메인 스위치 (돌입전류 억제)
-      └─ 45 A Slow-Blow 메인 퓨즈 (4다리 동시 점프 피크 ~40.6 A 수용)
-          ├─ Branch 1~4: FL / FR / RL / RR 다리 VM  → 각 보드 XT30APB(2+2)
-          │    (보드별 분산 전해캡 100~220 µF Low-ESR 필수)
-          └─ Branch 5: AUX (15 A 퓨즈) → 상판 AUX_XT30 (Pad 1=CAN_H, 2=CAN_L, 3=GND, 4=24V VM)
-E-Stop 스위치: Branch 1~5 의 24V VM만 차단 (듀얼 5V 레일은 무중단 유지)
-회생 브레이크 초퍼: E-Stop 후단 모터 버스에 VBUS > 28.5 V 감지 → 파워 저항 방전 → VBUS < 30.5 V 클램프
+```mermaid
+flowchart LR
+    BAT["6S 배터리 (XT60, 21.0~25.2 V)"] --> PRE["안티스파크 프리차지 스위치 + 45 A Slow-Blow 퓨즈"]
+    PRE --> RAIL5["듀얼 5V 벅 (무중단): Rail A 5.1V/5A (RPi 5) + Rail B 5.0V/3A (허브/OAK-D/CAN/AUX_USB)"]
+    PRE --> ESTOP["물리 E-Stop 스위치 (24V VM만 차단)"]
+    ESTOP --> CHOP["회생 브레이크 초퍼 (VBUS > 28.5 V -> 파워 저항 방전 < 30.5 V)"]
+    ESTOP --> LEGS["Branch 1~4: FL/FR/RL/RR XT30 (각 100~220 uF 전해캡)"]
+    ESTOP --> AUX["Branch 5: AUX 15 A 퓨즈 -> 상판 AUX_XT30 (Cold-Swap)"]
 ```
 
 ## 2. 확정 회로 블록 사양
@@ -36,7 +35,7 @@ E-Stop 스위치: Branch 1~5 의 24V VM만 차단 (듀얼 5V 레일은 무중단
 2. **E-Stop은 `24V VM`만 차단** — `5.1 V` RPi 전원은 유지(블랙박스 로그·텔레메트리).
 3. **`AUX_XT30` 패드 순서 불변**: `1=CAN_H, 2=CAN_L, 3=GND, 4=24V VM` — 하우징 키잉 + 라벨 각인.
 4. **`VBUS` 절대 상한 `< 30.5 V`** — 초퍼 클램프 목표치이며, 실차 E-Stop 시험의 합격 기준.
-5. **Cold-Swap 원칙**: `AUX` 브랜치는 본체 전원 인가 중 탈부착이 허용되며, `PESD1CAN` + 종단 스위치가 이를 보장합니다.
+5. **Cold-Swap 원칙**: 상판 `AUX_XT30` 확장 모듈 연결·분리는 반드시 물리 E-Stop 활성(모터 `24V VM` 차단) 또는 메인 전원 OFF 상태에서만 수행합니다(`24V VM` 통전 중 활선 탈부착 금지). `PESD1CAN` + `120 Ω` 종단 스위치는 정전기 및 오픈 스터브를 보호합니다.
 
 ## 4. 벤치 검증 절차 (본체 결합 전)
 

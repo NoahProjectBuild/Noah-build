@@ -1,6 +1,6 @@
 # OPTIMAL_TOPOLOGY — 최적 위상 탐색 결과 (Board1에 적용됨 — 아래 '적용 상태' 참고)
 
-> 생성: `optimize_topology.py` → `make_report.py`. 적용 가능한 좌표는 [optimal_topology.json](optimal_topology.json), 그림은 [optimal_topology_preview.svg](optimal_topology_preview.svg).
+> 생성: `optimize_topology.py` → `make_report.py`. 적용 가능한 좌표는 `optimal_topology.json` *(로컬 최적화 생성본)*, 그림은 [optimal_topology_preview.svg](optimal_topology_preview.svg).
 
 ## 방법 / 한계 (솔직하게)
 - 입력: 라이브 보드 부품 좌표(63개), 회로 넷리스트(57넷), Specctra DSN(U2 신호핀 오프셋 34개 복원).

@@ -3,6 +3,7 @@
 목표: `can4` QDD(`NoahCanHardware`) + `AUX_USB` 서보(`NoahWristServoHardware`)를 결합한 SRDF/OMPL `MoveIt 2` 플래닝을 구성해 수납(`stow`) ↔ 작업(`ready`) 자세 전환을 구현하고, 수납 보행 총중량 **`≤ 6.80 kg`**과 자기 충돌 검사(`ACM`) 통과를 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§3.2`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_6B1_WRIST_SERVO_HARDWARE.md](GUIDE_6B1_WRIST_SERVO_HARDWARE.md)
+> **Zero-Wait**: 실물 로봇 없이도 `noah_description (payload:=arm_5dof)` + `MoveIt 2` Mock 하드웨어(또는 MuJoCo 트윈)로 `stow ↔ ready` 플래닝과 자기 충돌(`ACM`)을 검증할 수 있습니다.
 
 ---
 
@@ -23,9 +24,9 @@
 | 운용 모드 | 동적 보행 = 수납 (`Gross ≤ 6.80 kg`) / 파지·최대 신전 = 정적 4발 지지 (`Gross ≤ 7.25 kg`) | 안전 규칙 |
 | 인터록 | 보행(`Trot`) 중 팔 신전 금지 — 정적 지지 확인 후 허용 | README §3 |
 
-1. **결합 원리**: `ros2_control`은 두 `SystemInterface`를 하나의 컨트롤러 체인으로 묶습니다 — `MoveIt 2`는 8개 조인트(팔 5 + 그리퍼)를 하나의 팔 그룹으로 플래닝합니다.
+1. **결합 원리**: `ros2_control`은 두 `SystemInterface`를 하나의 컨트롤러 체인으로 묶습니다 — `MoveIt 2`는 6개 조인트(팔 5-DOF `J1~J5` + 그리퍼 1축)를 하나의 플래닝 그룹으로 다룹니다.
 2. **SRDF/ACM 원리**: 팔 링크가 몸통·다리·서로 부딪히지 않으려면 자기 충돌 쌍을 SRDF에 선언하고, 플래닝 시 ACM으로 걸러냅니다 — 수납 자세에서 특히 본체 외곽선 검사가 중요합니다.
-3. **모드 인터록 원리**: 보행 중 팔 신전은 CoM 이동을 키우 넘어짐으로 직결됩니다 — `noah_locomotion` 상태(`Stance` vs `Trot`)를 인터록으로 읽어 정적 지지에서만 최대 신전을 허용합니다.
+3. **모드 인터록 원리**: 보행 중 팔 신전은 CoM 이동을 키워 전도로 직결됩니다 — `noah_locomotion` 상태(`Stance` vs `Trot`)를 인터록으로 읽어 정적 지지에서만 최대 신전을 허용합니다.
 
 ---
 

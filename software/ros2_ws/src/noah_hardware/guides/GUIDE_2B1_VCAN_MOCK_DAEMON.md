@@ -20,8 +20,8 @@
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
 | 가상 버스 | `vcan0 ~ vcan4` (5개) | `can0~3` = 다리 4본(각 3축), `can4` = `ModPort` AUX |
-| 명령 프레임 | `id = node_id` (`0x001~0x00C`), 8바이트 MIT (`q, dq, τ_ff, kp, kd` float32) | `icd_electrical_can.md` |
-| 응답 프레임 | `id = 0x100 + node_id`, 8바이트 (`q, dq, τ_meas` + 헬스 바이트) | 위와 동일 (MIT 코덱) |
+| 명령 프레임 | `id = node_id` (`0x001~0x00F`), **8바이트 빅엔디안 MIT 비트패킹** (`p_des 16b`, `v_des 12b`, `kp 12b`, `kd 12b`, `t_ff 12b`) | `icd_electrical_can.md` `§4` |
+| 응답 프레임 | `id = 0x100 + node_id`, **8바이트** (`Byte 0 = (fault<<4)\|node_id`, `pos 16b`, `vel 12b`, `tau 12b`, `Byte 6 = VBUS 0.2V/LSB`, `Byte 7 = NTC 1°C/LSB`) | `FIRMWARE_1C_ACTUATOR.md` `§3` |
 | 특수 프레임 | `0xFC` Arm, `0xFD` Disarm, `0xFE` Zero, `0xFB` Clear Faults | 상태 전이 시뮬레이션 |
 | 워치독 시뮬 | 명령 단절 `200 ms` 후 디폴드 동작 | `2B-3` 폴트 전파 테스트용 |
 
@@ -49,39 +49,53 @@ ip link show | grep vcan   # 5줄이 보여야 합니다
 ### ② 데몬 스켈레톤 — 빈칸을 스스로 채우기
 
 ```python
-# noah_hardware/test/vcan_daemon.py (스켈레톤 — 직접 구현)
-import can, struct
+# noah_hardware/test/vcan_daemon.py (스켈레톤 — software/leg_controller/ import 금지)
+import can
 
-NODES = {0: "fl", 1: "fe", 2: "kf", 3: "fr", 4: "rf",
-         5: "kf", 6: "fr", 7: "rl", 8: "kf", 9: "rr",
-         10: "kf", 11: "rr"}          # bus -> {node: joint}
-BUSES = list(range(5))
+BUS_NODES = {
+    0: [1, 2, 3],            # vcan0: FL
+    1: [4, 5, 6],            # vcan1: FR
+    2: [7, 8, 9],            # vcan2: RL
+    3: [10, 11, 12],         # vcan3: RR
+    4: list(range(1, 16)),   # vcan4: AUX ModPort (1..15)
+}
 
-def unpack_mit(cmd: bytes):
-    q, dq, tau, kp, kd = struct.unpack("<5f", cmd)   # ___  (바이트 순서/포맷 확인)
-    return q, dq, tau, kp, kd
+def uint_to_float(x_int: int, x_min: float, x_max: float, bits: int) -> float:
+    span = x_max - x_min
+    return (x_int & ((1 << bits) - 1)) * span / ((1 << bits) - 1) + x_min
 
-def step_node(state, q, dq, tau_ff, kp, kd, dt=0.001):
-    # 1차 임피던스 반응: ___  (q_new = q + (dq + tau_net/k)·dt 수준만)
+def float_to_uint(x: float, x_min: float, x_max: float, bits: int) -> int:
+    x_c = max(x_min, min(x_max, x))
+    return int(((x_c - x_min) * ((1 << bits) - 1)) / (x_max - x_min) + 0.5)
+
+def unpack_mit_cmd(data: bytes):
+    p_int = (data[0] << 8) | data[1]
+    v_int = (data[2] << 4) | (data[3] >> 4)
+    kp_int = ((data[3] & 0x0F) << 8) | data[4]
+    kd_int = (data[5] << 4) | (data[6] >> 4)
+    t_int = ((data[6] & 0x0F) << 8) | data[7]
+    return (
+        uint_to_float(p_int, -12.5, 12.5, 16),
+        uint_to_float(v_int, -45.0, 45.0, 12),
+        uint_to_float(kp_int, 0.0, 500.0, 12),
+        uint_to_float(kd_int, 0.0, 5.0, 12),
+        uint_to_float(t_int, -18.0, 18.0, 12),
+    )
+
+def pack_mit_reply(node_id: int, fault: int, q: float, dq: float, tau: float, vbus_v=24.0, ntc_c=25) -> bytes:
+    p_i = float_to_uint(q, -12.5, 12.5, 16)
+    v_i = float_to_uint(dq, -45.0, 45.0, 12)
+    t_i = float_to_uint(tau, -18.0, 18.0, 12)
+    b0 = ((fault & 0x0F) << 4) | (node_id & 0x0F)
+    return bytes([
+        b0, (p_i >> 8) & 0xFF, p_i & 0xFF,
+        (v_i >> 4) & 0xFF, ((v_i & 0x0F) << 4) | ((t_i >> 8) & 0x0F), t_i & 0xFF,
+        int(max(0.0, min(51.0, vbus_v)) / 0.2) & 0xFF, int(ntc_c) & 0xFF,
+    ])
+
+def step_node(state, p_des, v_des, kp, kd, t_ff, dt=0.001):
+    # ___ : 1차 임피던스 반응 (tau = kp*(p_des-q) + kd*(v_des-dq) + t_ff -> q, dq 갱신)
     pass
-
-def build_reply(q, dq, tau_meas, vbus_v=24.0, ntc_c=25):
-    return struct.pack("<3fBB", q, dq, tau_meas,
-                       int(vbus_v / 0.2), ntc_c)     # Byte6=VBUS, Byte7=NTC
-
-def main():
-    buses = [can.Bus(channel=f"vcan{i}", interface="socketcan") for i in BUSES]
-    states = {}  # (bus, node) -> [q, dq, tau]
-    while True:
-        for bus in buses:
-            msg = bus.recv(timeout=0.001)
-            if msg is None:
-                continue
-            node = msg.arbitration_id            # ___ : node_id 추출
-            bus_id = int(bus.channel[4:])        # ___ : vcan{i}에서 버스 번호
-            # 특수 프레임 처리(0xFC/0xFD/0xFE/0xFB) 후 일반 MIT 처리
-            reply = build_reply(*states.get((bus_id, node), [0.0, 0.0, 0.0]))
-            bus.send(can.Message(arbitration_id=0x100 + node, data=reply))
 ```
 
 ### ③ 왕복 테스트 스크립트 실행
@@ -107,5 +121,5 @@ def main():
 > | :--- | :--- | :--- |
 > | `socketcan` 인터페이스 없음 | `vcan` 모듈 미로딩 | ①의 `modprobe vcan` 재실행 |
 > | 응답이 오지 않음 | ID 필터가.rx만 허용 | `CAN_RAW_FILTER`를 `0x000~0x0FF` 전체 허용으로 완화 |
-> | float 인코딩 불일치 | `<5f`/big-endian 혼동 | 펌웨어 `pack_special_frame`과 바이트 순서 대조 (`little-endian`) |
+> | float 인코딩 불일치 | `<5f`/14B 등 임의 포맷 사용 | MIT 8-Byte 빅엔디안 비트패킹(`16/12/12/12/12b`, `0xFF×7 + 0xFC..0xFB`) 준수 |
 > | `vcan`에서 ACK 에러 폭주 | 데몬 미실행 | 데몬 프로세스 확인 (`vcan`은 루프백이라도 수신 소켓 필요) |

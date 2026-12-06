@@ -3,7 +3,7 @@
 목표: 표준 `ros2_control`에 없는 **5-파라미터 MIT 임피던스**(`position, velocity, effort, stiffness, damping`)와 헬스 상태(`vbus_voltage, mosfet_temp, fault_code`)를 노출하는 `NoahCanHardware` `SystemInterface`를 구현하고, 무릎 `1.5:1` 벨트 변환을 **호스트 측 단일 책임**으로 처리합니다.
 
 > 상위 레퍼런스: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§2`) · 패키지 목차: [README.md](README.md)
-> 선행 산출물: [GUIDE_2B1_VCAN_MOCK_DAEMON.md](GUIDE_2B1_VCAN_MOCK_DAEMON.md) — 데몬이 떠 있어야 단위 테스트가 실물 없이 돌아갑니다.
+> **Zero-Wait**: 선행 산출물 [GUIDE_2B1_VCAN_MOCK_DAEMON.md](GUIDE_2B1_VCAN_MOCK_DAEMON.md)의 `vcan0~4` 데몬만 떠 있으면 실물 보드 없이 `colcon test`를 100% 검증할 수 있습니다.
 
 ---
 
@@ -21,8 +21,8 @@
 | :--- | :--- | :--- |
 | 커맨드 5종 | `<joint>/position` `rad`, `velocity` `rad/s`, `effort` `Nm`, `stiffness` `Nm/rad`, `damping` `Nm·s/rad` | `icd_ros2_interfaces.md §2.1` |
 | 기본 안전 초기화 | `position = q_meas` (Bumpless), `velocity = 0.0`, `effort = 0.0`, `stiffness = 0.0`, **`damping = 0.35`** (패시브 댐핑) | 아밍 순간 발작 방지 |
-| 무릎 변환 (호스트→보드) | `pos/1.5`, `vel/1.5`, `τ×1.5`, `kp/2.25`, `kd/2.25` | 보드는 `7.0:1` 통일 — 교체 호환성 |
-| 무릎 변환 (보드→호스트) | `pos×1.5`, `vel×1.5`, `τ/1.5` | 역변환 — 상위 컨트롤러는 항상 `10.5:1` 조인트 공간 |
+| 무릎 변환 (호스트→보드 `write`) | `pos×1.5`, `vel×1.5`, `τ_ff/1.5`, `kp/2.25`, `kd/2.25` | $q_{\text{act}} = 1.5\,q_{\text{knee}}$ (보드는 `7.0:1` 통일) |
+| 무릎 변환 (보드→호스트 `read`) | `pos/1.5`, `vel/1.5`, `τ×1.5` | 상위 컨트롤러는 항상 `10.5:1` 조인트 공간 |
 | 헬스 스테이트 | `vbus_voltage` (`0.2 V/LSB`), `mosfet_temp` (`1 °C/LSB`), `fault_code` (`uint8`→`double`) | 응답 바이트 `Byte 6/7` + fault nibble |
 
 1. **Bumpless 원리**: `on_activate()`에서 `position` 커맨드를 **현재 측정 위치로 초기화**합니다. 이걸 빼먹으면 아밍 순간 `kp·(q_des - q_meas)` 발작 토크가 다리에 즉각 흐릅니다 — `damping = 0.35`의 패시브 댐핑과 함께 기본 안전 조합입니다.
@@ -46,8 +46,8 @@ hardware_interface::ReturnCode NoahCanHardware::on_activate() {
 
 void NoahCanHardware::scale_knee_cmd(double &pos, double &vel, double &tau,
                                      double &kp, double &kd) const {
-  // 무릎(joint 이름에 "knee" 포함)일 때만:
-  pos /= 1.5; vel /= 1.5; tau *= 1.5; kp /= 2.25; kd /= 2.25;
+  // 무릎(joint 이름에 "knee" 포함)일 때만 호스트(10.5:1) -> 보드(7.0:1) 변환:
+  // pos *= 1.5; vel *= 1.5; tau /= 1.5; kp /= 2.25; kd /= 2.25;
   // ___ : hip 관절은 변환 없이 통과 (if 문으로 구분)
 }
 
@@ -86,7 +86,7 @@ ros2 topic pub /<joint>/stiffness ... # 5-파라미터 커맨드 주입 확인
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): 기본 안전 초기화(`kd=0.35`, `kp=0`, Bumpless `q_des=q_meas`) 및 단위 변환 단위 테스트 **PASS** — `colcon test` 전 항목 통과.
-2. 검산 문제: 상위에서 무릎 `kp = 4.5`를 명령하면 보드로 가는 값은? → `4.5/2.25 = 2.0`. 복귀 시 호스트가 다시 `×2.25`로 되돌리는지 테스트에 포함.
+2. 검산 문제: 상위에서 무릎 `kp = 4.5`를 명령하면 보드로 가는 값은? → `4.5 / 2.25 = 2.0`, 무릎이 `1.0 rad` 움직였을 때 보드 엔코더가 보내는 각도는 `1.5 rad`이며 호스트 `read()`가 `1.5 / 1.5 = 1.0 rad`로 복원하는지 테스트에 포함.
 
 ---
 

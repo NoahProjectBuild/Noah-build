@@ -3,6 +3,7 @@
 목표: `noah_manipulation`의 `whole_body_pitch_compensator`로 팔 링크 자중과 **`300 g` 파지 모멘트를 실시간 FK로 계산**해 `/body_pose_cmd` (`50 Hz`)에 몸통 CoM·피치 역보상 오프셋을 발행하고, 정적 4발 지지 팔 최대 신전 + `300 g` 파지 시 **피치 오차 `≤ ±3°`** 와 전달 성공을 달성합니다.
 
 > 상위 계약: [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) (`§3`) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md](GUIDE_6B2_MOVEIT2_MODPORT_INTEGRATION.md)
+> **Zero-Wait**: 실물 로봇 없이도 MuJoCo `payload:=arm_5dof` 트윈에서 팔 신전 + `300 g` 파지 시 `/body_pose_cmd` 피치 역보상 오차가 `≤ ±3°`인지 검증할 수 있습니다.
 
 ---
 
@@ -40,8 +41,8 @@
 
 ### ② `/body_pose_cmd` 발행
 
-1. `50 Hz` 주기로 오프셋 반영한 피치/고도 커맨드 발행
-2. 오프셋 포화 제한 (과도 보정 방지) + E-Stop 시 정지
+1. `50 Hz` 주기로 `geometry_msgs/msg/PoseStamped` (`/body_pose_cmd`)에 피치 역보상 오프셋 $\Delta\theta_{\text{pitch}} = -\text{clamp}(k_p \cdot \tau_{\text{pitch}}, -\theta_{\max}, +\theta_{\max})$ 발행
+2. 오프셋 포화 제한(과도 보정 방지) + E-Stop 및 보행 전환 시 즉시 `0` 리셋
 
 ### ③ 검증 시나리오
 

@@ -3,7 +3,7 @@
 목표: 3축 TX를 **연속 파이프라인 전송 후 RX 수거**(`0.68~0.83 ms`)하는 SocketCAN 버스를 구현하고, `0xFC/0xFD/0xFE/0xFB` 상태 전환과 `200 ms` 워치독·폴트 핸들링으로 **지터 `< 0.25 ms` · 손실 `< 0.05%`** 게이트를 통과합니다.
 
 > 상위 레퍼런스: [../../../../../contracts/icd_electrical_can.md](../../../../../contracts/icd_electrical_can.md) (`§3~4`) · 패키지 목차: [README.md](README.md)
-> 선행 산출물: [GUIDE_2B1_VCAN_MOCK_DAEMON.md](GUIDE_2B1_VCAN_MOCK_DAEMON.md) + [GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md](GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md)
+> **Zero-Wait**: 선행 산출물 [GUIDE_2B1_VCAN_MOCK_DAEMON.md](GUIDE_2B1_VCAN_MOCK_DAEMON.md) + [GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md](GUIDE_2B2_SYSTEM_INTERFACE_5PARAM.md) 기반 `vcan0~4` 환경에서 실물 보드 없이 파이프라인과 워치독 로직을 검증합니다.
 
 ---
 
@@ -19,7 +19,7 @@
 
 | 항목 | 확정 값 | 근거 |
 | :--- | :--- | :--- |
-| 전송 패턴 | 3축 TX 프레임(`0x00N`) **3개 연속 전송** → RX 6개 수거 | 버스 점유 `0.684~0.828 ms` < `1 ms` 주기 |
+| 전송 패턴 | 3축 TX 프레임(`0x00N`) **3개 연속 전송** → RX 3개 수거 | 버스 점유 `0.684~0.828 ms` < `1 ms` 주기 |
 | 특수 프레임 | `0xFC` Arm · `0xFD` Disarm · `0xFE` Zero · `0xFB` Clear Faults | 전이 시 브로드캐스트(또는 버스별 순차) |
 | 워치독 | 명령 단절 `200 ms` → `kPassiveDamp` → `200 ms` 후 `kDisarmed` | 펌웨어 `SafetySupervisor`와 동일 규칙 |
 | 지터 게이트 | `1 kHz` 루프 실행 간격 **`< 0.25 ms`** (표준 deviation) | `colcon test` 타이머 측정 |
@@ -55,11 +55,12 @@ void SocketCanBus::run_cycle() {
 ### ② 특수 프레임 전환 테스트
 
 ```bash
-# Arm → Zero → Clear Faults 시퀀스를 데몬 상대로:
-cansend vcan0 0FC#0000000000000000   #Arm (node 미지정 브로드캐스트 규격은 ICD 대조)
-cansend vcan0 0FE#0000000000000000   #Zero
-cansend vcan0 0FB#0000000000000000   #Clear Faults
-candump vcan0                        # 0x101~ 응답의 fault nibble 전이 확인
+# Node 1 (0x001) 대상 Arm -> Zero -> Clear Faults -> Disarm 특수 프레임 시퀀스:
+cansend vcan0 001#FFFFFFFFFFFFFFFC   # Enter Motor Mode (Arm)
+cansend vcan0 001#FFFFFFFFFFFFFFFE   # Zero Position
+cansend vcan0 001#FFFFFFFFFFFFFFFB   # Clear Faults
+cansend vcan0 001#FFFFFFFFFFFFFFFD   # Exit Motor Mode (Disarm)
+candump vcan0                        # 0x101 응답의 fault nibble 전이 확인
 ```
 
 ### ③ 지터 · 손실 계측
@@ -89,7 +90,7 @@ candump -t e vcan0,0:100+ | awk '{print $1}' | ... # 타임스탬프 diff 분포
 >
 > | 증상 | 원인 | 해결 |
 > | :--- | :--- | :--- |
-> | 지터 `> 0.25 ms` | TX-RX 교차 대기에 블록킹 | ①의 push-all-first 패턴 확인, 소켓 `CAN_RAW_RECV_OWN_MSGS` 설정 |
-> | 손실 게이트 실패 | RX 버퍼 오버플로 | 소켓 `SO_RCVBUFF` 확대(`≥ 1 MB`), 수거 루프를 매 사이클 전수 소진 |
+> | 지터 `> 0.25 ms` | TX-RX 교차 대기에 블록킹 | ①의 push-all-first 패턴 확인, 자기 송신 에코 차단을 위해 `CAN_RAW_RECV_OWN_MSGS = 0` 유지 |
+> | 손실 게이트 실패 | RX 버퍼 오버플로 | 소켓 `SO_RCVBUF` 확대(`≥ 1 MB`), 수거 루프를 매 사이클 전수 소진 |
 > | Arm 직후 발작 | 전이 순서 역행 | Bumpless 초기화 후 `0xFC` 전송 (2B-2 ①) |
 > | 워치독 미동작 | 데몬 종료만 하고 타이머 미확인 | `candump -t e` 타임스탬프로 전이 시점 교차 검증 |

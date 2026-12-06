@@ -53,7 +53,9 @@
 ## 4. MIT 8-Byte CAN 프로토콜 & Phase 1C 선행 패치(`1C-0`) 계약
 
 * 프레임 비트 레이아웃, 특수 프레임(`0xFC` Arm, `0xFD` Disarm, `0xFE` Zero, `0xFB` Clear Faults), 응답 헬스 바이트(`Byte 6 = VBUS 0.2V/LSB`, `Byte 7 = NTC 1°C/LSB`)는 [docs/FIRMWARE_1C_ACTUATOR.md](../docs/FIRMWARE_1C_ACTUATOR.md) 규격을 그대로 유지합니다.
-* **`Knee_FE` 단위 주의**: 액추에이터 보드(`0x03, 0x06, 0x09, 0x0C`) 내부 펌웨어는 액추에이터 출력축(`7.0:1`) 기준으로 동작하거나 NVS `gear_ratio = 10.5`로 설정할 수 있으므로, **호스트(`noah_hardware`) ↔ 펌웨어 간 벨트비(`1.5:1`) 변환 책임을 `noah_hardware` 호스트 측(보드 NVS는 전 축 `7.0:1` 통일, 호스트 드라이버에서 무릎 위치 `/1.5`, 속도 `/1.5`, 토크 `×1.5`, `kp / 2.25`, `kd / 2.25` 스케일링)으로 단일화**하여 12개 예비 액추에이터의 완벽한 상호 호환성(Swap-in)을 보장합니다.
+* **`Knee_FE` 단위 주의**: 액추에이터 보드(`0x03, 0x06, 0x09, 0x0C`) 내부 펌웨어는 액추에이터 출력축(`7.0:1`) 기준으로 동작하므로, **호스트(`noah_hardware`) ↔ 펌웨어 간 벨트비(`1.5:1`) 변환 책임을 `noah_hardware` 호스트 측으로 단일화**(보드 NVS는 12축 모두 `7.0:1` 통일)해 예비 액추에이터의 완벽한 상호 호환성(Swap-in)을 보장합니다.
+  * **호스트 → 보드 (`write` 명령 변환, $q_{\text{act}} = 1.5\,q_{\text{knee}}$)**: `pos * 1.5`, `vel * 1.5`, `tau_ff / 1.5`, `kp / 2.25`, `kd / 2.25`
+  * **보드 → 호스트 (`read` 상태 변환, $10.5:1$ 조인트 공간)**: `pos / 1.5`, `vel / 1.5`, `tau * 1.5`
 * **Phase 1C-0 공용 코드 패치 필수 항목** (`main` 공용 파일만 해당, `include/core/*.h` 빈칸 미수정):
   1. `include/actuator_config.h`: `kDefaultGearRatio = 7.0f`, `kDefaultCurrentLimitA = 25.0f`, `kDefaultTorqueLimitNm = 6.0f`.
   2. `src/stages/stage0_production_app.h`: `vTaskDelay(1)` 폴링 제거 → 인터럽트/큐 블로킹 TWAI 수신(`1 kHz` 저지터 응답), USB CLI `id <1..15>` 확장, `tel.max_phase_abs_a` 갱신 연결, `setEnabled(true)` 시 `DRV8323` SPI 레지스터 재초기화.

@@ -3,6 +3,7 @@
 목표: 내전 트림 스탠스 폭 **`250 mm`** (`d_eff = 55 mm`)에서 `Hip_AA` 피크 토크를 **`27%` 저감**하는 스윙 궤적 + Raibert 발착지 + VMC(Virtual Model Control) 대각 2발 지지력 분배로 무부하 평지 속도 **`≥ 0.6 m/s`** Trot 보행을 구현합니다.
 
 > 상위 계약: [../../../../../contracts/system_params.yaml](../../../../../contracts/system_params.yaml) · [../../../../../contracts/icd_ros2_interfaces.md](../../../../../contracts/icd_ros2_interfaces.md) · 트랙 목차: [README.md](README.md) · 선행: [GUIDE_4A_STAND_AND_POSE_CONTROL.md](GUIDE_4A_STAND_AND_POSE_CONTROL.md)
+> **Zero-Wait**: 실물 로봇 없이 `noah_mujoco_sim` 트윈에서 `≥ 0.6 m/s` Trot 보행과 발끝 슬립 억제를 먼저 검증할 수 있습니다.
 
 ---
 
@@ -39,7 +40,7 @@
 
 ### ② Raibert 착지점 보정
 
-1. 착지 시 몸통 수평 속도 측정 → 다음 착지점 = 현재 CoM 투영 + `v × t_flight` 오프셋
+1. 착지 시 몸통 수평 속도 측정 → 다음 착지점 $p_{\text{foot}} = p_{\text{hip,proj}} + \frac{1}{2} v \cdot T_{\text{stance}} + k_v (v - v_{\text{des}})$ 계산
 2. 오프셋 포화 제한(과도 전방 착지 방지)
 
 ### ③ VMC 힘 분배
@@ -61,7 +62,7 @@
 ## 3단계: 자가 검증 (DoD)
 
 1. **합격 기준** (트랙 DoD와 동일): MuJoCo 및 실차 무부하 평지 속도 **`≥ 0.6 m/s`**, 발끝 슬립 억제.
-2. 검산 문제: 스탠스 폭을 `250 mm`로 좁혔을 때(`d_eff = 55 mm`) `Hip_AA` 피크 토크가 `27%` 줄어드는 기하학적 이유는? — 내전 트림이 지지 다리의 수평 지면 반력 팔(모멘트 암)을 줄여 고관절 abduction 모멘트 요구치를 낮추기 때문입니다.
+2. 검산 문제: 스탠스 폭을 `290 mm` (`d1 = 75 mm`)에서 `250 mm` (`d_eff = 55 mm`)로 좁혔을 때 `Hip_AA` 피크 토크가 `27%` 줄어드는 기하학적 이유는? → 내전 트림으로 지지 다리의 측방 지면 반력 모멘트 암이 줄어들기 때문($(75 - 55)/75 = 26.7\% \approx 27\%$, `system_params.yaml` `stance_width_walk_trim`).
 
 ---
 
