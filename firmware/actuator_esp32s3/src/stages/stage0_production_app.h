@@ -50,6 +50,11 @@ public:
 
         can_.begin(false);
         xTaskCreatePinnedToCore(comms_task_entry, "noah_comms", 4096, this, 4, &comms_task_, 0);
+        // 1C-0: interrupt-driven TWAI RX — comms task blocks in waitForRx() instead of
+        // fixed vTaskDelay polling, giving low-jitter 1 kHz MIT command response.
+        if (comms_task_ != nullptr) {
+            can_.attachRxNotify(comms_task_);
+        }
         Serial.printf("=== Noah QDD FOC v1.0 Ready (Node=%u, Gear=%.1f:1, Cal=%d) ===\n",
                       stored_cal_.node_id, stored_cal_.gear_ratio, stored_cal_.calibrated ? 1 : 0);
     }
@@ -61,6 +66,7 @@ public:
             joint_pos_.store(kin_.rotor_to_joint_pos(enc_.getAngle()), std::memory_order_relaxed);
             joint_vel_.store(kin_.rotor_to_joint_vel(enc_.getVelocity()), std::memory_order_relaxed);
             joint_tau_.store(0.0f, std::memory_order_relaxed);
+            phase_abs_a_.store(0.0f, std::memory_order_relaxed);
             delayMicroseconds(200);
             return;
         }
@@ -88,6 +94,14 @@ public:
             joint_tau_.store(kin_.iq_to_joint_torque(motor_.current.q), std::memory_order_relaxed);
         }
         motor_.move(iq_target_);
+
+        // 1C-0 software OCP link: max-hold |iq| between FOC iterations so the
+        // comms-core SafetySupervisor (1 kHz) can latch kFaultOvercurrent via
+        // tel.max_phase_abs_a even for sub-millisecond current spikes.
+        const float iq_abs = fabsf(motor_.current.q);
+        if (iq_abs > phase_abs_a_.load(std::memory_order_relaxed)) {
+            phase_abs_a_.store(iq_abs, std::memory_order_relaxed);
+        }
     }
 
 private:
@@ -165,6 +179,8 @@ private:
             tel.encoder_ok = enc_.isHealthy();
             tel.calibrated = stored_cal_.calibrated;
             tel.now_ms = now_ms;
+            // 1C-0: software OCP input — consume the FOC-core max-hold |iq| snapshot.
+            tel.max_phase_abs_a = phase_abs_a_.exchange(0.0f, std::memory_order_acq_rel);
             safety_.update(tel);
 
             noah::drivers::CanFrame rx{};
@@ -183,13 +199,20 @@ private:
 
             const bool en = safety_.outputs_enabled() && foc_ready_;
             if (en != drv_.isEnabled()) {
+                if (en) {
+                    // 1C-0: re-init DRV8323 SPI registers on every enable transition
+                    // (recovers config lost to VM power-cycle / bus-off / fault latch).
+                    drv_.configureDefault(noah::config::kDrvCsaGainVv);
+                }
                 drv_.setEnabled(en);
             }
             outputs_enabled_.store(en, std::memory_order_release);
 
             handle_serial_cli(tel);
             update_status_led(now_ms, last_led_ms, tel.vbus_v);
-            vTaskDelay(pdMS_TO_TICKS(1));
+            // 1C-0: block until a CAN RX ISR notification arrives (or 1 ms fallback
+            // tick for ADC/safety/LED cadence) instead of unconditional vTaskDelay(1).
+            can_.waitForRx(1);
         }
     }
 
@@ -235,7 +258,7 @@ private:
         String line = Serial.readStringUntil('\n');
         line.trim();
         if (line == "help") {
-            Serial.println("CLI: status | regs | enc | zero | arm | disarm | clr | save | id <1..12> | gear <ratio>");
+            Serial.println("CLI: status | regs | enc | zero | arm | disarm | clr | save | id <1..15> | gear <ratio>");
         } else if (line == "status") {
             Serial.printf("State=%d Faults=0x%04X VBUS=%.2fV NTC=%.1fC q=%.3f qd=%.2f tau=%.2f CAN(tx=%lu rx=%lu)\n",
                           static_cast<int>(safety_.state()), safety_.faults(),
@@ -269,7 +292,7 @@ private:
         } else if (line == "save") {
             Serial.printf("NVS save: %s\n", store_.save(stored_cal_) ? "OK" : "FAIL");
         } else if (line.startsWith("id ")) {
-            const int id = constrain(line.substring(3).toInt(), 1, 12);
+            const int id = constrain(line.substring(3).toInt(), 1, 15);
             stored_cal_.node_id = static_cast<uint8_t>(id);
             Serial.printf("Node ID = %u (run 'save' to persist)\n", stored_cal_.node_id);
         } else if (line.startsWith("gear ")) {
@@ -323,6 +346,7 @@ private:
     std::atomic<float> joint_pos_{0.0f};
     std::atomic<float> joint_vel_{0.0f};
     std::atomic<float> joint_tau_{0.0f};
+    std::atomic<float> phase_abs_a_{0.0f};  // 1C-0: max-hold |iq| for software OCP
 
     std::atomic<uint32_t> cmd_seq_{0};
     noah::core::MITCommand shared_cmd_{};
